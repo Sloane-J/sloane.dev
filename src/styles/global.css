@@ -17,7 +17,9 @@
     --color-4: 195 100% 63%;
     --color-5: 90 100% 63%;
     --font-size: calc(clamp(480px, 100vw, 767px) / (460 / 16));
-
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Manrope', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
     background-color: rgb(23 23 23 / var(--un-bg-opacity));
     color: rgb(212 212 212 / var(--un-text-opacity));
   }
@@ -46,9 +48,14 @@
     background-size: cover;
     background-position: center;
     font-size: var(--font-size);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-body);
     font-feature-settings: "rlig" 1, "calt" 1;
     position: relative;
+  }
+
+  h1, h2, h3, h4, h5, h6,
+  .heading {
+    font-family: var(--font-heading);
   }
 
   @keyframes aurora {

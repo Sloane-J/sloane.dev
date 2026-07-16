@@ -80,9 +80,9 @@ export const siteConfig = {
       },
     },
     fonts: {
-      heading: "Inter, sans-serif",
-      body: "Inter, sans-serif",
-      mono: "JetBrains Mono, monospace",
+      heading: "'Playfair Display', serif",
+      body: "'Manrope', sans-serif",
+      mono: "'JetBrains Mono', monospace",
     },
     spacing: {
       container: {

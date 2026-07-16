@@ -2,10 +2,13 @@
 export default {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}", "*.{js,ts,jsx,tsx,mdx}"],
   darkMode: 'class',
+  // tailwind.config.js
   theme: {
     extend: {
       fontFamily: {
-        soul: ['"My Soul"', 'cursive']
+        heading: ['"Playfair Display"', 'serif'],
+        body: ['"Manrope"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
         background: 'rgb(var(--background))',

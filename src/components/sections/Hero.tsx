@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useMemo } from "react";
 
 export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
@@ -25,6 +25,14 @@ export default function Hero() {
     [shouldReduceMotion],
   );
 
+  const stats = [
+    { label: "Based in", value: "Accra, Ghana" },
+    { label: "Specialisation", value: "Laravel · React · Nextjs · AstroJS" },
+    { label: "Status", value: "Open to freelance & contracts" },
+  ];
+
+  const stack = ["React", "Astro", "TypeScript", "Nextjs"];
+
   return (
     <section
       id="home"
@@ -34,18 +42,14 @@ export default function Hero() {
       {/* Top bar */}
       <div className="flex items-center justify-between py-7 border-b border-[#1a1a1a]">
         <div className="flex items-center gap-3">
-  <img
-    src="/images/samuel-dorkey-logo.png"
-    alt="Samuel Dorkey logo"
-    className="w-8 h-8 object-contain"
-  />
-  <span className="font-syne font-bold text-sm text-white tracking-wide">
-    Samuel Dorkey
-  </span>
-</div>
-        <div className="flex items-center gap-2 font-mono text-[12px] tracking-[0.12em] uppercase text-[#555]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#4CAF50] animate-pulse" />
-          Available for work
+          <img
+            src="/images/samuel-dorkey-logo.png"
+            alt="Samuel Dorkey logo"
+            className="w-8 h-8 object-contain"
+          />
+          <span className="font-heading font-bold text-sm text-white tracking-wide">
+            Samuel Dorkey
+          </span>
         </div>
       </div>
 
@@ -55,11 +59,11 @@ export default function Hero() {
           <motion.span
             custom={0}
             variants={fadeUp}
-            initial={false}
+            initial="hidden"
             animate="visible"
             className="flex items-center gap-3 font-mono text-[12px] tracking-[0.15em] uppercase text-[#FF5733]"
           >
-            <div className="w-10 h-px bg-[#333]" />
+            <div className="w-10 h-px bg-[#333]" aria-hidden="true" />
             001 / Introduction
           </motion.span>
 
@@ -68,9 +72,9 @@ export default function Hero() {
             id="hero-heading"
             custom={1}
             variants={fadeUp}
-            initial={false}
+            initial="hidden"
             animate="visible"
-            className="font-syne font-extrabold text-[clamp(2.2rem,6vw,5.5rem)] leading-none text-white tracking-tight"
+            className="font-heading font-extrabold text-[clamp(2.2rem,6vw,5.5rem)] leading-none text-white tracking-tight"
           >
             Samuel <span className="text-[#FF5733]">Dorkey</span>
           </motion.h1>
@@ -78,47 +82,46 @@ export default function Hero() {
           <motion.div
             custom={2}
             variants={fadeUp}
-            initial={false}
+            initial="hidden"
             animate="visible"
             className="flex items-center gap-4 w-full max-w-2xl"
           >
             <span className="font-mono text-[12px] tracking-[0.18em] uppercase text-[#777] sm:whitespace-nowrap">
               Software Developer
             </span>
-            <div className="flex-1 h-px bg-[#1e1e1e]" />
+            <div className="flex-1 h-px bg-[#1e1e1e]" aria-hidden="true" />
             <span className="font-mono text-[12px] tracking-[0.18em] uppercase text-[#777] sm:whitespace-nowrap">
-              Ghana
+              Available for work
             </span>
           </motion.div>
 
-          {/* Expanded layout text width to balance the missing image */}
           <motion.p
             custom={3}
             variants={fadeUp}
-            initial={false}
+            initial="hidden"
             animate="visible"
-            className="font-mono text-sm text-zinc-400 leading-[1.8] max-w-xl"
+            className="font-body text-base text-zinc-400 leading-[1.8] max-w-xl"
           >
-            Software developer with 4+ years shipping across design and code —
-            from educational platforms and management systems to indie web
-            systems.
+            I build e-commerce, point-of-sale, and business management
+            platforms for growing African businesses, with educational and
+            nonprofit-facing tools where the problem calls for it.
             <br />
             <br />
-            Currently freelance. Building cohesive, production-ready software
-            for underserved markets: financial tools, educational platforms, and
-            retail systems. Open-source work includes Legdr, Acadex, Expiro — and more.
+            4+ years shipping production software end to end. Recent
+            projects include Ledgr, Acadex, and Expiro, with new platforms
+            launching soon.
           </motion.p>
 
           <motion.div
             custom={4}
             variants={fadeUp}
-            initial={false}
+            initial="hidden"
             animate="visible"
             className="flex flex-wrap gap-3 pt-4"
           >
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-syne font-bold text-sm tracking-wide px-6 py-3.5 rounded-sm"
+              className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-heading font-bold text-sm tracking-wide px-6 py-3.5 rounded-sm"
             >
               Start a project →
             </a>
@@ -131,51 +134,42 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          {/* Sub-meta metrics replacing original profile details */}
-          <motion.div
+          <motion.dl
             custom={5}
             variants={fadeUp}
-            initial={false}
+            initial="hidden"
             animate="visible"
             className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-12 mt-12 border-t border-[#1a1a1a]"
           >
-            {[
-              { label: "Based in", value: "Accra, Ghana" },
-              {
-                label: "Specialisation",
-                value: "Laravel · React · Supabase . AstroJS",
-              },
-              { label: "Status", value: "Open to freelance & contracts" },
-            ].map((item, i) => (
+            {stats.map((item, i) => (
               <div key={i} className="flex flex-col gap-1.5">
-                <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-4000">
+                <dt className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-500">
                   {item.label}
-                </span>
-                <span className="font-mono text-sm text-[#777]">
+                </dt>
+                <dd className="font-mono text-sm text-[#777]">
                   {item.value}
-                </span>
+                </dd>
               </div>
             ))}
-          </motion.div>
+          </motion.dl>
         </div>
       </div>
 
       {/* Bottom bar */}
       <div className="flex items-center justify-between py-5 border-t border-[#1a1a1a]">
         <div className="flex items-center gap-3 font-mono text-[12px] tracking-[0.15em] uppercase text-zinc-400">
-          <div className="w-10 h-px bg-[#333]" />
+          <div className="w-10 h-px bg-[#333]" aria-hidden="true" />
           Scroll to explore
         </div>
-        <div className="flex flex-wrap gap-2">
-          {["React", "Astro", "TypeScript", "Supabase"].map((tag) => (
-            <span
-              key={tag}
-              className="font-mono text-[12px] tracking-wide text-zinc-400 border border-[#1e1e1e] px-2.5 py-1 rounded-sm"
-            >
-              {tag}
-            </span>
+        <ul className="flex flex-wrap gap-2" role="list">
+          {stack.map((tag) => (
+            <li key={tag}>
+              <span className="font-mono text-[12px] tracking-wide text-zinc-400 border border-[#1e1e1e] px-2.5 py-1 rounded-sm">
+                {tag}
+              </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -5,13 +5,13 @@ export default {
     "*.{js,ts,jsx,tsx,mdx}",
   ],
   darkMode: ["class", "class"],
+  // tailwind.config.js
   theme: {
     extend: {
       fontFamily: {
-        soul: ['"My Soul"', "cursive"],
-        playfair: ['"Playfair Display"', "serif"],
-        inter: ['"Inter"', "sans-serif"],
-        saint: ['"Mrs Saint Delafield"', "cursive"],
+        heading: ['"Playfair Display"', 'serif'],
+        body: ['"Manrope"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
 
       colors: {
