@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import CornerMenu from "../components/navigation/CornerMenu";
+import TopNav from "../components/navigation/TopNav";
 import Hero from "../components/sections/Hero";
 import About from "../components/sections/About";
 import Services from "../components/sections/Services";
@@ -13,7 +13,7 @@ import ScrollToTop from "../components/ui/ScrollToTop";
 ---
 
 <Layout title="Samuel Dorkey - Freelance Software Developer">
-  <CornerMenu client:load />
+  <TopNav client:load />
 
   <main>
     <Hero client:load />

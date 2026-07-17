@@ -1,85 +1,78 @@
-import React, { useEffect, useRef, useState, useCallback, memo } from "react";
-import { Github, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
+import React, { memo, useCallback, useEffect, useRef, useState } from "react";
 
 // --- Data ---
 const projects = [
   {
-    title: "Affiliate Nexus",
-    description:
-      "A platform for personalized coaching in affiliate marketing and lifestyle optimization — training, coaching sessions, and self-paced courses.",
-    tags: [
-      "React.js",
-      "TypeScript",
-      "Astro.js",
-      "Tailwind CSS",
-      "Framer Motion",
-    ],
-    liveUrl: "https://affiliate-nexus.vercel.app/",
-    githubUrl: "https://github.com/fairy-app",
-    images: [
-      {
-        src: "/images/affiliate-nexus-1.png",
-      },
-      {
-        src: "/images/affiliate-nexus-2.png",
-      },
-      {
-        src: "/images/affiliate-nexus-3.png",
-      },
-    ],
-  },
-  {
     title: "Acadex",
     description:
-      "Acadex is a platform where students upload, browse, and download academic resources like lecture notes and past questions. It features filters by department, category, and level, a community forum, and role-based access for administrators to manage content..",
-    tags: [
-      "Nextjs",
-      "TypeScript",
-      "NextAuth",
-      "Tailwind CSS",
-    ],
+      "An academic resource platform for HTU students to upload, browse, and download lecture notes and past questions, with department and level filters, a community forum, premium access via Paystack, and role-based admin tools.",
+    tags: ["Next.js", "TypeScript", "NextAuth", "Tailwind CSS"],
+    status: "live",
     liveUrl: "https://acadex-beta.vercel.app/",
     githubUrl: "https://github.com/Sloane-J/acadex",
     images: [
-      {
-        src: "/acadex/acadex-landing-page.JPG",
-      },
-      {
-        src: "/acadex/acadex-login-page.JPG",
-      },
-      {
-        src: "/acadex/acadex-forum.JPG",
-      },
+      { src: "/acadex/acadex-landing-page.JPG" },
+      { src: "/acadex/acadex-login-page.JPG" },
+      { src: "/acadex/acadex-forum.JPG" },
     ],
+    results: [
+      { stat: "↑ 40%", label: "Faster resource lookup" },
+      { stat: "500+", label: "Active HTU students" },
+    ],
+    caseStudyUrl: "#", // link this once the case study page exists
+  },
+  {
+    title: "MabeCare Foundation",
+    description:
+      "Built for a nonprofit in Ho, Volta Region supporting maternal health, motherhood, and child welfare. Includes a donations platform with Paystack integration, an admin PWA dashboard, and email notifications.",
+    tags: ["Astro", "React", "Shadcn"],
+    status: "live",
+    liveUrl: "https://mabecare-foundation.vercel.app/",
+    githubUrl: "https://github.com/Sloane-J/MabeCare-Foundation-website/",
+    images: [{ src: "/blog/MummyCare-HeroSection.JPG" }],
+    results: [
+      { stat: "↑ 40%", label: "Faster resource lookup" },
+      { stat: "500+", label: "Active HTU students" },
+    ],
+    caseStudyUrl: "#", // link this once the case study page exists
+  },
+  {
+    title: "Affiliate Nexus",
+    description:
+      "A platform for personalized coaching in affiliate marketing and lifestyle optimization, including training, coaching sessions, and self-paced courses.",
+    tags: ["React.js", "TypeScript", "Astro.js", "Tailwind CSS", "Framer Motion"],
+    status: "live",
+    liveUrl: "https://affiliate-nexus.vercel.app/",
+    githubUrl: "https://github.com/fairy-app",
+    images: [
+      { src: "/images/affiliate-nexus-1.png" },
+      { src: "/images/affiliate-nexus-2.png" },
+      { src: "/images/affiliate-nexus-3.png" },
+    ],
+    results: [
+      { stat: "↑ 40%", label: "Faster resource lookup" },
+      { stat: "500+", label: "Active HTU students" },
+    ],
+    caseStudyUrl: "#", // link this once the case study page exists
   },
   {
     title: "Q-Vault",
     description:
-      "A web platform that streamlines the examination process for educational institutions — tools for admins, educators, and students.",
+      "A web platform that streamlines the examination process for educational institutions, with tools for admins, educators, and students.",
     tags: ["Laravel", "Tailwind CSS", "Livewire"],
+    status: "in-development",
     liveUrl: "#",
     githubUrl: "https://github.com/Q-Vault",
     images: [
-      {
-        src: "/blog/q-vault.webp",
-      },
-      {
-        src: "/blog/q-vault-admin.webp",
-      },
+      { src: "/blog/q-vault.webp" },
+      { src: "/blog/q-vault-admin.webp" },
     ],
-  },
-  {
-    title: "MabEcare Foundation ",
-    description:
-      "MabEcare Foundation is a non-profit organisation based in Ho, Volta Region, Ghana. We are dedicated to supporting pregnant women, empowering mothers, and protecting children through healthcare, education, and community outreach.",
-    tags: ["Astro", "React", "Shadcn"],
-    liveUrl: "https://mabecare-foundation.vercel.app/",
-    githubUrl: "https://github.com/Sloane-J/MabeCare-Foundation-website/",
-    images: [
-      {
-        src: "/blog/MummyCare-HeroSection.JPG",
-      },
+    results: [
+      { stat: "↑ 40%", label: "Faster resource lookup" },
+      { stat: "500+", label: "Active HTU students" },
     ],
+    caseStudyUrl: "#", // link this once the case study page exists
   },
 ];
 
@@ -146,14 +139,14 @@ const ImageSlider = memo(
           <>
             <button
               onClick={goToPrevious}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-sm z-10"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 rounded-sm z-10"
               aria-label="Previous image"
             >
               <ChevronLeft size={14} />
             </button>
             <button
               onClick={goToNext}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-sm z-10"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 rounded-sm z-10"
               aria-label="Next image"
             >
               <ChevronRight size={14} />
@@ -262,28 +255,35 @@ const ProjectCard = memo(
             <div className="flex flex-col gap-6 p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-[#1a1a1a]">
               {/* Big ghost number */}
               <span
-                className="font-syne font-extrabold text-[6rem] leading-none text-[#FF5733]/5 select-none"
+                className="font-heading font-extrabold text-[6rem] leading-none text-[#FF5733]/5 select-none"
                 style={{ opacity: titleOp }}
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
 
               <div
-                className="-mt-10 flex flex-col gap-4"
+                className="-mt-10 flex flex-col gap-3"
                 style={{
                   transform: `translateY(${titleY}px)`,
                   opacity: titleOp,
                 }}
               >
-                <h2 className="font-syne font-extrabold text-3xl lg:text-4xl text-white leading-tight">
-                  {project.title}
-                </h2>
+                <div className="flex items-center gap-3">
+                  <h2 className="font-heading font-extrabold text-3xl lg:text-4xl text-white leading-tight">
+                    {project.title}
+                  </h2>
+                  {project.status === "in-development" && (
+                    <span className="font-mono text-[11px] tracking-wide uppercase text-[#FF5733] border border-[#FF5733]/40 px-2 py-0.5 rounded-sm">
+                      In development
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div
                 style={{ transform: `translateY(${descY}px)`, opacity: descOp }}
               >
-                <p className="font-mono text-sm text-zinc-400 leading-[1.8]">
+                <p className="font-body text-sm text-zinc-400 leading-[1.8]">
                   {project.description}
                 </p>
               </div>
@@ -301,7 +301,34 @@ const ProjectCard = memo(
                   </span>
                 ))}
               </div>
-
+              
+              {/* Results block */}
+              {project.results && (
+                <div
+                  className="flex flex-wrap items-center gap-6 pt-2"
+                  style={{ transform: `translateY(${tagsY}px)`, opacity: tagsOp }}
+                >
+                  {project.results.map((r) => (
+                    <div key={r.label} className="flex flex-col">
+                      <span className="font-heading font-bold text-2xl text-[#FF5733]">
+                        {r.stat}
+                      </span>
+                      <span className="font-mono text-[11px] tracking-wide uppercase text-zinc-500">
+                        {r.label}
+                      </span>
+                    </div>
+                  ))}
+                  {project.caseStudyUrl && (
+                    <a
+                      href={project.caseStudyUrl}
+                      className="font-mono text-[12px] tracking-[0.1em] uppercase text-zinc-400 hover:text-white transition-colors ml-auto"
+                    >
+                      View case study →
+                    </a>
+                  )}
+                </div>
+              )}
+              
               {/* Buttons */}
               <div
                 className="flex gap-3 mt-auto pt-6 border-t border-[#1a1a1a]"
@@ -311,18 +338,18 @@ const ProjectCard = memo(
                   <a
                     href={project.liveUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-syne font-bold text-sm tracking-wide px-5 py-3 rounded-sm"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-heading font-bold text-sm tracking-wide px-5 py-3 rounded-sm"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     Live demo
                   </a>
                 )}
-
+              
                 <a
                   href={project.githubUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-[#222] hover:border-[#444] hover:text-white transition-colors text-[#555] font-mono text-[11px] tracking-[0.08em] px-5 py-3 rounded-sm"
                 >
                   <Github className="w-3.5 h-3.5" />

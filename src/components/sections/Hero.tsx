@@ -8,15 +8,12 @@ export default function Hero() {
 
   const fadeUp = useMemo(
     () => ({
-      hidden: {
-        opacity: 0,
-        y: 20,
-      },
+      hidden: { opacity: 0, y: 16 },
       visible: (i: number) => ({
         opacity: 1,
         y: 0,
         transition: {
-          duration: shouldReduceMotion ? 0 : 0.4,
+          duration: shouldReduceMotion ? 0 : 0.5,
           delay: shouldReduceMotion ? 0 : i * 0.08,
           ease: "easeOut",
         },
@@ -25,152 +22,109 @@ export default function Hero() {
     [shouldReduceMotion],
   );
 
-  const stats = [
-    { label: "Based in", value: "Accra, Ghana" },
-    { label: "Specialisation", value: "Laravel · React · Nextjs · AstroJS" },
-    { label: "Status", value: "Open to freelance & contracts" },
-  ];
-
-  const stack = ["React", "Astro", "TypeScript", "Nextjs"];
-
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="min-h-screen flex flex-col bg-[#080807] px-6 lg:px-10"
+      className="bg-[#F4F2ED] pt-[76px]"
     >
-      {/* Top bar */}
-      <div className="flex items-center justify-between py-7 border-b border-[#1a1a1a]">
-        <div className="flex items-center gap-3">
-          <img
-            src="/images/samuel-dorkey-logo.png"
-            alt="Samuel Dorkey logo"
-            className="w-8 h-8 object-contain"
-          />
-          <span className="font-heading font-bold text-sm text-white tracking-wide">
-            Samuel Dorkey
-          </span>
-        </div>
-      </div>
-
-      {/* Main Structural Frame */}
-      <div className="flex-1 flex flex-col justify-center border-x border-[#1a1a1a] py-20">
-        <div className="max-w-5xl w-full mx-auto flex flex-col gap-10 px-4 lg:px-8">
-          <motion.span
-            custom={0}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="flex items-center gap-3 font-mono text-[12px] tracking-[0.15em] uppercase text-[#FF5733]"
-          >
-            <div className="w-10 h-px bg-[#333]" aria-hidden="true" />
-            001 / Introduction
-          </motion.span>
-
-          {/* Single line name layout */}
-          <motion.h1
+      {/* Grid frame */}
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 border-b border-[#E4E0D8]">
+        {/* Heading, spans 3 columns */}
+        <motion.div
+          custom={0}
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="lg:col-span-3 border-r-0 lg:border-r border-[#E4E0D8] px-6 lg:px-10 py-16 lg:py-24 flex items-center"
+        >
+          <h1
             id="hero-heading"
-            custom={1}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="font-heading font-extrabold text-[clamp(2.2rem,6vw,5.5rem)] leading-none text-white tracking-tight"
+            className="font-heading font-extrabold text-[clamp(2.2rem,5.5vw,4.2rem)] leading-[1.05] text-[#0D0D0C] tracking-tight"
           >
-            Samuel <span className="text-[#FF5733]">Dorkey</span>
-          </motion.h1>
-
-          <motion.div
-            custom={2}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="flex items-center gap-4 w-full max-w-2xl"
-          >
-            <span className="font-mono text-[12px] tracking-[0.18em] uppercase text-[#777] sm:whitespace-nowrap">
-              Software Developer
-            </span>
-            <div className="flex-1 h-px bg-[#1e1e1e]" aria-hidden="true" />
-            <span className="font-mono text-[12px] tracking-[0.18em] uppercase text-[#777] sm:whitespace-nowrap">
-              Available for work
-            </span>
-          </motion.div>
-
-          <motion.p
-            custom={3}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="font-body text-base text-zinc-400 leading-[1.8] max-w-xl"
-          >
-            I build e-commerce, point-of-sale, and business management
-            platforms for growing African businesses, with educational and
-            nonprofit-facing tools where the problem calls for it.
+            A full stack
             <br />
-            <br />
-            4+ years shipping production software end to end. Recent
-            projects include Ledgr, Acadex, and Expiro, with new platforms
-            launching soon.
-          </motion.p>
+            <span className="text-[#B45309]">software studio.</span>
+          </h1>
+        </motion.div>
 
-          <motion.div
-            custom={4}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="flex flex-wrap gap-3 pt-4"
+        {/* Empty spacer column, desktop only, matches reference's open grid cell */}
+        <div className="hidden lg:block border-r border-[#E4E0D8]" />
+
+        {/* CTA cell */}
+        <motion.div
+          custom={1}
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="lg:col-span-1 px-6 lg:px-10 py-10 lg:py-24 flex items-center justify-start lg:justify-center border-t lg:border-t-0 border-[#E4E0D8]"
+        >
+          <a
+            href="/quote"
+            className="group inline-flex items-center gap-3 bg-[#0D0D0C] hover:opacity-85 transition-opacity text-white font-heading font-bold text-sm tracking-wide pl-6 pr-2 py-2 rounded-full"
           >
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-heading font-bold text-sm tracking-wide px-6 py-3.5 rounded-sm"
-            >
-              Start a project →
-            </a>
-
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 border border-[#222] hover:border-[#444] hover:text-white transition-colors text-[#555] font-mono text-[12px] tracking-[0.1em] px-6 py-3.5 rounded-sm"
-            >
-              Explore work ↓
-            </a>
-          </motion.div>
-
-          <motion.dl
-            custom={5}
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-12 mt-12 border-t border-[#1a1a1a]"
-          >
-            {stats.map((item, i) => (
-              <div key={i} className="flex flex-col gap-1.5">
-                <dt className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-500">
-                  {item.label}
-                </dt>
-                <dd className="font-mono text-sm text-[#777]">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </motion.dl>
-        </div>
+            Get a quote
+            <span className="w-8 h-8 flex items-center justify-center bg-[#B45309] rounded-full transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                strokeWidth="2.5"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7M17 7H7M17 7V17" />
+              </svg>
+            </span>
+          </a>
+        </motion.div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="flex items-center justify-between py-5 border-t border-[#1a1a1a]">
-        <div className="flex items-center gap-3 font-mono text-[12px] tracking-[0.15em] uppercase text-zinc-400">
-          <div className="w-10 h-px bg-[#333]" aria-hidden="true" />
-          Scroll to explore
+      {/* Photo block */}
+      <motion.div
+        custom={2}
+        variants={fadeUp}
+        initial="hidden"
+        animate="visible"
+        className="max-w-7xl mx-auto px-6 lg:px-10 py-10 lg:py-14"
+      >
+        <div className="relative w-full h-[420px] lg:h-[560px] overflow-hidden rounded-md bg-[#0D0D0C]">
+          <img
+            src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=2000&auto=format&fit=crop"
+            alt="Close-up of code displayed on a computer screen"
+            className="w-full h-full object-cover opacity-80"
+            loading="eager"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+
+          <div className="absolute bottom-6 left-6 lg:bottom-10 lg:left-10 max-w-md">
+            <p className="font-body text-sm lg:text-base text-white/90 leading-relaxed">
+              We design and build full stack software, from storefronts and
+              dashboards to internal tools, engineered to grow with your
+              business.
+            </p>
+          </div>
+
+          <a
+            href="#projects"
+            className="absolute bottom-6 right-6 lg:bottom-10 lg:right-10 inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors"
+          >
+            View our work
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path d="M7 17L17 7M17 7H7M17 7V17" />
+            </svg>
+          </a>
         </div>
-        <ul className="flex flex-wrap gap-2" role="list">
-          {stack.map((tag) => (
-            <li key={tag}>
-              <span className="font-mono text-[12px] tracking-wide text-zinc-400 border border-[#1e1e1e] px-2.5 py-1 rounded-sm">
-                {tag}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      </motion.div>
     </section>
   );
 }

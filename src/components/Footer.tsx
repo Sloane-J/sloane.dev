@@ -1,15 +1,15 @@
 "use client";
 
-import { memo, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Github,
-  Twitter,
-  Linkedin,
-  Mail,
   ArrowUp,
   ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  Twitter,
 } from "lucide-react";
+import { memo, useState } from "react";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/Sloane-J", label: "GitHub" },
@@ -26,7 +26,7 @@ const quickLinks = [
   { name: "About", href: "#about", num: "01" },
   { name: "Services", href: "#services", num: "02" },
   { name: "Projects", href: "#projects", num: "03" },
-  { name: "Contact", href: "#contact", num: "04" },
+  { name: "Get a quote", href: "/quote", num: "04" },
 ];
 
 function Footer() {
@@ -38,18 +38,17 @@ function Footer() {
 
   return (
     <footer className="bg-[#080807] px-6 lg:px-10 pb-12 pt-4">
-      {/* Structural Brutalist Grid */}
+      {/* Structural Grid */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 border border-[#1a1a1a]">
-        {/* Left Column — Brand Hero */}
+        {/* Left Column, Brand */}
         <div className="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#1a1a1a]">
           <div className="flex flex-col gap-6">
             <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#FF5733]">
               007 / Brand
             </span>
 
-            {/* Word-by-word typography match */}
             <div className="flex flex-wrap gap-x-3 gap-y-1">
-              {["Sloane", "Design", "Studio."].map((word, i) => (
+              {["Sloane", "Dev."].map((word, i) => (
                 <motion.span
                   key={i}
                   initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
@@ -60,7 +59,7 @@ function Footer() {
                     delay: i * 0.08,
                     ease: [0.25, 0.4, 0.25, 1],
                   }}
-                  className="font-syne font-extrabold text-3xl lg:text-4xl text-white leading-none"
+                  className="font-heading font-extrabold text-3xl lg:text-4xl text-white leading-none"
                 >
                   {i === 0 ? (
                     <span className="text-[#FF5733]">{word}</span>
@@ -71,26 +70,15 @@ function Footer() {
               ))}
             </div>
 
-            <p className="font-mono text-sm text-[#555] leading-[1.85] max-w-sm mt-2">
-              Crafting high-performance digital architecture that integrates
-              structural programming with minimal, balanced aesthetics.
+            <p className="font-body text-sm text-[#555] leading-[1.85] max-w-sm mt-2">
+              We build full stack software, from storefronts and dashboards
+              to internal tools, with the same care whether the project is
+              small or complex.
             </p>
-          </div>
-
-          <div className="mt-12 lg:mt-0">
-            <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-400 block mb-2">
-              Status
-            </span>
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5733] animate-pulse" />
-              <span className="font-mono text-sm text-white">
-                Available for new projects
-              </span>
-            </div>
           </div>
         </div>
 
-        {/* Center Column — Quick Links Grid Section */}
+        {/* Center Column, Navigation */}
         <div className="lg:col-span-3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#1a1a1a]">
           <div className="p-6 border-b border-[#1a1a1a]">
             <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-400">
@@ -108,7 +96,7 @@ function Footer() {
                   <span className="font-mono text-[12px] text-zinc-400 group-hover:text-[#FF5733]/50 transition-colors">
                     {link.num}
                   </span>
-                  <span className="font-syne font-bold text-sm text-white group-hover:text-[#FF5733] transition-colors">
+                  <span className="font-heading font-bold text-sm text-white group-hover:text-[#FF5733] transition-colors">
                     {link.name}
                   </span>
                 </div>
@@ -118,11 +106,11 @@ function Footer() {
           </div>
         </div>
 
-        {/* Right Column — Social Links Matrix */}
+        {/* Right Column, Social */}
         <div className="lg:col-span-4 flex flex-col justify-between">
           <div className="p-6 border-b border-[#1a1a1a] flex items-center justify-between">
             <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-400">
-              Connect Ecosystem
+              Find us
             </span>
           </div>
 
@@ -137,7 +125,6 @@ function Footer() {
                 onHoverEnd={() => setHoveredSocial(null)}
                 className="group relative flex flex-col justify-between p-6 hover:bg-[#0d0d0c] transition-colors overflow-hidden min-h-[110px]"
               >
-                {/* Micro-shimmer on grid cell hover */}
                 <motion.div
                   className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF5733]/5 to-transparent -skew-x-12"
                   initial={{ x: "-200%" }}
@@ -159,12 +146,12 @@ function Footer() {
             ))}
           </div>
 
-          {/* Core Action Cell */}
+          {/* Back to top */}
           <button
             onClick={scrollToTop}
             className="group w-full p-5 bg-[#0d0d0c] hover:bg-[#121211] border-t border-[#1a1a1a] flex items-center justify-between transition-colors font-mono text-[12px] tracking-[0.2em] uppercase text-[#555] hover:text-[#FF5733]"
           >
-            <span>Back to architecture apex</span>
+            <span>Back to top</span>
             <div className="w-7 h-7 flex items-center justify-center border border-[#1a1a1a] group-hover:border-[#FF5733]/30 rounded-sm transition-colors">
               <ArrowUp className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FF5733] transition-colors" />
             </div>
@@ -175,21 +162,21 @@ function Footer() {
       {/* Ground-level Meta Information */}
       <div className="max-w-6xl mx-auto mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 px-2">
         <p className="font-mono text-[12px] tracking-wide text-zinc-400">
-          © {new Date().getFullYear()} Samuel Dorkey Jr
+          © {new Date().getFullYear()} Sloane Dev
         </p>
         <div className="flex items-center gap-6 font-mono text-[12px]">
           <a
             href="#"
             className="text-zinc-400 hover:text-[#FF5733] transition-colors tracking-wide"
           >
-            Privacy Context
+            Privacy Policy
           </a>
           <span className="text-[#1a1a1a] select-none">/</span>
           <a
             href="#"
             className="text-zinc-400 hover:text-[#FF5733] transition-colors tracking-wide"
           >
-            Terms Protocol
+            Terms of Service
           </a>
         </div>
       </div>

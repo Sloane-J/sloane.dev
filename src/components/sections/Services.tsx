@@ -6,10 +6,10 @@ import { Rocket } from "lucide-react";
 const services = [
   {
     num: "01",
-    title: "Frontend Development",
+    title: "E-Commerce & POS Systems",
     description:
-      "Fast, accessible interfaces built for production — not just prototypes.",
-    tools: ["React", "Astro", "TypeScript", "Tailwind CSS"],
+      "Custom storefronts, point-of-sale, and inventory platforms, installable as PWAs so in-store checkout keeps working offline.",
+    tools: ["Paystack", "Drizzle", "PWA", "Service Workers"],
     accent: "#FF5733",
   },
   {
@@ -22,10 +22,10 @@ const services = [
   },
   {
     num: "03",
-    title: "Mobile Development",
+    title: "Frontend Development",
     description:
-      "Cross-platform apps with offline support and native device integrations.",
-    tools: ["Flutter","React Native", "Expo", "PWA"],
+      "Fast, accessible interfaces built for production, not just prototypes.",
+    tools: ["React", "Astro", "TypeScript", "Tailwind CSS"],
     accent: "#E91E63",
   },
   {
@@ -79,16 +79,15 @@ export default function Services() {
                 <div
                   className="w-2 h-2 rounded-full"
                   style={{ background: service.accent }}
-                  role="presentation"
-                  aria-label={`${service.title} indicator`}
+                  aria-hidden="true"
                 />
               </div>
 
-              <h3 className="font-syne text-xl font-bold text-white leading-snug">
+              <h3 className="font-heading text-xl font-bold text-white leading-snug">
                 {service.title}
               </h3>
 
-              <p className="font-mono text-sm text-[#888] leading-relaxed">
+              <p className="font-body text-sm text-[#888] leading-relaxed">
                 {service.description}
               </p>
 
@@ -116,7 +115,7 @@ export default function Services() {
         >
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-syne font-bold text-sm tracking-wide px-7 py-3.5 rounded-sm"
+            className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-heading font-bold text-sm tracking-wide px-7 py-3.5 rounded-sm"
           >
             <Rocket className="w-4 h-4" />
             Start a project

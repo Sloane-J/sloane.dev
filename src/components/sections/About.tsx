@@ -18,7 +18,7 @@ const fadeIn = (delay = 0) => ({
 });
 
 const meta = [
-  { label: "Focus", value: "Full stack & Mobile" },
+  { label: "Focus", value: "Full stack & Web" },
   {
     label: "Status",
     value: (
@@ -44,7 +44,7 @@ const About = () => {
 
       {/* Main grid */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 border border-[#1a1a1a]">
-        {/* Left — photo */}
+        {/* Left, photo */}
         <motion.div
           variants={fadeIn(0.1)}
           initial="hidden"
@@ -54,7 +54,7 @@ const About = () => {
         >
           <img
             src="/images/samuel-dorkey.jpg"
-            alt="Samuel Dorkey Jr — Software Developer"
+            alt="Samuel Dorkey Jr, Software Developer"
             className="w-full h-full object-cover object-top absolute inset-0"
             onError={(e) => {
               e.currentTarget.src =
@@ -63,30 +63,20 @@ const About = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-transparent to-transparent" />
           <span className="absolute bottom-5 left-5 font-mono text-[12px] tracking-[0.15em] uppercase text-[#555]">
-            Samuel D. Jr — Accra, Ghana
+            Samuel D. Jr, Accra, Ghana
           </span>
         </motion.div>
 
-        {/* Right — content */}
+        {/* Right, content */}
         <div className="flex flex-col border-t lg:border-t-0 lg:border-l border-[#1a1a1a]">
           {/* Bio block */}
           <div className="flex flex-col gap-5 p-8 lg:p-10 border-b border-[#1a1a1a]">
-            <motion.span
-              variants={fadeUp(0.15)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-400"
-            >
-              003 / About
-            </motion.span>
-
             <motion.h2
               variants={fadeUp(0.2)}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="font-syne font-extrabold text-3xl lg:text-4xl text-white leading-none"
+              className="font-heading font-extrabold text-3xl lg:text-4xl text-white leading-none"
             >
               Software
               <span className="text-[#FF5733]"> Developer</span>
@@ -97,10 +87,15 @@ const About = () => {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="font-mono text-sm text-zinc-400 leading-[1.85]"
+              className="font-body text-sm text-zinc-400 leading-[1.85]"
             >
-              I build full stack web apps, mobile applications, and
-              production-ready digital products. Building cohesive, production-ready software for underserved markets: financial tools, educational platforms, and retail systems. Open-source work includes Legdr, Acadex, Expiro — and more.
+              I'm a software developer with 4+ years shipping production
+              applications end to end, from storefronts and point-of-sale
+              systems to admin dashboards and internal tools. At Sloane Dev,
+              we take on full stack work across the board, scoping each
+              project to what a business actually needs rather than a fixed
+              template. Recent work includes Ledgr, Acadex, and Expiro, with
+              new platforms launching soon.
             </motion.p>
           </div>
 
@@ -138,7 +133,7 @@ const About = () => {
           >
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-syne font-bold text-sm tracking-wide px-6 py-3.5 rounded-sm"
+              className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-heading font-bold text-sm tracking-wide px-6 py-3.5 rounded-sm"
             >
               Start a project →
             </a>
