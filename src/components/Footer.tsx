@@ -38,10 +38,10 @@ function Footer() {
 
   return (
     <footer className="bg-[#080807]/95 px-6 lg:px-10 pb-12 pt-4">
-      {/* Structural Grid */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 border border-[#1a1a1a]">
+      {/* Structural Grid, edge to edge, no width cap */}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-12 border border-[#1a1a1a] min-h-[440px] lg:min-h-[380px]">
         {/* Left Column, Brand */}
-        <div className="lg:col-span-5 p-8 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#1a1a1a]">
+        <div className="lg:col-span-5 p-8 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#1a1a1a]">
           <div className="flex flex-col gap-6">
             <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#FF5733]">
               007 / Brand
@@ -59,7 +59,7 @@ function Footer() {
                     delay: i * 0.08,
                     ease: [0.25, 0.4, 0.25, 1],
                   }}
-                  className="font-heading font-extrabold text-3xl lg:text-4xl text-white leading-none"
+                  className="font-heading font-extrabold text-4xl lg:text-5xl text-white leading-none"
                 >
                   {i === 0 ? (
                     <span className="text-[#FF5733]">{word}</span>
@@ -70,11 +70,19 @@ function Footer() {
               ))}
             </div>
 
-            <p className="font-body text-sm text-[#555] leading-[1.85] max-w-sm mt-2">
+            <p className="font-body text-base text-[#666] leading-[1.85] max-w-md mt-2">
               We build full stack software, from storefronts and dashboards
               to internal tools, with the same care whether the project is
               small or complex.
             </p>
+          </div>
+
+          {/* Availability status, fills the previously empty bottom space */}
+          <div className="mt-10 flex items-center gap-2.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5733] animate-pulse" />
+            <span className="font-mono text-[12px] tracking-[0.15em] uppercase text-zinc-400">
+              Available for new projects
+            </span>
           </div>
         </div>
 
@@ -90,17 +98,17 @@ function Footer() {
               <a
                 key={i}
                 href={link.href}
-                className="group flex items-center justify-between p-5 hover:bg-[#0d0d0c] transition-colors duration-200"
+                className="group flex items-center justify-between p-6 hover:bg-[#0d0d0c] transition-colors duration-200"
               >
                 <div className="flex items-center gap-4">
                   <span className="font-mono text-[12px] text-zinc-400 group-hover:text-[#FF5733]/50 transition-colors">
                     {link.num}
                   </span>
-                  <span className="font-heading font-bold text-sm text-white group-hover:text-[#FF5733] transition-colors">
+                  <span className="font-heading font-bold text-base text-white group-hover:text-[#FF5733] transition-colors">
                     {link.name}
                   </span>
                 </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#222] group-hover:text-[#FF5733]/60 transition-colors transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 duration-200" />
+                <ArrowUpRight className="w-4 h-4 text-[#222] group-hover:text-[#FF5733]/60 transition-colors transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 duration-200" />
               </a>
             ))}
           </div>
@@ -123,7 +131,7 @@ function Footer() {
                 rel="noopener noreferrer"
                 onHoverStart={() => setHoveredSocial(i)}
                 onHoverEnd={() => setHoveredSocial(null)}
-                className="group relative flex flex-col justify-between p-6 hover:bg-[#0d0d0c] transition-colors overflow-hidden min-h-[110px]"
+                className="group relative flex flex-col justify-between p-6 hover:bg-[#0d0d0c] transition-colors overflow-hidden min-h-[120px]"
               >
                 <motion.div
                   className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF5733]/5 to-transparent -skew-x-12"
@@ -159,8 +167,8 @@ function Footer() {
         </div>
       </div>
 
-      {/* Ground-level Meta Information */}
-      <div className="max-w-6xl mx-auto mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 px-2">
+      {/* Ground-level Meta Information, edge to edge to match */}
+      <div className="w-full mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 px-2">
         <p className="font-mono text-[12px] tracking-wide text-zinc-400">
           © {new Date().getFullYear()} Sloane Dev
         </p>
