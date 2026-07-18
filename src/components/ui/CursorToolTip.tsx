@@ -42,7 +42,7 @@ export default function CursorTooltip({
           style={{ left: springX, top: springY }}
           className="absolute z-20 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
         >
-          <span className="inline-block bg-white text-[#0D0D0C] font-mono text-[16px] tracking-[0.15em] uppercase px-4 py-2 rounded-md border border-white/10 whitespace-nowrap">
+          <span className="inline-block bg-white text-[#0D0D0C] font-mono text-[12px] tracking-[0.15em] uppercase px-4 py-2 rounded-md border border-white/10 whitespace-nowrap">
             {label}
           </span>
         </motion.div>

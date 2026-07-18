@@ -262,7 +262,7 @@ const Projects = () => {
 
       {/* Fixed stage */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
-        <div className="w-full max-w-6xl mx-auto px-4 lg:px-10">
+        <div className="w-full px-6 lg:px-10">
           <div className="grid lg:grid-cols-5 border border-[#1a1a1a] bg-[#080807] min-h-[550px] lg:min-h-[500px]">
             {/* Left Column: Text content */}
             <div className="lg:col-span-2 flex flex-col p-6 lg:p-8 border-b lg:border-b-0 lg:border-r border-[#1a1a1a] h-[350px] lg:h-auto">

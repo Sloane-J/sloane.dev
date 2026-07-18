@@ -42,9 +42,9 @@ export default function Hero() {
             id="hero-heading"
             className="font-heading font-extrabold text-[clamp(2.2rem,5.5vw,4.2rem)] leading-[1.05] text-[#0D0D0C] tracking-tight"
           >
-            A full stack
+            Engineering scalable
             <br />
-            <span className="text-[#FF5733]">software studio.</span>
+            <span className="text-[#FF5733]">software solutions.</span>
           </h1>
         </motion.div>
 
@@ -82,19 +82,19 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Photo block, flex-1 to fill remaining space without exceeding vh */}
+      {/* Photo block, pushed to bottom */}
       <motion.div
         custom={2}
         variants={fadeUp}
         initial="hidden"
         animate="visible"
-        className="px-6 lg:px-10 py-6 lg:py-8 flex-1 min-h-0"
+        className="px-6 lg:px-10 flex-1 flex flex-col justify-end pb-6 lg:pb-10"
       >
-        <div className="relative w-full h-full overflow-hidden rounded-md bg-[#0D0D0C]">
+        <div className="relative w-full overflow-hidden rounded-md bg-[#0D0D0C]">
           <img
             src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=2000&auto=format&fit=crop"
             alt="Close-up of code displayed on a computer screen"
-            className="w-full h-full object-cover opacity-80"
+            className="w-full h-[300px] lg:h-[400px] object-cover opacity-80"
             loading="eager"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
@@ -102,16 +102,12 @@ export default function Hero() {
             <p className="font-body text-sm lg:text-base text-white/90 leading-relaxed">
               <span className="font-bold">People first software, built to last.</span>
               <br />
-              We don't just write code. We solve real problems. Whether it's a
-              customer facing platform, an internal tool, or a full stack
-              application, everything we build starts with understanding the
-              humans behind the screen. Every project starts with people.
-              That's the difference.
+              We do more than write code; we solve real problems. Whether building internal tools or customer platforms, every application we create is driven by the people using it.
             </p>
           </div>
           <a
             href="#projects"
-            className="absolute bottom-6 right-6 lg:bottom-10 lg:right-10 inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors"
+            className="absolute bottom-6 right-6 lg:bottom-10 lg:right-10 inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.15em] uppercase text-[#FF5733] hover:text-white transition-colors"
           >
             View our work
             <svg

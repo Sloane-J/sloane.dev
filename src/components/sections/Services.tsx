@@ -9,33 +9,47 @@ const services = [
     title: "Frontend Engineering",
     description:
       "Marketing sites, landing pages, and interactive interfaces built with performance, accessibility, and maintainability at the core.",
+    examples: "Landing pages, portfolio sites, corporate websites, interactive dashboards.",
     accent: "#FF5733",
+    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200&auto=format&fit=crop",
   },
   {
     num: "02",
-    title: "Fullstack Development",
+    title: "Website Redesigns & Overhauls",
     description:
-      "End-to-end applications connecting polished frontends to robust backends, databases, and third-party integrations.",
-    accent: "#2196F3",
+      "Taking outdated, slow, or clunky websites and rebuilding them with modern frameworks, clean UI, and better performance without losing existing SEO equity.",
+    examples: "Legacy site migrations, framework upgrades, UI/UX modernizations, performance overhauls.",
+    accent: "#FF9800",
+    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=1200&auto=format&fit=crop",
   },
   {
     num: "03",
-    title: "SaaS & Product Engineering",
+    title: "Fullstack & Product Engineering",
     description:
-      "Multi-tenant products with authentication, billing, and onboarding, taken from a working MVP to a real V1.",
-    accent: "#E91E63",
+      "End-to-end applications connecting polished frontends to robust backends, databases, and APIs. From MVPs to multi-tenant SaaS platforms with authentication, billing, and onboarding.",
+    examples: "SaaS platforms, client portals, booking systems, API-driven applications.",
+    accent: "#2196F3",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
   },
   {
     num: "04",
+    title: "Systems & Tooling",
+    description:
+      "CLI tools, desktop applications, automation scripts, and developer utilities built with Go. Fast, portable, and designed to run reliably across environments.",
+    examples: "Terminal-based tools, cross-platform desktop apps, build scripts, internal dev tooling.",
+    accent: "#E91E63",
+    image: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=1200&auto=format&fit=crop",
+  },
+  {
+    num: "05",
     title: "Deployment, SEO & Ongoing Support",
     description:
       "Launch infrastructure, technical SEO, and continued upkeep, so what we ship keeps performing after handover.",
+    examples: "CI/CD pipelines, hosting setup, Core Web Vitals optimization, maintenance retainers.",
     accent: "#4CAF50",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
   },
 ];
-
-const IMAGE_SRC =
-  "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop";
 
 const rowVariants = {
   hidden: { opacity: 0, y: 24 },
@@ -68,8 +82,7 @@ export default function Services() {
           </h2>
         </motion.div>
 
-        {/* Rows */}
-        <div className="border-t border-[#1e1e1e]">
+        <div className="relative flex flex-col gap-6 pb-20">
           {services.map((service, i) => (
             <motion.div
               key={service.num}
@@ -78,70 +91,74 @@ export default function Services() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
-              className="group grid grid-cols-1 lg:grid-cols-[100px_1fr_280px_1fr_60px] items-center gap-4 lg:gap-8 py-8 lg:py-10 border-b border-[#1e1e1e] hover:bg-white/[0.02] transition-colors duration-200"
+              className="sticky flex flex-col lg:flex-row items-center gap-8 lg:gap-12 p-8 lg:p-14 rounded-3xl border border-[#1e1e1e] bg-[#0c0c0b] shadow-xl overflow-hidden group"
+              style={{ top: `calc(120px + ${i * 24}px)` }}
             >
-              {/* Number */}
-              <span className="font-mono text-sm text-[#555] tracking-wide">
-                ({service.num})
-              </span>
+              <div
+                className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none"
+                style={{
+                  background: `radial-gradient(circle at center, ${service.accent}, transparent 70%)`,
+                }}
+                aria-hidden="true"
+              />
 
-              {/* Title */}
-              <div>
-                <span className="font-mono text-[12px] uppercase tracking-[0.15em] text-zinc-500 block mb-1">
-                  {service.title}
+              <div className="flex-1 flex flex-col gap-5 z-10 w-full">
+                <span className="font-mono text-xl text-[#555] tracking-wide font-bold">
+                  ({service.num})
                 </span>
-                <h3 className="font-heading font-extrabold text-2xl lg:text-3xl text-white leading-snug">
-                  {service.title}
-                </h3>
+                <div>
+                  <span className="font-mono text-[12px] uppercase tracking-[0.15em] text-zinc-500 block mb-2">
+                    {service.title}
+                  </span>
+                  <h3 className="font-heading font-extrabold text-3xl lg:text-5xl text-white leading-snug">
+                    {service.title}
+                  </h3>
+                </div>
+                <p className="font-body text-base lg:text-lg text-[#999] leading-relaxed max-w-xl">
+                  {service.description}
+                </p>
+                <div className="mt-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-600 block mb-2">
+                    Examples
+                  </span>
+                  <p className="font-body text-sm text-[#777] leading-relaxed max-w-xl">
+                    {service.examples}
+                  </p>
+                </div>
+                <a
+                  href="#contact"
+                  aria-label={`Start a project about ${service.title}`}
+                  className="mt-6 w-14 h-14 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-[#242424] rounded-full transition-colors duration-200 group/arrow"
+                >
+                  <ArrowUpRight className="w-5 h-5 text-zinc-400 group-hover/arrow:text-white transition-colors duration-200" />
+                </a>
               </div>
 
-              {/* Image */}
-              <div className="relative w-full h-[140px] lg:h-[100px] rounded-md overflow-hidden bg-[#111]">
+              <div className="w-full lg:w-1/2 h-[280px] lg:h-[380px] relative rounded-2xl overflow-hidden bg-[#111] z-10">
                 <motion.img
-                  src={IMAGE_SRC}
+                  src={service.image}
                   alt={service.title}
                   className="w-full h-full object-cover"
                   loading="lazy"
-                  whileHover={{ scale: 1.06 }}
+                  whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.4, ease: "easeOut" }}
                 />
                 <div
-                  className="absolute inset-0 mix-blend-multiply opacity-40"
+                  className="absolute inset-0 mix-blend-multiply opacity-40 transition-opacity duration-300 group-hover:opacity-60"
                   style={{ background: service.accent }}
                   aria-hidden="true"
                 />
               </div>
-
-              {/* Description */}
-              <p className="font-body text-sm text-[#999] leading-relaxed">
-                {service.description}
-              </p>
-
-              {/* Arrow */}
-              <a
-                href="#contact"
-                aria-label={`Start a project about ${service.title}`}
-                className="justify-self-start lg:justify-self-center"
-              >
-                <motion.span
-                  whileHover={{ rotate: 45 }}
-                  transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="w-11 h-11 flex items-center justify-center bg-white/5 group-hover:bg-white/10 border border-[#242424] rounded-full transition-colors duration-200"
-                >
-                  <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors duration-200" />
-                </motion.span>
-              </a>
             </motion.div>
           ))}
         </div>
 
-        {/* CTA */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.3 }}
-          className="mt-12 flex flex-wrap items-center gap-6"
+          className="mt-8 flex flex-wrap items-center gap-6 relative z-20"
         >
           <a
             href="#contact"
