@@ -31,7 +31,7 @@ const meta = [
 
 const About = () => {
   return (
-    <section id="about" className="bg-[#080807] px-6 lg:px-10 py-20">
+    <section id="about" className="bg-[#080807]/95 px-6 lg:px-10 py-20">
       {/* Top bar */}
       <div className="flex items-center justify-between pb-6 border-b border-[#1a1a1a] mb-12 max-w-6xl mx-auto">
         <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#FF5733]">

@@ -10,6 +10,8 @@ const navItems = [
   { name: "Projects", href: "#projects" },
   { name: "About", href: "#about" },
   { name: "Contact", href: "#contact" },
+  { name: "Get A quote", href: "/quote" },
+  
 ];
 
 function TopNav() {
@@ -63,7 +65,7 @@ function TopNav() {
               key={item.name}
               href={item.href}
               onClick={(e) => handleNavClick(e, item.href)}
-              className="font-mono text-[13px] tracking-wide text-[#4B4842] hover:text-[#B45309] transition-colors"
+              className="font-mono text-[13px] tracking-wide text-[#4B4842] hover:text-[#FF5733] transition-colors"
             >
               {item.name}
             </a>

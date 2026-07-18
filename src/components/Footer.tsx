@@ -37,7 +37,7 @@ function Footer() {
   };
 
   return (
-    <footer className="bg-[#080807] px-6 lg:px-10 pb-12 pt-4">
+    <footer className="bg-[#080807]/95 px-6 lg:px-10 pb-12 pt-4">
       {/* Structural Grid */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 border border-[#1a1a1a]">
         {/* Left Column, Brand */}

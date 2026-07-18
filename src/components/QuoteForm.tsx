@@ -157,7 +157,7 @@ export default function QuoteForm() {
 
         <div className="relative z-10 w-full max-w-md bg-white p-10 rounded-3xl shadow-xl shadow-[#0D0D0C]/[0.03] border border-[#E4E0D8] text-center flex flex-col items-center gap-6">
           <div className="w-16 h-16 rounded-full bg-[#FBEEE0] border-4 border-white shadow-sm flex items-center justify-center">
-            <Check className="w-8 h-8 text-[#B45309]" />
+            <Check className="w-8 h-8 text-[#FF5733]" />
           </div>
           <h1 className="font-heading font-extrabold text-3xl text-[#0D0D0C]">
             Request received
@@ -170,7 +170,7 @@ export default function QuoteForm() {
           <div className="pt-4 border-t border-[#E4E0D8] w-full">
             <a
               href="/"
-              className="inline-flex items-center justify-center gap-2 font-mono text-[12px] tracking-[0.15em] uppercase text-[#B45309] hover:text-[#92400E] transition-colors"
+              className="inline-flex items-center justify-center gap-2 font-mono text-[12px] tracking-[0.15em] uppercase text-[#FF5733] hover:text-[#92400E] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               Back to home
@@ -195,7 +195,7 @@ export default function QuoteForm() {
       <div className="relative z-10 w-full max-w-2xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-xl shadow-[#0D0D0C]/[0.03] border border-[#E4E0D8]">
         {/* Top bar */}
         <div className="flex items-center justify-between pb-6 mb-8">
-          <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#B45309] font-semibold">
+          <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#FF5733] font-semibold">
             Get a quote
           </span>
           <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#8A8579]">
@@ -206,7 +206,7 @@ export default function QuoteForm() {
         {/* Progress bar */}
         <div className="w-full h-1.5 bg-[#F4F2ED] rounded-full mb-10 overflow-hidden shadow-inner">
           <div
-            className="h-full bg-[#B45309] transition-all duration-500 ease-out relative"
+            className="h-full bg-[#FF5733] transition-all duration-500 ease-out relative"
             style={{ width: `${(step / TOTAL_STEPS) * 100}%` }}
           >
             <div className="absolute inset-0 bg-white/20" />
@@ -254,8 +254,8 @@ export default function QuoteForm() {
                       onChange={(e) => update("projectType", e.target.value)}
                       className="peer sr-only"
                     />
-                    <div className="w-full flex items-center gap-4 p-5 border border-[#E4E0D8] rounded-xl bg-white hover:border-[#B45309]/40 hover:bg-[#FBEEE0]/30 peer-checked:border-[#B45309] peer-checked:bg-[#FBEEE0]/50 peer-focus-visible:ring-2 peer-focus-visible:ring-[#B45309] transition-all duration-200">
-                      <div className="p-2 rounded-lg bg-[#F4F2ED] peer-checked:bg-white text-[#8A8579] group-hover:text-[#B45309] peer-checked:text-[#B45309] transition-colors">
+                    <div className="w-full flex items-center gap-4 p-5 border border-[#E4E0D8] rounded-xl bg-white hover:border-[#FF5733]/40 hover:bg-[#FBEEE0]/30 peer-checked:border-[#FF5733] peer-checked:bg-[#FBEEE0]/50 peer-focus-visible:ring-2 peer-focus-visible:ring-[#FF5733] transition-all duration-200">
+                      <div className="p-2 rounded-lg bg-[#F4F2ED] peer-checked:bg-white text-[#8A8579] group-hover:text-[#FF5733] peer-checked:text-[#FF5733] transition-colors">
                         <Icon className="w-5 h-5 flex-shrink-0" />
                       </div>
                       <span className="font-body font-medium text-sm text-[#0D0D0C]">
@@ -288,7 +288,7 @@ export default function QuoteForm() {
                   value={data.description}
                   onChange={(e) => update("description", e.target.value)}
                   placeholder="A few sentences is plenty, no need to write a spec."
-                  className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] placeholder:text-[#B0AA9E] focus:outline-none focus:border-[#B45309] focus:ring-4 focus:ring-[#B45309]/10 focus:bg-white transition-all resize-none shadow-sm shadow-[#0D0D0C]/[0.01]"
+                  className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] placeholder:text-[#B0AA9E] focus:outline-none focus:border-[#FF5733] focus:ring-4 focus:ring-[#FF5733]/10 focus:bg-white transition-all resize-none shadow-sm shadow-[#0D0D0C]/[0.01]"
                   required
                 />
               </div>
@@ -302,7 +302,7 @@ export default function QuoteForm() {
                   value={data.referenceLink}
                   onChange={(e) => update("referenceLink", e.target.value)}
                   placeholder="https://"
-                  className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] placeholder:text-[#B0AA9E] focus:outline-none focus:border-[#B45309] focus:ring-4 focus:ring-[#B45309]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
+                  className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] placeholder:text-[#B0AA9E] focus:outline-none focus:border-[#FF5733] focus:ring-4 focus:ring-[#FF5733]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
                 />
               </div>
             </div>
@@ -334,7 +334,7 @@ export default function QuoteForm() {
                         onChange={(e) => update("budget", e.target.value)}
                         className="peer sr-only"
                       />
-                      <div className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-white hover:border-[#B45309]/40 hover:bg-[#FBEEE0]/30 peer-checked:border-[#B45309] peer-checked:bg-[#FBEEE0]/50 peer-focus-visible:ring-2 peer-focus-visible:ring-[#B45309] transition-all duration-200 text-center">
+                      <div className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-white hover:border-[#FF5733]/40 hover:bg-[#FBEEE0]/30 peer-checked:border-[#FF5733] peer-checked:bg-[#FBEEE0]/50 peer-focus-visible:ring-2 peer-focus-visible:ring-[#FF5733] transition-all duration-200 text-center">
                         <span className="font-body font-medium text-sm text-[#0D0D0C]">{range}</span>
                       </div>
                     </label>
@@ -357,7 +357,7 @@ export default function QuoteForm() {
                         onChange={(e) => update("timeline", e.target.value)}
                         className="peer sr-only"
                       />
-                      <div className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-white hover:border-[#B45309]/40 hover:bg-[#FBEEE0]/30 peer-checked:border-[#B45309] peer-checked:bg-[#FBEEE0]/50 peer-focus-visible:ring-2 peer-focus-visible:ring-[#B45309] transition-all duration-200 text-center">
+                      <div className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-white hover:border-[#FF5733]/40 hover:bg-[#FBEEE0]/30 peer-checked:border-[#FF5733] peer-checked:bg-[#FBEEE0]/50 peer-focus-visible:ring-2 peer-focus-visible:ring-[#FF5733] transition-all duration-200 text-center">
                         <span className="font-body font-medium text-sm text-[#0D0D0C]">{t}</span>
                       </div>
                     </label>
@@ -388,7 +388,7 @@ export default function QuoteForm() {
                     type="text"
                     value={data.name}
                     onChange={(e) => update("name", e.target.value)}
-                    className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] focus:outline-none focus:border-[#B45309] focus:ring-4 focus:ring-[#B45309]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
+                    className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] focus:outline-none focus:border-[#FF5733] focus:ring-4 focus:ring-[#FF5733]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
                     required
                   />
                 </div>
@@ -402,11 +402,11 @@ export default function QuoteForm() {
                     type="email"
                     value={data.email}
                     onChange={(e) => update("email", e.target.value)}
-                    className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] focus:outline-none focus:border-[#B45309] focus:ring-4 focus:ring-[#B45309]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
+                    className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] focus:outline-none focus:border-[#FF5733] focus:ring-4 focus:ring-[#FF5733]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
                     required
                   />
                   {data.email && !isValidEmail(data.email) && (
-                    <span className="font-mono text-[11px] text-[#B45309] mt-1">
+                    <span className="font-mono text-[11px] text-[#FF5733] mt-1">
                       Please enter a valid email
                     </span>
                   )}
@@ -421,7 +421,7 @@ export default function QuoteForm() {
                     type="text"
                     value={data.businessName}
                     onChange={(e) => update("businessName", e.target.value)}
-                    className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] focus:outline-none focus:border-[#B45309] focus:ring-4 focus:ring-[#B45309]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
+                    className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] focus:outline-none focus:border-[#FF5733] focus:ring-4 focus:ring-[#FF5733]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
                   />
                 </div>
 
@@ -434,7 +434,7 @@ export default function QuoteForm() {
                     type="text"
                     value={data.contactChannel}
                     onChange={(e) => update("contactChannel", e.target.value)}
-                    className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] focus:outline-none focus:border-[#B45309] focus:ring-4 focus:ring-[#B45309]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
+                    className="w-full p-4 border border-[#E4E0D8] rounded-xl bg-[#FAFAFA] font-body text-sm text-[#0D0D0C] focus:outline-none focus:border-[#FF5733] focus:ring-4 focus:ring-[#FF5733]/10 focus:bg-white transition-all shadow-sm shadow-[#0D0D0C]/[0.01]"
                   />
                 </div>
               </div>
@@ -465,7 +465,7 @@ export default function QuoteForm() {
             <button
               type="submit"
               disabled={!stepIsValid() || status === "submitting"}
-              className="inline-flex items-center gap-2 bg-[#B45309] hover:bg-[#92400E] disabled:bg-[#B45309]/50 disabled:cursor-not-allowed transition-all shadow-lg shadow-[#B45309]/20 hover:shadow-[#B45309]/40 hover:-translate-y-0.5 disabled:shadow-none disabled:transform-none text-white font-heading font-bold text-sm tracking-wide px-8 py-4 rounded-xl"
+              className="inline-flex items-center gap-2 bg-[#FF5733] hover:bg-[#92400E] disabled:bg-[#FF5733]/50 disabled:cursor-not-allowed transition-all shadow-lg shadow-[#FF5733]/20 hover:shadow-[#FF5733]/40 hover:-translate-y-0.5 disabled:shadow-none disabled:transform-none text-white font-heading font-bold text-sm tracking-wide px-8 py-4 rounded-xl"
             >
               {status === "submitting" ? (
                 <>

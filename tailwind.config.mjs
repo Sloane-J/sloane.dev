@@ -1,42 +1,64 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}", "*.{js,ts,jsx,tsx,mdx}"],
-  darkMode: 'class',
-  // tailwind.config.js
+  content: [
+    "./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}",
+    "*.{js,ts,jsx,tsx,mdx}",
+  ],
+  darkMode: "class",
   theme: {
     extend: {
       fontFamily: {
-        heading: ['"Playfair Display"', 'serif'],
-        body: ['"Manrope"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        heading: ['"Playfair Display"', "serif"],
+        body: ['"Manrope"', "sans-serif"],
+        mono: ['"JetBrains Mono"', "monospace"],
       },
       colors: {
-        background: 'rgb(var(--background))',
-        card: 'rgb(var(--card))',
-        border: 'rgb(var(--border))',
-        primary: 'rgb(var(--primary))',
-        muted: 'rgb(var(--muted))',
+        background: "rgb(var(--background))",
+        card: "rgb(var(--card))",
+        border: "rgb(var(--border))",
+        primary: "rgb(var(--primary))",
+        muted: "rgb(var(--muted))",
+        "color-1": "hsl(var(--color-1))",
+        "color-2": "hsl(var(--color-2))",
+        "color-3": "hsl(var(--color-3))",
+        "color-4": "hsl(var(--color-4))",
+        "color-5": "hsl(var(--color-5))",
       },
-      fontSize:{
-        '10xl': '10rem', // Adjust this value as needed, e.g., '12rem', '14rem', etc.
+      transitionTimingFunction: {
+        "ios-out": "cubic-bezier(0.32, 0.72, 0, 1)",
       },
       animation: {
-        'gradient': 'gradient 8s linear infinite',
+        gradient: "gradient 8s linear infinite",
+        "text-gradient": "text-gradient 8s linear infinite",
       },
       keyframes: {
         gradient: {
-          '0%, 100%': {
-            'background-size': '200% 200%',
-            'background-position': 'left center',
+          "0%, 100%": {
+            "background-size": "200% 200%",
+            "background-position": "left center",
           },
-          '50%': {
-            'background-size': '200% 200%',
-            'background-position': 'right center',
+          "50%": {
+            "background-size": "200% 200%",
+            "background-position": "right center",
+          },
+        },
+        "text-gradient": {
+          "0%, 100%": {
+            "background-size": "200% 200%",
+            "background-position": "left center",
+          },
+          "50%": {
+            "background-size": "200% 200%",
+            "background-position": "right center",
           },
         },
       },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
     },
   },
-  plugins: [],
-}
-
+  plugins: [require("tailwindcss-animate")],
+};

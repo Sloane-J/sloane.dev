@@ -1,5 +1,19 @@
-import { ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
-import React, { memo, useCallback, useEffect, useRef, useState } from "react";
+"use client";
+
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  type Variants,
+} from "framer-motion";
+import { ExternalLink, FileText } from "lucide-react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 // --- Data ---
 const projects = [
@@ -8,126 +22,139 @@ const projects = [
     description:
       "An academic resource platform for HTU students to upload, browse, and download lecture notes and past questions, with department and level filters, a community forum, premium access via Paystack, and role-based admin tools.",
     tags: ["Next.js", "TypeScript", "NextAuth", "Tailwind CSS"],
-    status: "live",
     liveUrl: "https://acadex-beta.vercel.app/",
-    githubUrl: "https://github.com/Sloane-J/acadex",
+    caseStudyUrl: "#",
     images: [
       { src: "/acadex/acadex-landing-page.JPG" },
-      { src: "/acadex/acadex-login-page.JPG" },
-      { src: "/acadex/acadex-forum.JPG" },
+      // { src: "/acadex/acadex-login-page.JPG" },
+      // { src: "/acadex/acadex-forum.JPG" },
     ],
-    results: [
-      { stat: "↑ 40%", label: "Faster resource lookup" },
-      { stat: "500+", label: "Active HTU students" },
-    ],
-    caseStudyUrl: "#", // link this once the case study page exists
+
   },
   {
     title: "MabeCare Foundation",
     description:
-      "Built for a nonprofit in Ho, Volta Region supporting maternal health, motherhood, and child welfare. Includes a donations platform with Paystack integration, an admin PWA dashboard, and email notifications.",
+      "Built for a nonprofit supporting maternal health, motherhood, and child welfare.",
     tags: ["Astro", "React", "Shadcn"],
-    status: "live",
     liveUrl: "https://mabecare-foundation.vercel.app/",
-    githubUrl: "https://github.com/Sloane-J/MabeCare-Foundation-website/",
+    caseStudyUrl: "#",
     images: [{ src: "/blog/MummyCare-HeroSection.JPG" }],
-    results: [
-      { stat: "↑ 40%", label: "Faster resource lookup" },
-      { stat: "500+", label: "Active HTU students" },
-    ],
-    caseStudyUrl: "#", // link this once the case study page exists
   },
   {
     title: "Affiliate Nexus",
     description:
       "A platform for personalized coaching in affiliate marketing and lifestyle optimization, including training, coaching sessions, and self-paced courses.",
-    tags: ["React.js", "TypeScript", "Astro.js", "Tailwind CSS", "Framer Motion"],
-    status: "live",
+    tags: ["React.js", "Astro.js", "Tailwind CSS", "Framer Motion"],
+
     liveUrl: "https://affiliate-nexus.vercel.app/",
-    githubUrl: "https://github.com/fairy-app",
+    caseStudyUrl: "#",
     images: [
       { src: "/images/affiliate-nexus-1.png" },
-      { src: "/images/affiliate-nexus-2.png" },
-      { src: "/images/affiliate-nexus-3.png" },
+      // { src: "/images/affiliate-nexus-2.png" },
+      // { src: "/images/affiliate-nexus-3.png" },
     ],
-    results: [
-      { stat: "↑ 40%", label: "Faster resource lookup" },
-      { stat: "500+", label: "Active HTU students" },
-    ],
-    caseStudyUrl: "#", // link this once the case study page exists
   },
   {
     title: "Q-Vault",
     description:
       "A web platform that streamlines the examination process for educational institutions, with tools for admins, educators, and students.",
     tags: ["Laravel", "Tailwind CSS", "Livewire"],
-    status: "in-development",
     liveUrl: "#",
-    githubUrl: "https://github.com/Q-Vault",
+    caseStudyUrl: "#",
     images: [
       { src: "/blog/q-vault.webp" },
-      { src: "/blog/q-vault-admin.webp" },
+      // { src: "/blog/q-vault-admin.webp" },
     ],
-    results: [
-      { stat: "↑ 40%", label: "Faster resource lookup" },
-      { stat: "500+", label: "Active HTU students" },
-    ],
-    caseStudyUrl: "#", // link this once the case study page exists
   },
 ];
 
-// --- ImageSlider ---
+const TOTAL = projects.length;
+
+// --- Refined Animation Configuration ---
+const EASE = [0.32, 0.72, 0, 1] as const;
+const DURATION = 1.0;
+
+// --- Push variants ---
+const pushVariants: Variants = {
+  enter: (dir: number) => ({ 
+    y: dir > 0 ? "100%" : "-100%" 
+  }),
+  center: {
+    y: "0%",
+    transition: { duration: DURATION, ease: EASE },
+  },
+  exit: (dir: number) => ({
+    y: dir > 0 ? "-100%" : "100%",
+    transition: { duration: DURATION, ease: EASE },
+  }),
+};
+
+// --- Title flip variants ---
+const flipVariants: Variants = {
+  enter: (dir: number) => ({ 
+    rotateX: dir > 0 ? -90 : 90, 
+    y: dir > 0 ? 40 : -40, 
+    opacity: 0 
+  }),
+  center: {
+    rotateX: 0,
+    y: 0,
+    opacity: 1,
+    transition: { duration: DURATION, ease: EASE },
+  },
+  exit: (dir: number) => ({
+    rotateX: dir > 0 ? 90 : -90,
+    y: dir > 0 ? -40 : 40,
+    opacity: 0,
+    transition: { duration: DURATION, ease: EASE },
+  }),
+};
+
+const reducedVariants: Variants = {
+  enter: { opacity: 0 },
+  center: { opacity: 1, transition: { duration: 0.25 } },
+  exit: { opacity: 0, transition: { duration: 0.2 } },
+};
+
+// --- Image slider ---
 const ImageSlider = memo(
-  ({
-    images,
-    projectTitle,
-    isVisible,
-  }: {
-    images: { src: string }[];
-    projectTitle: string;
-    isVisible: boolean;
-  }) => {
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [isPaused, setIsPaused] = useState(false);
-    const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-    const goToNext = useCallback(() => {
-      setCurrentIndex((prev) => (prev + 1) % images.length);
-    }, [images.length]);
-
-    const goToPrevious = useCallback(() => {
-      setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-    }, [images.length]);
-
-    const goToSlide = useCallback((index: number) => {
-      setCurrentIndex(index);
-    }, []);
+  ({ images, projectTitle }: { images: { src: string }[]; projectTitle: string }) => {
+    const [current, setCurrent] = useState(0);
+    const [paused, setPaused] = useState(false);
+    const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
     useEffect(() => {
-      if (!isVisible || isPaused || images.length <= 1) return;
-      autoPlayRef.current = setInterval(goToNext, 4000);
-      return () => {
-        if (autoPlayRef.current) clearInterval(autoPlayRef.current);
-      };
-    }, [isVisible, isPaused, goToNext, images.length]);
+      setCurrent(0);
+    }, [images]);
 
-    if (!images || images.length === 0) return null;
+    useEffect(() => {
+      if (paused || images.length <= 1) return;
+      timerRef.current = setInterval(
+        () => setCurrent((p) => (p + 1) % images.length),
+        4000,
+      );
+      return () => {
+        if (timerRef.current) clearInterval(timerRef.current);
+      };
+    }, [paused, images.length]);
+
+    if (!images.length) return null;
 
     return (
       <div
-        className="relative w-full h-full overflow-hidden group"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+        className="relative w-full h-full overflow-hidden"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
       >
         <div
-          className="flex w-full h-full transition-transform duration-500 ease-out will-change-transform"
-          style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+          className="flex w-full h-full transition-transform duration-700 ease-ios-out"
+          style={{ transform: `translateX(-${current * 100}%)` }}
         >
-          {images.map((image, index) => (
-            <div key={index} className="w-full h-full flex-shrink-0 bg-[#111]">
+          {images.map((img, i) => (
+            <div key={i} className="w-full h-full flex-shrink-0 bg-[#111]">
               <img
-                src={image.src}
-                alt={`${projectTitle} screenshot ${index + 1}`}
+                src={img.src}
+                alt={`${projectTitle} screenshot ${i + 1}`}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
@@ -136,37 +163,19 @@ const ImageSlider = memo(
         </div>
 
         {images.length > 1 && (
-          <>
-            <button
-              onClick={goToPrevious}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 rounded-sm z-10"
-              aria-label="Previous image"
-            >
-              <ChevronLeft size={14} />
-            </button>
-            <button
-              onClick={goToNext}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center bg-black/60 hover:bg-black/80 text-white opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 rounded-sm z-10"
-              aria-label="Next image"
-            >
-              <ChevronRight size={14} />
-            </button>
-
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
-              {images.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => goToSlide(idx)}
-                  className={`h-0.5 rounded-none transition-all duration-300 ${
-                    currentIndex === idx
-                      ? "w-6 bg-[#FF5733]"
-                      : "w-2 bg-white/30"
-                  }`}
-                  aria-label={`Go to image ${idx + 1}`}
-                />
-              ))}
-            </div>
-          </>
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+            {images.map((_, idx) => (
+              <button
+                type="button"
+                key={idx}
+                onClick={() => setCurrent(idx)}
+                className={`h-0.5 rounded-none transition-all duration-300 ${
+                  current === idx ? "w-6 bg-[#FF5733]" : "w-2 bg-white/30"
+                }`}
+                aria-label={`Go to image ${idx + 1}`}
+              />
+            ))}
+          </div>
         )}
       </div>
     );
@@ -175,217 +184,16 @@ const ImageSlider = memo(
 
 ImageSlider.displayName = "ImageSlider";
 
-// --- ProjectCard ---
-const ProjectCard = memo(
-  ({
-    project,
-    index,
-    sectionProgress,
-    totalProjects,
-  }: {
-    project: (typeof projects)[0];
-    index: number;
-    sectionProgress: number;
-    totalProjects: number;
-  }) => {
-    const segmentSize = 1 / totalProjects;
-    const start = index * segmentSize;
-    const localProgress = (sectionProgress - start) / segmentSize;
-
-    if (localProgress < -0.5 || localProgress > 1.5) return null;
-
-    const clampedProgress = Math.max(0, Math.min(1, localProgress));
-    const isActive = clampedProgress > 0 && clampedProgress < 1;
-
-    const opacity =
-      localProgress < 0
-        ? 0
-        : localProgress < 0.2
-          ? localProgress * 5
-          : localProgress > 0.8
-            ? (1 - localProgress) * 5
-            : 1;
-
-    const scale =
-      localProgress < 0.2
-        ? 0.9 + localProgress * 0.5
-        : localProgress > 0.8
-          ? 1 - (localProgress - 0.8) * 0.25
-          : 1;
-
-    const reveal = (threshold: number) =>
-      Math.max(0, Math.min(1, (clampedProgress - threshold) * 8));
-
-    const titleY = (1 - reveal(0.1)) * 40;
-    const titleOp = reveal(0.1);
-    const descY = (1 - reveal(0.15)) * 30;
-    const descOp = reveal(0.15);
-    const tagsY = (1 - reveal(0.2)) * 20;
-    const tagsOp = reveal(0.2);
-    const imgScale = 0.95 + reveal(0.1) * 0.05;
-
-    return (
-      <div
-        className="absolute inset-0 w-full h-full flex items-center justify-center will-change-transform"
-        style={{
-          opacity: Math.max(0, Math.min(1, opacity)),
-          transform: `scale(${scale})`,
-          zIndex: isActive ? 10 : 0,
-          pointerEvents: isActive ? "auto" : "none",
-        }}
-      >
-        <div className="w-full max-w-6xl mx-auto px-6 lg:px-10">
-          {/* Section label row */}
-          <div
-            className="flex items-center justify-between mb-6 pb-4 border-b border-[#1a1a1a]"
-            style={{ opacity: titleOp, transform: `translateY(${titleY}px)` }}
-          >
-            <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-400">
-              {String(index + 1).padStart(2, "0")} /{" "}
-              {String(totalProjects).padStart(2, "0")}
-            </span>
-            <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-400">
-              002 / Selected works
-            </span>
-          </div>
-
-          {/* Main card grid */}
-          <div className="grid lg:grid-cols-2 border border-[#1a1a1a] bg-[#080807]">
-            {/* Left — text */}
-            <div className="flex flex-col gap-6 p-8 lg:p-10 border-b lg:border-b-0 lg:border-r border-[#1a1a1a]">
-              {/* Big ghost number */}
-              <span
-                className="font-heading font-extrabold text-[6rem] leading-none text-[#FF5733]/5 select-none"
-                style={{ opacity: titleOp }}
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              <div
-                className="-mt-10 flex flex-col gap-3"
-                style={{
-                  transform: `translateY(${titleY}px)`,
-                  opacity: titleOp,
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <h2 className="font-heading font-extrabold text-3xl lg:text-4xl text-white leading-tight">
-                    {project.title}
-                  </h2>
-                  {project.status === "in-development" && (
-                    <span className="font-mono text-[11px] tracking-wide uppercase text-[#FF5733] border border-[#FF5733]/40 px-2 py-0.5 rounded-sm">
-                      In development
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div
-                style={{ transform: `translateY(${descY}px)`, opacity: descOp }}
-              >
-                <p className="font-body text-sm text-zinc-400 leading-[1.8]">
-                  {project.description}
-                </p>
-              </div>
-
-              <div
-                className="flex flex-wrap gap-1.5"
-                style={{ transform: `translateY(${tagsY}px)`, opacity: tagsOp }}
-              >
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="font-mono text-[12px] tracking-wide text-[#555] border border-[#222] px-2.5 py-1 rounded-sm"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              
-              {/* Results block */}
-              {project.results && (
-                <div
-                  className="flex flex-wrap items-center gap-6 pt-2"
-                  style={{ transform: `translateY(${tagsY}px)`, opacity: tagsOp }}
-                >
-                  {project.results.map((r) => (
-                    <div key={r.label} className="flex flex-col">
-                      <span className="font-heading font-bold text-2xl text-[#FF5733]">
-                        {r.stat}
-                      </span>
-                      <span className="font-mono text-[11px] tracking-wide uppercase text-zinc-500">
-                        {r.label}
-                      </span>
-                    </div>
-                  ))}
-                  {project.caseStudyUrl && (
-                    <a
-                      href={project.caseStudyUrl}
-                      className="font-mono text-[12px] tracking-[0.1em] uppercase text-zinc-400 hover:text-white transition-colors ml-auto"
-                    >
-                      View case study →
-                    </a>
-                  )}
-                </div>
-              )}
-              
-              {/* Buttons */}
-              <div
-                className="flex gap-3 mt-auto pt-6 border-t border-[#1a1a1a]"
-                style={{ opacity: tagsOp }}
-              >
-                {project.liveUrl !== "#" && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-heading font-bold text-sm tracking-wide px-5 py-3 rounded-sm"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    Live demo
-                  </a>
-                )}
-              
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#222] hover:border-[#444] hover:text-white transition-colors text-[#555] font-mono text-[11px] tracking-[0.08em] px-5 py-3 rounded-sm"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                  Code
-                </a>
-              </div>
-            </div>
-
-            {/* Right — image */}
-            <div
-              className="relative w-full aspect-video lg:aspect-auto lg:min-h-[360px] bg-[#0d0d0c]"
-              style={{
-                transform: `scale(${imgScale})`,
-                opacity: titleOp,
-              }}
-            >
-              <ImageSlider
-                images={project.images}
-                projectTitle={project.title}
-                isVisible={isActive}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  },
-);
-
-ProjectCard.displayName = "ProjectCard";
-
-// --- Main Component ---
+// --- Main component ---
 const Projects = () => {
   const containerRef = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0);
   const bounds = useRef({ top: 0, height: 0, vh: 0 });
+  const prevIndexRef = useRef(0);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+
+  const shouldReduceMotion = useReducedMotion();
 
   const updateBounds = useCallback(() => {
     if (!containerRef.current) return;
@@ -407,51 +215,157 @@ const Projects = () => {
       const start = top - vh * 0.5;
       const end = top + height - vh;
       const raw = (scrollY - start) / (end - start);
-      setProgress(Math.max(0, Math.min(1, raw)));
+      const clamped = Math.max(0, Math.min(1, raw));
+
+      const rawIndex = clamped * TOTAL;
+      const nextIndex = Math.min(TOTAL - 1, Math.max(0, Math.floor(rawIndex)));
+
+      if (nextIndex !== prevIndexRef.current) {
+        setDirection(nextIndex > prevIndexRef.current ? 1 : -1);
+        prevIndexRef.current = nextIndex;
+        setActiveIndex(nextIndex);
+      }
     };
 
-    const throttledScroll = () => requestAnimationFrame(handleScroll);
-    window.addEventListener("scroll", throttledScroll, { passive: true });
+    const throttled = () => requestAnimationFrame(handleScroll);
+    window.addEventListener("scroll", throttled, { passive: true });
     window.addEventListener("resize", updateBounds);
 
     return () => {
-      window.removeEventListener("scroll", throttledScroll);
+      window.removeEventListener("scroll", throttled);
       window.removeEventListener("resize", updateBounds);
     };
   }, [updateBounds]);
+
+  const project = projects[activeIndex];
+  const pVariants = shouldReduceMotion ? reducedVariants : pushVariants;
+  const tVariants = shouldReduceMotion ? reducedVariants : flipVariants;
 
   return (
     <section
       ref={containerRef}
       id="projects"
       className="relative bg-[#080807] w-full"
-      style={{ height: `calc(${projects.length * 150}vh + 200px)` }}
+      style={{ height: `calc(${TOTAL * 150}vh + 200px)` }}
     >
       {/* Section header */}
       <div className="sticky top-0 z-20 bg-[#080807] border-b border-[#1a1a1a]">
-        <div className="max-w-6xl mx-auto px-6 lg:px-10 py-6 flex items-center justify-between">
-          <div className="flex flex-col gap-1">
-            <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#FF5733]">
-              002 / Selected works
-            </span>
-          </div>
-          <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-400">
-            {projects.length} projects
+        <div className="max-w-6xl mx-auto px-6 lg:px-10 py-5 flex items-center justify-between">
+          <span className="font-mono text-[11px] lg:text-[12px] tracking-[0.2em] uppercase text-[#FF5733]">
+            002 / Selected works
+          </span>
+          <span className="font-mono text-[11px] lg:text-[12px] tracking-[0.2em] uppercase text-zinc-400">
+            {String(activeIndex + 1).padStart(2, "0")} / {String(TOTAL).padStart(2, "0")}
           </span>
         </div>
       </div>
 
-      {/* Scrolling project cards */}
+      {/* Fixed stage */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
-        {projects.map((project, i) => (
-          <ProjectCard
-            key={i}
-            project={project}
-            index={i}
-            totalProjects={projects.length}
-            sectionProgress={progress}
-          />
-        ))}
+        <div className="w-full max-w-6xl mx-auto px-4 lg:px-10">
+          <div className="grid lg:grid-cols-5 border border-[#1a1a1a] bg-[#080807] min-h-[550px] lg:min-h-[500px]">
+            {/* Left Column: Text content */}
+            <div className="lg:col-span-2 flex flex-col p-6 lg:p-8 border-b lg:border-b-0 lg:border-r border-[#1a1a1a] h-[350px] lg:h-auto">
+              {/* Title Section */}
+              <div
+                style={{ perspective: "1000px" }}
+                className="relative h-12 lg:h-16 overflow-hidden mb-4 shrink-0"
+              >
+                <AnimatePresence custom={direction} initial={false}>
+                  <motion.div
+                    key={`title-${activeIndex}`}
+                    custom={direction}
+                    variants={tVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden", transformOrigin: "center center" }}
+                    className="absolute inset-0 flex items-center"
+                  >
+                    <h2 className="font-heading font-extrabold text-2xl lg:text-3xl text-white leading-tight">
+                      {project.title}
+                    </h2>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Description & Links Section */}
+              <div className="relative flex-1 overflow-hidden">
+                <AnimatePresence custom={direction} initial={false}>
+                  <motion.div
+                    key={`content-${activeIndex}`}
+                    custom={direction}
+                    variants={pVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    className="absolute inset-0 flex flex-col"
+                  >
+                    {/* Spacer pushes the content below down */}
+                    <div className="flex-1" />
+
+                    {/* Wrapper for description and tags positioned above the buttons */}
+                    <div className="flex flex-col gap-4 mb-4">
+                      <p className="font-body text-sm text-zinc-400 leading-[1.6] lg:leading-[1.8] line-clamp-4 lg:line-clamp-none">
+                        {project.description}
+                      </p>
+
+                      <div className="flex flex-wrap gap-1.5 shrink-0">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="font-mono text-[10px] lg:text-[11px] tracking-wide text-[#888] border border-[#222] px-2 py-1 rounded-sm bg-[#111]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Buttons block */}
+                    <div className="flex flex-wrap gap-3 pt-4 border-t border-[#1a1a1a] shrink-0">
+                      {project.liveUrl !== "#" && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-[#FF5733] hover:bg-[#e04a29] transition-colors text-white font-heading font-bold text-xs lg:text-sm tracking-wide px-4 py-2.5 rounded-sm"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          Check live
+                        </a>
+                      )}
+                      <a
+                        href={project.caseStudyUrl}
+                        className="inline-flex items-center gap-2 border border-[#222] hover:border-[#444] hover:text-white transition-colors text-[#666] font-mono text-[10px] lg:text-[11px] tracking-[0.08em] px-4 py-2.5 rounded-sm"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        Case study
+                      </a>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* Right Column: Image */}
+            <div className="lg:col-span-3 relative w-full h-[250px] lg:h-auto bg-[#0d0d0c] overflow-hidden">
+              <AnimatePresence custom={direction} initial={false}>
+                <motion.div
+                  key={`image-${activeIndex}`}
+                  custom={direction}
+                  variants={pVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  className="absolute inset-0"
+                >
+                  <ImageSlider images={project.images} projectTitle={project.title} />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
