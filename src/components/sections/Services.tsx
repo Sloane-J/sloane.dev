@@ -15,6 +15,15 @@ const services = [
   },
   {
     num: "02",
+    title: "WordPress Development",
+    description:
+      "Custom WordPress sites, theme development, and plugin integrations built for easy content management without sacrificing performance or design.",
+    examples: "Custom themes, WooCommerce stores, plugin development, headless WordPress, site migrations.",
+    accent: "#21759B",
+    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=1200&auto=format&fit=crop",
+  },
+  {
+    num: "03",
     title: "Website Redesigns & Overhauls",
     description:
       "Taking outdated, slow, or clunky websites and rebuilding them with modern frameworks, clean UI, and better performance without losing existing SEO equity.",
@@ -23,7 +32,7 @@ const services = [
     image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=1200&auto=format&fit=crop",
   },
   {
-    num: "03",
+    num: "04",
     title: "Fullstack & Product Engineering",
     description:
       "End-to-end applications connecting polished frontends to robust backends, databases, and APIs. From MVPs to multi-tenant SaaS platforms with authentication, billing, and onboarding.",
@@ -32,7 +41,7 @@ const services = [
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
   },
   {
-    num: "04",
+    num: "05",
     title: "Systems & Tooling",
     description:
       "CLI tools, desktop applications, automation scripts, and developer utilities built with Go. Fast, portable, and designed to run reliably across environments.",
@@ -41,7 +50,7 @@ const services = [
     image: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=1200&auto=format&fit=crop",
   },
   {
-    num: "05",
+    num: "06",
     title: "Deployment, SEO & Ongoing Support",
     description:
       "Launch infrastructure, technical SEO, and continued upkeep, so what we ship keeps performing after handover.",

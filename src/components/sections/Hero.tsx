@@ -99,7 +99,7 @@ export default function Hero() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
           <div className="absolute bottom-6 left-6 lg:bottom-10 lg:left-10 max-w-md">
-            <p className="font-body text-sm lg:text-base text-white/90 leading-relaxed">
+            <p className="font-body text-md lg:text-base text-white leading-relaxed">
               <span className="font-bold">People first software, built to last.</span>
               <br />
               We do more than write code; we solve real problems. Whether building internal tools or customer platforms, every application we create is driven by the people using it.
