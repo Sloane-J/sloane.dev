@@ -100,7 +100,7 @@ export default function Services() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
-              className="sticky flex flex-col lg:flex-row items-center gap-8 lg:gap-12 p-8 lg:p-14 rounded-3xl border border-[#1e1e1e] bg-[#0c0c0b] shadow-xl overflow-hidden group"
+              className="sticky flex flex-col lg:flex-row items-center gap-8 lg:gap-12 p-8 lg:p-14 bg-[#080807] overflow-hidden group"
               style={{ top: `calc(120px + ${i * 24}px)` }}
             >
               <div
