@@ -263,9 +263,9 @@ const Projects = () => {
       {/* Fixed stage */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center">
         <div className="w-full px-6 lg:px-10">
-          <div className="grid lg:grid-cols-5 border border-[#1a1a1a] bg-[#080807] min-h-[550px] lg:min-h-[500px]">
+          <div className="grid lg:grid-cols-5 min-h-[550px] lg:min-h-[500px]">
             {/* Left Column: Text content */}
-            <div className="lg:col-span-2 flex flex-col p-6 lg:p-8 border-b lg:border-b-0 lg:border-r border-[#1a1a1a] h-[350px] lg:h-auto">
+            <div className="lg:col-span-2 flex flex-col p-6 lg:p-8 h-[350px] lg:h-auto">
               {/* Title Section */}
               <div
                 style={{ perspective: "1000px" }}
@@ -323,7 +323,7 @@ const Projects = () => {
                     </div>
 
                     {/* Buttons block */}
-                    <div className="flex flex-wrap gap-3 pt-4 border-t border-[#1a1a1a] shrink-0">
+                    <div className="flex flex-wrap gap-3 pt-4 shrink-0">
                       {project.liveUrl !== "#" && (
                         <a
                           href={project.liveUrl}

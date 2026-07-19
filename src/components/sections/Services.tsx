@@ -143,7 +143,7 @@ export default function Services() {
                 </a>
               </div>
 
-              <div className="w-full lg:w-1/2 h-[280px] lg:h-[380px] relative rounded-2xl overflow-hidden bg-[#111] z-10">
+              <div className="w-full lg:w-1/2 h-[280px] lg:h-[380px] relative rounded-md overflow-hidden bg-[#111] z-10">
                 <motion.img
                   src={service.image}
                   alt={service.title}
