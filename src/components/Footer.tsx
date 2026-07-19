@@ -164,18 +164,15 @@ function Footer() {
           className="border-t border-[#1a1a1a] pt-8 flex flex-col sm:flex-row justify-between items-center gap-6"
         >
           <p className="font-mono text-sm tracking-wide text-zinc-500">
-            © {new Date().getFullYear()} Sloane Dev. All rights reserved.
+            © {new Date().getFullYear()}{" "}
+            <a
+              href="https://samuel-dorkey.vercel.app/"
+              className="underline text-[#FF5733] transition-colors"
+            >
+              Sloane Dev.
+            </a>{" "}
+            All rights reserved.
           </p>
-
-          <button
-            onClick={scrollToTop}
-            className="group flex items-center gap-3 font-mono text-sm tracking-[0.1em] uppercase text-zinc-500 hover:text-white transition-colors"
-          >
-            <span>Back to top</span>
-            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-[#141414] group-hover:bg-[#FF5733] transition-colors duration-300">
-              <ArrowUp className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" />
-            </div>
-          </button>
         </motion.div>
       </div>
     </footer>
