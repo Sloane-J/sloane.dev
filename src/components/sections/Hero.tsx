@@ -42,16 +42,15 @@ export default function Hero() {
             id="hero-heading"
             className="font-heading font-extrabold text-[clamp(2.2rem,5.5vw,4.2rem)] leading-[1.05] text-[#0D0D0C] tracking-tight"
           >
-            Engineering scalable
+            We build the systems your products promises,
             <br />
-            <span className="text-[#FF5733]">software solutions.</span>
+            <span className="text-[#FF5733]">but can't yet deliver.</span>
           </h1>
         </motion.div>
 
         {/* Empty spacer column, desktop only */}
         <div className="hidden lg:block border-r border-[#E4E0D8]" />
 
-        {/* CTA cell */}
         <motion.div
           custom={1}
           variants={fadeUp}
@@ -109,7 +108,7 @@ export default function Hero() {
             href="#projects"
             className="absolute bottom-6 right-6 lg:bottom-10 lg:right-10 inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.15em] uppercase text-[#FF5733] hover:text-white transition-colors"
           >
-            View our work
+            View our works
             <svg
               width="14"
               height="14"

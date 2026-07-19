@@ -44,8 +44,8 @@ const services = [
     num: "05",
     title: "Systems & Tooling",
     description:
-      "CLI tools, desktop applications, automation scripts, and developer utilities built with Go. Fast, portable, and designed to run reliably across environments.",
-    examples: "Terminal-based tools, cross-platform desktop apps, build scripts, internal dev tooling.",
+      "CLI tools, desktop applications, automation scripts, and developer utilities. Fast, portable, and designed to run reliably across environments.",
+    examples: "Terminal-based tools, desktop apps, build scripts, internal dev tooling.",
     accent: "#E91E63",
     image: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=1200&auto=format&fit=crop",
   },

@@ -80,10 +80,7 @@ function ContactSection() {
                 Office
               </span>
               <span className="font-body text-sm text-[#4B4842] pl-[22px]">
-                Monday, Friday | 9AM, 5PM
-              </span>
-              <span className="font-body text-sm text-[#8A8579] pl-[22px]">
-                Sat, Sun: Closed
+                Monday - Friday | 9AM - 5PM
               </span>
             </div>
           </div>
