@@ -100,7 +100,7 @@ export default function Services() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
-              className="sticky flex flex-col lg:flex-row items-center gap-8 lg:gap-12 p-8 lg:p-14 bg-[#080807] overflow-hidden group"
+              className="sticky flex flex-col lg:flex-row items-center gap-8 lg:gap-12 p-8 lg:p-14 rounded-3xl border border-[#1e1e1e] bg-[#080807] shadow-xl overflow-hidden group"
               style={{ top: `calc(120px + ${i * 24}px)` }}
             >
               <div
@@ -143,7 +143,7 @@ export default function Services() {
                 </a>
               </div>
 
-              <div className="w-full lg:w-1/2 h-[280px] lg:h-[380px] relative rounded-md overflow-hidden bg-[#111] z-10">
+              <div className="w-full lg:w-1/2 h-[280px] lg:h-[380px] relative rounded-2xl overflow-hidden bg-[#111] z-10">
                 <motion.img
                   src={service.image}
                   alt={service.title}

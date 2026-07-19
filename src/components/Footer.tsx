@@ -29,6 +29,15 @@ const quickLinks = [
   { name: "Get a quote", href: "/quote", num: "04" },
 ];
 
+const fadeUp = (delay = 0) => ({
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, delay, ease: "easeOut" },
+  },
+});
+
 function Footer() {
   const [hoveredSocial, setHoveredSocial] = useState<number | null>(null);
 
@@ -37,141 +46,137 @@ function Footer() {
   };
 
   return (
-    <footer className="bg-[#080807]/95 px-6 lg:px-10 pb-12 pt-4">
-      {/* Structural Grid, edge to edge, no width cap */}
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 border border-[#1a1a1a] min-h-[440px] lg:min-h-[380px]">
-        {/* Left Column, Brand */}
-        <div className="lg:col-span-5 p-8 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#1a1a1a]">
-          <div className="flex flex-col gap-6">
-            <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#FF5733]">
-              007 / Brand
-            </span>
+    <footer className="bg-[#080807] text-white pt-32 pb-10 px-6 lg:px-10">
+      <div className="max-w-7xl mx-auto w-full">
+        {/* Large Brand Heading */}
+        <div className="mb-24">
+          <motion.span
+            variants={fadeUp(0)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="text-[#FF5733] font-mono text-sm tracking-[0.3em] uppercase block mb-6"
+          >
+            007 / Brand
+          </motion.span>
+          <motion.h2
+            variants={fadeUp(0.1)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="font-heading font-extrabold text-5xl lg:text-8xl leading-[1.1] tracking-tight max-w-5xl"
+          >
+            Let's build your next <br />
+            <span className="text-zinc-500">big idea.</span>
+          </motion.h2>
+        </div>
 
-            <div className="flex flex-wrap gap-x-3 gap-y-1">
-              {["Sloane", "Dev."].map((word, i) => (
-                <motion.span
-                  key={i}
-                  initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
-                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.4,
-                    delay: i * 0.08,
-                    ease: [0.25, 0.4, 0.25, 1],
-                  }}
-                  className="font-heading font-extrabold text-4xl lg:text-5xl text-white leading-none"
-                >
-                  {i === 0 ? (
-                    <span className="text-[#FF5733]">{word}</span>
-                  ) : (
-                    word
-                  )}
-                </motion.span>
-              ))}
+        {/* Footer Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-20">
+          
+          {/* Brand Info */}
+          <motion.div 
+            variants={fadeUp(0.2)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="lg:col-span-6 flex flex-col justify-between"
+          >
+            <div>
+              <h3 className="font-heading font-bold text-3xl mb-6">Sloane Dev.</h3>
+              <p className="font-body text-lg text-zinc-500 leading-relaxed max-w-md">
+                We build full stack software, from storefronts and dashboards
+                to internal tools, with the same care whether the project is
+                small or complex.
+              </p>
             </div>
+            
+          </motion.div>
 
-            <p className="font-body text-base text-[#666] leading-[1.85] max-w-md mt-2">
-              We build full stack software, from storefronts and dashboards
-              to internal tools, with the same care whether the project is
-              small or complex.
-            </p>
-          </div>
-
-          {/* Availability status, fills the previously empty bottom space */}
-          <div className="mt-10 flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5733] animate-pulse" />
-            <span className="font-mono text-[12px] tracking-[0.15em] uppercase text-zinc-400">
-              Available for new projects
-            </span>
-          </div>
-        </div>
-
-        {/* Center Column, Navigation */}
-        <div className="lg:col-span-3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#1a1a1a]">
-          <div className="p-6 border-b border-[#1a1a1a]">
-            <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-400">
+          {/* Navigation Links */}
+          <motion.div 
+            variants={fadeUp(0.3)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="lg:col-span-3"
+          >
+            <h4 className="font-mono text-sm tracking-[0.2em] uppercase text-zinc-500 mb-8">
               Navigation
-            </span>
-          </div>
-          <div className="flex flex-col divide-y divide-[#1a1a1a] flex-1">
-            {quickLinks.map((link, i) => (
-              <a
-                key={i}
-                href={link.href}
-                className="group flex items-center justify-between p-6 hover:bg-[#0d0d0c] transition-colors duration-200"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-[12px] text-zinc-400 group-hover:text-[#FF5733]/50 transition-colors">
-                    {link.num}
-                  </span>
-                  <span className="font-heading font-bold text-base text-white group-hover:text-[#FF5733] transition-colors">
+            </h4>
+            <ul className="flex flex-col gap-6">
+              {quickLinks.map((link, i) => (
+                <li key={i}>
+                  <a
+                    href={link.href}
+                    className="group flex items-center gap-4 text-zinc-300 hover:text-white transition-colors text-lg font-heading font-medium"
+                  >
+                    <span className="font-mono text-xs text-zinc-600 group-hover:text-[#FF5733] transition-colors">
+                      {link.num}
+                    </span>
                     {link.name}
-                  </span>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-[#222] group-hover:text-[#FF5733]/60 transition-colors transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 duration-200" />
-              </a>
-            ))}
-          </div>
+                    <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300 text-[#FF5733]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          {/* Social Links */}
+          <motion.div 
+            variants={fadeUp(0.4)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="lg:col-span-3"
+          >
+            <h4 className="font-mono text-sm tracking-[0.2em] uppercase text-zinc-500 mb-8">
+              Find Us
+            </h4>
+            <ul className="flex flex-col gap-6">
+              {socialLinks.map((social, i) => (
+                <li key={i}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onMouseEnter={() => setHoveredSocial(i)}
+                    onMouseLeave={() => setHoveredSocial(null)}
+                    className="group flex items-center gap-4 text-zinc-300 hover:text-white transition-colors text-lg font-heading font-medium"
+                  >
+                    <span className={`p-2 rounded-lg bg-[#141414] transition-colors duration-300 ${hoveredSocial === i ? 'bg-[#FF5733]' : ''}`}>
+                      <social.icon className={`w-5 h-5 transition-colors duration-300 ${hoveredSocial === i ? 'text-white' : 'text-zinc-400'}`} />
+                    </span>
+                    {social.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
         </div>
 
-        {/* Right Column, Social */}
-        <div className="lg:col-span-4 flex flex-col justify-between">
-          <div className="p-6 border-b border-[#1a1a1a] flex items-center justify-between">
-            <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-zinc-400">
-              Find us
-            </span>
-          </div>
+        {/* Bottom Meta Bar */}
+        <motion.div 
+          variants={fadeUp(0.5)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="border-t border-[#1a1a1a] pt-8 flex flex-col sm:flex-row justify-between items-center gap-6"
+        >
+          <p className="font-mono text-sm tracking-wide text-zinc-500">
+            © {new Date().getFullYear()} Sloane Dev. All rights reserved.
+          </p>
 
-          <div className="grid grid-cols-2 divide-x divide-y divide-[#1a1a1a] border-b border-[#1a1a1a] lg:border-b-0 flex-1">
-            {socialLinks.map((social, i) => (
-              <motion.a
-                key={i}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onHoverStart={() => setHoveredSocial(i)}
-                onHoverEnd={() => setHoveredSocial(null)}
-                className="group relative flex flex-col justify-between p-6 hover:bg-[#0d0d0c] transition-colors overflow-hidden min-h-[120px]"
-              >
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-[#FF5733]/5 to-transparent -skew-x-12"
-                  initial={{ x: "-200%" }}
-                  animate={hoveredSocial === i ? { x: "200%" } : { x: "-200%" }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
-                />
-
-                <div className="flex items-center justify-between w-full">
-                  <div className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] group-hover:border-[#FF5733]/30 bg-[#080807] transition-colors rounded-sm">
-                    <social.icon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FF5733] transition-colors" />
-                  </div>
-                  <ArrowUpRight className="w-3 h-3 text-[#222] opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-
-                <span className="font-mono text-sm text-[#555] group-hover:text-white transition-colors block mt-4">
-                  {social.label}
-                </span>
-              </motion.a>
-            ))}
-          </div>
-
-          {/* Back to top */}
           <button
             onClick={scrollToTop}
-            className="group w-full p-5 bg-[#0d0d0c] hover:bg-[#121211] border-t border-[#1a1a1a] flex items-center justify-between transition-colors font-mono text-[12px] tracking-[0.2em] uppercase text-[#555] hover:text-[#FF5733]"
+            className="group flex items-center gap-3 font-mono text-sm tracking-[0.1em] uppercase text-zinc-500 hover:text-white transition-colors"
           >
             <span>Back to top</span>
-            <div className="w-7 h-7 flex items-center justify-center border border-[#1a1a1a] group-hover:border-[#FF5733]/30 rounded-sm transition-colors">
-              <ArrowUp className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[#FF5733] transition-colors" />
+            <div className="w-10 h-10 flex items-center justify-center rounded-full bg-[#141414] group-hover:bg-[#FF5733] transition-colors duration-300">
+              <ArrowUp className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" />
             </div>
           </button>
-        </div>
-      </div>
-
-      {/* Ground-level Meta Information, edge to edge to match */}
-      <div className="w-full mt-6 flex flex-col sm:flex-row justify-between items-center gap-4 px-2">
-        <p className="font-mono text-[12px] tracking-wide text-zinc-400">
-          © {new Date().getFullYear()} Sloane Dev
-        </p>
+        </motion.div>
       </div>
     </footer>
   );
