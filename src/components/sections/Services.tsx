@@ -137,7 +137,7 @@ export default function Services() {
                 <a
                   href="#contact"
                   aria-label={`Start a project about ${service.title}`}
-                  className="mt-6 w-14 h-14 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-[#242424] rounded-full transition-colors duration-200 group/arrow"
+                  className="mt-6 w-14 h-14 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-[#242424] rounded-md transition-colors duration-200 group/arrow"
                 >
                   <ArrowUpRight className="w-5 h-5 text-zinc-400 group-hover/arrow:text-white transition-colors duration-200" />
                 </a>

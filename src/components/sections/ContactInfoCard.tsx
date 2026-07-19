@@ -13,10 +13,10 @@ export default function ContactInfoCard() {
       rel="noopener noreferrer"
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.98 }}
-      className="group flex items-center gap-4 p-5 bg-white hover:bg-[#FBEEE0] border border-[#E4E0D8] hover:border-[#FF5733]/40 rounded-lg transition-colors duration-200"
+      className="group flex items-center gap-4 p-5 bg-white hover:bg-[#FBEEE0] border border-[#E8E8E3] hover:border-[#FF5733]/40 rounded-lg transition-colors duration-200"
     >
       {/* Square avatar */}
-      <div className="w-16 h-16 flex-shrink-0 rounded-full overflow-hidden bg-[#E4E0D8]">
+      <div className="w-16 h-16 flex-shrink-0 rounded-full overflow-hidden bg-[#E8E8E3]">
         <img
           src="/images/samuel-dorkey.jpg"
           alt="Samuel Dorkey, Lead Developer "

@@ -27,7 +27,7 @@ export default function BookingPanel() {
   };
 
   return (
-    <div className="flex flex-col justify-between p-8 lg:p-12 bg-white border border-[#E4E0D8] rounded-lg h-full">
+    <div className="flex flex-col justify-between p-8 lg:p-12 bg-white border border-[#E8E8E3] rounded-lg h-full">
       <div className="flex flex-col gap-5">
         <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#FF5733]">
           Talk it through

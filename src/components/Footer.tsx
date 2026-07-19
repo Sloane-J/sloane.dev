@@ -172,21 +172,6 @@ function Footer() {
         <p className="font-mono text-[12px] tracking-wide text-zinc-400">
           © {new Date().getFullYear()} Sloane Dev
         </p>
-        <div className="flex items-center gap-6 font-mono text-[12px]">
-          <a
-            href="#"
-            className="text-zinc-400 hover:text-[#FF5733] transition-colors tracking-wide"
-          >
-            Privacy Policy
-          </a>
-          <span className="text-[#1a1a1a] select-none">/</span>
-          <a
-            href="#"
-            className="text-zinc-400 hover:text-[#FF5733] transition-colors tracking-wide"
-          >
-            Terms of Service
-          </a>
-        </div>
       </div>
     </footer>
   );

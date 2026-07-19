@@ -21,7 +21,7 @@ const projects = [
     title: "Acadex",
     description:
       "An academic resource platform for HTU students to upload, browse, and download lecture notes and past questions, with department and level filters, a community forum, premium access via Paystack, and role-based admin tools.",
-    tags: ["Next.js", "TypeScript", "NextAuth", "Tailwind CSS"],
+    tags: ["Full Stack Development", "Payment Integration", "Authentication", "Database Architecture"],
     liveUrl: "https://acadex-beta.vercel.app/",
     caseStudyUrl: "#",
     images: [
@@ -32,10 +32,10 @@ const projects = [
 
   },
   {
-    title: "MabeCare Foundation",
+    title: "MabEcare Foundation",
     description:
       "Built for a nonprofit supporting maternal health, motherhood, and child welfare.",
-    tags: ["Astro", "React", "Shadcn"],
+    tags: ["Website Development", "SEO", "Payment Integration", "Content Management"],
     liveUrl: "https://mabecare-foundation.vercel.app/",
     caseStudyUrl: "#",
     images: [{ src: "/blog/MummyCare-HeroSection.JPG" }],
@@ -44,7 +44,7 @@ const projects = [
     title: "Affiliate Nexus",
     description:
       "A platform for personalized coaching in affiliate marketing and lifestyle optimization, including training, coaching sessions, and self-paced courses.",
-    tags: ["React.js", "Astro.js", "Tailwind CSS", "Framer Motion"],
+    tags: ["Frontend Development", "E-Learning Platform", "Course Management"],
 
     liveUrl: "https://affiliate-nexus.vercel.app/",
     caseStudyUrl: "#",
@@ -58,7 +58,7 @@ const projects = [
     title: "Q-Vault",
     description:
       "A web platform that streamlines the examination process for educational institutions, with tools for admins, educators, and students.",
-    tags: ["Laravel", "Tailwind CSS", "Livewire"],
+    tags: ["Full Stack Development", "Admin Dashboard", "Authentication", "Exam Management System"],
     liveUrl: "#",
     caseStudyUrl: "#",
     images: [
@@ -72,12 +72,12 @@ const TOTAL = projects.length;
 
 // --- Refined Animation Configuration ---
 const EASE = [0.32, 0.72, 0, 1] as const;
-const DURATION = 1.0;
+const DURATION = 0.55;
 
 // --- Push variants ---
 const pushVariants: Variants = {
-  enter: (dir: number) => ({ 
-    y: dir > 0 ? "100%" : "-100%" 
+  enter: (dir: number) => ({
+    y: dir > 0 ? "100%" : "-100%"
   }),
   center: {
     y: "0%",
@@ -91,10 +91,10 @@ const pushVariants: Variants = {
 
 // --- Title flip variants ---
 const flipVariants: Variants = {
-  enter: (dir: number) => ({ 
-    rotateX: dir > 0 ? -90 : 90, 
-    y: dir > 0 ? 40 : -40, 
-    opacity: 0 
+  enter: (dir: number) => ({
+    rotateX: dir > 0 ? -90 : 90,
+    y: dir > 0 ? 40 : -40,
+    opacity: 0
   }),
   center: {
     rotateX: 0,

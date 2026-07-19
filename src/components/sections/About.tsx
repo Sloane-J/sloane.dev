@@ -1,8 +1,8 @@
 "use client";
 
-import { memo } from "react";
 import { motion } from "framer-motion";
 import { Code2, Globe, Rocket, ShieldCheck } from "lucide-react";
+import { memo } from "react";
 
 const fadeUp = (delay = 0) => ({
   hidden: { opacity: 0, y: 30 },
@@ -67,7 +67,7 @@ const About = () => {
             viewport={{ once: true }}
             className="font-heading font-extrabold text-5xl lg:text-7xl leading-[1.1] tracking-tight max-w-4xl"
           >
-            Building the next generation of <span className="text-zinc-500">digital solutions.</span>
+            Building the next generation of <span className="text-[#FF5733]">digital solutions.</span>
           </motion.h2>
         </div>
 
@@ -83,14 +83,14 @@ const About = () => {
               Sloane Dev is a software agency focused on turning complex business challenges into elegant, high-impact products.
             </p>
             <p className="text-lg text-zinc-500 leading-relaxed">
-              We partner with founders and companies to act as their technical arm, guiding projects from discovery through to long-term scaling.
+              We partner with businesses owners, NGOs, founders and companies to act as their technical arm, guiding projects from discovery through to long-term scaling.
             </p>
             <div className="pt-2">
               <a
                 href="#contact"
                 className="inline-flex items-center gap-3 bg-white text-[#080807] font-bold text-lg px-10 py-5 rounded-full hover:bg-[#FF5733] hover:text-white transition-all duration-300"
               >
-                Let's talk about your project →
+                Let's talk about your project
               </a>
             </div>
           </motion.div>

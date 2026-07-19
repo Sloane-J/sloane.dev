@@ -140,7 +140,7 @@ function WorkProcess() {
                   {step.bullets.map((bullet) => (
                     <span
                       key={bullet}
-                      className="font-mono text-[11px] lg:text-xs uppercase tracking-wider text-zinc-400 bg-white/[0.03] border border-white/10 px-4 py-2 rounded-full"
+                      className="font-mono text-[11px] lg:text-xs uppercase tracking-wider text-zinc-400 bg-white/[0.03] border border-white/10 px-4 py-2 rounded-md"
                     >
                       {bullet}
                     </span>

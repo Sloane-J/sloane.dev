@@ -26,17 +26,17 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="bg-[#F4F2ED] pt-[76px] h-[100dvh] flex flex-col overflow-hidden"
+      className="bg-[#E8E8E3] pt-[76px] h-[100dvh] flex flex-col overflow-hidden"
     >
       {/* Grid frame */}
-      <div className="mx-6 lg:mx-10 grid grid-cols-1 lg:grid-cols-5 border-b border-[#E4E0D8] shrink-0">
+      <div className="mx-6 lg:mx-10 grid grid-cols-1 lg:grid-cols-5 border-b border-[#E8E8E3] shrink-0">
         {/* Heading, spans 3 columns */}
         <motion.div
           custom={0}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="lg:col-span-3 border-r-0 lg:border-r border-[#E4E0D8] px-6 lg:px-10 py-10 lg:py-16 flex items-center"
+          className="lg:col-span-3 border-r-0 lg:border-r border-[#E8E8E3] px-6 lg:px-10 py-10 lg:py-16 flex items-center"
         >
           <h1
             id="hero-heading"
@@ -49,14 +49,14 @@ export default function Hero() {
         </motion.div>
 
         {/* Empty spacer column, desktop only */}
-        <div className="hidden lg:block border-r border-[#E4E0D8]" />
+        <div className="hidden lg:block border-r border-[#E8E8E3]" />
 
         <motion.div
           custom={1}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="lg:col-span-1 px-6 lg:px-10 py-8 lg:py-16 flex items-center justify-start lg:justify-center border-t lg:border-t-0 border-[#E4E0D8]"
+          className="lg:col-span-1 px-6 lg:px-10 py-8 lg:py-16 flex items-center justify-start lg:justify-center border-t lg:border-t-0 border-[#E8E8E3]"
         >
           <a
             href="/quote"
@@ -98,8 +98,8 @@ export default function Hero() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
           <div className="absolute bottom-6 left-6 lg:bottom-10 lg:left-10 max-w-md">
-            <p className="font-body text-md lg:text-base text-white leading-relaxed">
-              <span className="font-bold">People first software, built to last.</span>
+            <p className="font-body text-md lg:text-base text-white leading-relaxed text-justify">
+              <span className="font-bold font-weight-700">People first software, built to last.</span>
               <br />
               We do more than write code; we solve real problems. Whether building internal tools or customer platforms, every application we create is driven by the people using it.
             </p>
