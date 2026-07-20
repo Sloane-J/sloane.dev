@@ -1,8 +1,8 @@
 "use client";
 
-import { memo, useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { memo, useMemo, useState } from "react";
 
 interface BlogPost {
   id: string;
@@ -81,19 +81,18 @@ const Blog = () => {
   }, [selected]);
 
   return (
-    <section id="blog" className="bg-[#080807] w-full text-white py-20 lg:py-32">
+    <section id="blog" className="bg-[#080807] w-full text-white py-14 sm:py-20 lg:py-32">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        
-        {/* Header matched to Projects and Testimonials design */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1a1a1a] pb-6 mb-12 gap-4">
-          <span className="font-mono text-sm tracking-[0.3em] uppercase text-[#FF5733]">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#1a1a1a] pb-4 sm:pb-6 mb-8 sm:mb-12 gap-3 sm:gap-4">
+          <span className="font-mono text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.3em] uppercase text-[#FF5733]">
             005 / Writing & Projects
           </span>
-          <div className="flex items-center gap-4 font-mono text-sm tracking-[0.2em]">
+          <div className="flex items-center gap-2 sm:gap-4 font-mono text-xs sm:text-sm tracking-[0.2em]">
             <span className="text-white">
               {String(filtered.length).padStart(2, "0")}
             </span>
-            <span className="w-8 h-[1px] bg-[#1a1a1a]" aria-hidden="true"></span>
+            <span className="w-5 sm:w-8 h-[1px] bg-[#1a1a1a]" aria-hidden="true" />
             <span className="text-zinc-600">
               {String(blogPosts.length).padStart(2, "0")}
             </span>
@@ -101,13 +100,13 @@ const Blog = () => {
         </div>
 
         {/* Title & Filters */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 mb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-10 mb-10 sm:mb-16">
           <motion.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="font-syne font-extrabold text-5xl lg:text-7xl text-white leading-[1.05] tracking-tight"
+            className="font-syne font-extrabold text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] sm:leading-[1.05] tracking-tight"
           >
             Insights &<br />
             <span className="text-zinc-600">Updates</span>
@@ -118,7 +117,7 @@ const Blog = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.1 }}
-            className="flex flex-wrap gap-3"
+            className="flex flex-wrap gap-2 sm:gap-3"
             role="tablist"
             aria-label="Filter blog posts by category"
           >
@@ -129,7 +128,7 @@ const Blog = () => {
                 role="tab"
                 aria-selected={selected === cat}
                 onClick={() => setSelected(cat)}
-                className={`font-mono text-xs tracking-[0.15em] uppercase px-6 py-3 border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5733] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] ${
+                className={`font-mono text-[10px] sm:text-xs tracking-[0.1em] sm:tracking-[0.15em] uppercase px-4 sm:px-6 py-2 sm:py-3 border transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5733] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] ${
                   selected === cat
                     ? "border-[#FF5733] text-white bg-[#FF5733]/10"
                     : "border-[#2a2a2a] text-zinc-400 hover:border-zinc-500 hover:text-white bg-transparent"
@@ -142,9 +141,9 @@ const Blog = () => {
         </div>
 
         {/* Posts Grid */}
-        <motion.div 
+        <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((post, i) => (
@@ -155,10 +154,10 @@ const Blog = () => {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ duration: 0.4, delay: i * 0.05, ease: [0.32, 0.72, 0, 1] }}
-                className="group flex flex-col bg-[#111111] border border-[#1a1a1a] hover:border-[#333] transition-colors duration-300 rounded-xl overflow-hidden"
+                className="group flex flex-col bg-[#111111] border border-[#1a1a1a] hover:border-[#333] transition-colors duration-300 rounded-lg sm:rounded-xl overflow-hidden"
               >
-                {/* Image Container */}
-                <a 
+                {/* Image */}
+                <a
                   href={post.link}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -177,26 +176,24 @@ const Blog = () => {
                     }}
                   />
                   <div className="absolute inset-0 bg-[#080807]/20 group-hover:bg-transparent transition-colors duration-500" aria-hidden="true" />
-                  
-                  <div className="absolute top-4 left-4">
-                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-white bg-[#FF5733] px-3 py-1.5 rounded-sm">
+
+                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+                    <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.2em] uppercase text-white bg-[#FF5733] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-sm">
                       {post.category}
                     </span>
                   </div>
                 </a>
 
-                {/* Content Container */}
-                <div className="flex flex-col flex-1 p-6 lg:p-8">
-                  {/* Meta Information */}
-                  <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.15em] uppercase text-zinc-500 mb-5">
+                {/* Content */}
+                <div className="flex flex-col flex-1 p-5 sm:p-6 lg:p-8">
+                  <div className="flex items-center gap-2 sm:gap-3 font-mono text-[10px] sm:text-[11px] tracking-[0.1em] sm:tracking-[0.15em] uppercase text-zinc-500 mb-3 sm:mb-5">
                     <time dateTime={post.date}>{formatDate(post.date)}</time>
                     <span className="w-1 h-1 rounded-full bg-[#333]" aria-hidden="true" />
                     <span>{post.readTime} read</span>
                   </div>
 
-                  {/* Title */}
-                  <h3 className="font-syne font-bold text-2xl text-white leading-[1.2] mb-4 group-hover:text-[#FF5733] transition-colors duration-300 line-clamp-2">
-                    <a 
+                  <h3 className="font-syne font-bold text-lg sm:text-2xl text-white leading-[1.25] sm:leading-[1.2] mb-2.5 sm:mb-4 group-hover:text-[#FF5733] transition-colors duration-300 line-clamp-2">
+                    <a
                       href={post.link}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -206,37 +203,36 @@ const Blog = () => {
                     </a>
                   </h3>
 
-                  {/* Excerpt */}
-                  <p className="font-body text-base text-zinc-400 leading-relaxed line-clamp-3 mb-8">
+                  <p className="font-body text-sm sm:text-base text-zinc-400 leading-relaxed line-clamp-3 mb-5 sm:mb-8">
                     {post.excerpt}
                   </p>
 
-                  {/* Tags and Action */}
-                  <div className="mt-auto flex items-end justify-between gap-4 pt-6 border-t border-[#1a1a1a]">
-                    <div className="flex flex-wrap gap-2">
+                  <div className="mt-auto flex items-end justify-between gap-3 sm:gap-4 pt-4 sm:pt-6 border-t border-[#1a1a1a]">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                       {post.tags.slice(0, 2).map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-[10px] tracking-[0.1em] text-zinc-500 border border-[#222] px-2.5 py-1 rounded-sm"
+                          className="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] text-zinc-500 border border-[#222] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-sm"
                         >
                           {tag}
                         </span>
                       ))}
                       {post.tags.length > 2 && (
-                        <span className="font-mono text-[10px] tracking-[0.1em] text-zinc-500 border border-[#222] px-2.5 py-1 rounded-sm">
+                        <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] text-zinc-500 border border-[#222] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-sm">
                           +{post.tags.length - 2}
                         </span>
                       )}
                     </div>
-                    
+
                     <a
                       href={post.link}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Read full article: ${post.title}`}
-                      className="w-10 h-10 flex shrink-0 items-center justify-center rounded-full bg-[#1a1a1a] group-hover:bg-[#FF5733] text-zinc-400 group-hover:text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5733] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111]"
+                      className="w-8 h-8 sm:w-10 sm:h-10 flex shrink-0 items-center justify-center rounded-full bg-[#1a1a1a] group-hover:bg-[#FF5733] text-zinc-400 group-hover:text-white transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5733] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111111]"
                     >
-                      <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                      <ArrowUpRight size={16} className="sm:hidden group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                      <ArrowUpRight size={18} className="hidden sm:block group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
                     </a>
                   </div>
                 </div>
@@ -251,21 +247,21 @@ const Blog = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.2 }}
-          className="mt-16 flex justify-center lg:justify-end"
+          className="mt-10 sm:mt-16 flex justify-center lg:justify-end"
         >
           <a
             href="https://sloane-dev-blog.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 font-mono text-sm tracking-[0.15em] uppercase text-zinc-400 hover:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5733] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] px-2 py-1"
+            className="group inline-flex items-center gap-2.5 sm:gap-3 font-mono text-xs sm:text-sm tracking-[0.1em] sm:tracking-[0.15em] uppercase text-zinc-400 hover:text-white transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5733] focus-visible:ring-offset-2 focus-visible:ring-offset-[#080807] px-2 py-1"
           >
             View all publications
-            <span className="w-8 h-8 flex items-center justify-center rounded-full border border-[#2a2a2a] group-hover:border-[#FF5733] group-hover:bg-[#FF5733]/10 transition-all duration-300">
-              <ArrowUpRight size={14} className="text-zinc-500 group-hover:text-[#FF5733]" />
+            <span className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-full border border-[#2a2a2a] group-hover:border-[#FF5733] group-hover:bg-[#FF5733]/10 transition-all duration-300">
+              <ArrowUpRight size={13} className="sm:hidden text-zinc-500 group-hover:text-[#FF5733]" />
+              <ArrowUpRight size={14} className="hidden sm:block text-zinc-500 group-hover:text-[#FF5733]" />
             </span>
           </a>
         </motion.div>
-
       </div>
     </section>
   );
