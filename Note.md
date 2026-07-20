@@ -1,2 +1,3 @@
-src/components/sections/
-├── Blog.tsx             (if you want a blog section)
+rel="preconnect" crossorigin="anonymous"> - to be added
+
+use cdn 

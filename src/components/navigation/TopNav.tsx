@@ -5,11 +5,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { memo, useEffect, useState } from "react";
 
 const navItems = [
-  { name: "Home", href: "#home" },
-  { name: "Services", href: "#services" },
-  { name: "Projects", href: "#projects" },
-  { name: "About", href: "#about" },
-  { name: "Book Strategy Call", href: "#contact" },
+  { name: "Home", href: "/#home" },
+  { name: "Services", href: "/#services" },
+  { name: "Projects", href: "/#projects" },
+  { name: "About", href: "/#about" },
+  { name: "Schedule Strategy Call", href: "/#contact" },
   { name: "Get a Quote", href: "/quote" },
 ];
 
@@ -35,22 +35,30 @@ function TopNav() {
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
-    e.preventDefault();
     setIsMenuOpen(false);
-    if (href.startsWith("#")) {
-      document.getElementById(href.replace("#", ""))?.scrollIntoView({
-        behavior: "smooth",
-      });
-    } else {
-      window.location.href = href;
+
+    if (href.includes("#")) {
+      const [path, hash] = href.split("#");
+      const targetPath = path || "/";
+      const onHomepage =
+        window.location.pathname === "/" || window.location.pathname === "";
+
+      if (onHomepage && targetPath === "/") {
+        // Already on the homepage, just scroll, no navigation needed
+        e.preventDefault();
+        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+      }
+      // Otherwise, let the browser navigate normally to "/#hash",
+      // which lands on the homepage and jumps to the section correctly
     }
+    // Plain page links like "/quote" fall through and navigate normally
   };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#E8E8E3] border-b border-[#E8E8E3]">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[64px] flex items-center justify-between">
         {/* Logo */}
-        <a href="#home" className="flex items-center gap-2.5">
+        <a href="/#home" onClick={(e) => handleNavClick(e, "/#home")} className="flex items-center gap-2.5">
           <img
             src="/images/samuel-dorkey-logo.png"
             alt="Sloane Dev logo"

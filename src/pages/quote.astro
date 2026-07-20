@@ -1,11 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import TopNav from "../components/navigation/TopNav";
 import QuoteForm from "../components/QuoteForm";
 ---
-
 <Layout
-  title="Get a Quote — Sloane Dev"
+  title="Get a Quote | Sloane Dev"
   description="Answer a few quick questions and get a tailored project estimate back within 24 hours."
 >
+  <TopNav client:load transition:persist />
   <QuoteForm client:load />
 </Layout>
