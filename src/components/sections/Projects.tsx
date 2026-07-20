@@ -38,11 +38,7 @@ const projects = [
     title: "MabEcare Foundation",
     description:
       "Built for a nonprofit supporting maternal health, motherhood, and child welfare.",
-    tags: [
-      "Website Development",
-      "SEO",
-      "Payment Integration",
-    ],
+    tags: ["Website Development", "SEO", "Payment Integration"],
     liveUrl: "https://mabecare-foundation.vercel.app/",
     caseStudyUrl: "#",
     images: [{ src: "/blog/MummyCare-HeroSection.JPG" }],
@@ -64,11 +60,7 @@ const projects = [
     title: "Q-Vault",
     description:
       "A web platform that streamlines the examination process for educational institutions, with tools for admins, educators, and students.",
-    tags: [
-      "Full Stack Development",
-      "Admin Dashboard",
-      "Authentication",
-    ],
+    tags: ["Full Stack Development", "Admin Dashboard", "Authentication"],
     liveUrl: "#",
     caseStudyUrl: "#",
     images: [
@@ -80,26 +72,19 @@ const projects = [
 
 const TOTAL = projects.length;
 
-// --- Refined Animation Configuration ---
+// --- Animation configuration ---
 const EASE = [0.32, 0.72, 0, 1] as const;
 const DURATION = 0.55;
 
-// --- Push variants ---
 const pushVariants: Variants = {
-  enter: (dir: number) => ({
-    y: dir > 0 ? "100%" : "-100%",
-  }),
-  center: {
-    y: "0%",
-    transition: { duration: DURATION, ease: EASE },
-  },
+  enter: (dir: number) => ({ y: dir > 0 ? "100%" : "-100%" }),
+  center: { y: "0%", transition: { duration: DURATION, ease: EASE } },
   exit: (dir: number) => ({
     y: dir > 0 ? "-100%" : "100%",
     transition: { duration: DURATION, ease: EASE },
   }),
 };
 
-// --- Title flip variants ---
 const flipVariants: Variants = {
   enter: (dir: number) => ({
     rotateX: dir > 0 ? -90 : 90,
@@ -126,7 +111,7 @@ const reducedVariants: Variants = {
   exit: { opacity: 0, transition: { duration: 0.2 } },
 };
 
-// --- Image slider ---
+// --- Image slider, restored to just the slider, no stray section/header ---
 const ImageSlider = memo(
   ({
     images,
@@ -147,7 +132,7 @@ const ImageSlider = memo(
       if (paused || images.length <= 1) return;
       timerRef.current = setInterval(
         () => setCurrent((p) => (p + 1) % images.length),
-        4000
+        4000,
       );
       return () => {
         if (timerRef.current) clearInterval(timerRef.current);
@@ -179,7 +164,7 @@ const ImageSlider = memo(
         </div>
 
         {images.length > 1 && (
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10 p-2 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
+          <div className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10 p-1.5 sm:p-2 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
             {images.map((_, idx) => (
               <button
                 type="button"
@@ -195,7 +180,7 @@ const ImageSlider = memo(
         )}
       </div>
     );
-  }
+  },
 );
 
 ImageSlider.displayName = "ImageSlider";
@@ -264,17 +249,17 @@ const Projects = () => {
       className="relative bg-[#080807] w-full text-white"
       style={{ height: `calc(${TOTAL * 150}vh + 200px)` }}
     >
-      {/* Top Header / Progress indicator */}
+      {/* Top bar, header lives here since it's outside the height-constrained stage */}
       <div className="sticky top-0 z-30 bg-[#080807]/90 backdrop-blur-md border-b border-[#1a1a1a]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-6 flex items-center justify-between">
-          <span className="font-mono text-sm tracking-[0.3em] uppercase text-[#FF5733]">
-            002 / Selected Works
-          </span>
-          <div className="flex items-center gap-4 font-mono text-sm tracking-[0.2em]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 sm:py-6 flex items-center justify-between gap-4">
+          <h2 className="font-heading font-extrabold text-base sm:text-xl lg:text-2xl text-white truncate">
+            Success Stories
+          </h2>
+          <div className="flex items-center gap-3 sm:gap-4 font-mono text-xs sm:text-sm tracking-[0.2em] flex-shrink-0">
             <span className="text-white">
               {String(activeIndex + 1).padStart(2, "0")}
             </span>
-            <span className="w-8 h-[1px] bg-[#1a1a1a]"></span>
+            <span className="w-6 sm:w-8 h-[1px] bg-[#1a1a1a]" />
             <span className="text-zinc-600">
               {String(TOTAL).padStart(2, "0")}
             </span>
@@ -282,20 +267,16 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Fixed stage layout */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center pt-20">
+      {/* Fixed stage */}
+      <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center pt-16 sm:pt-20">
         <div className="w-full max-w-7xl mx-auto px-6 lg:px-10">
-          
-          {/* Main Grid Setup */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 h-full items-center">
-            
-            {/* Left Column: Typography & Text content */}
-            <div className="lg:col-span-4 flex flex-col relative h-[420px] lg:h-[500px] justify-center z-10">
-              
-              {/* Title Section */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16 h-full items-start lg:items-center pt-2 sm:pt-4 lg:pt-0">
+            {/* Left column, text */}
+            <div className="lg:col-span-4 flex flex-col relative h-[260px] sm:h-[320px] lg:h-[500px] justify-center z-10">
+              {/* Title */}
               <div
                 style={{ perspective: "1000px" }}
-                className="relative h-16 lg:h-28 mb-4 lg:mb-6 shrink-0 z-10"
+                className="relative h-12 sm:h-16 lg:h-28 mb-2 sm:mb-4 lg:mb-6 shrink-0 z-10"
               >
                 <AnimatePresence custom={direction} initial={false}>
                   <motion.div
@@ -312,14 +293,14 @@ const Projects = () => {
                     }}
                     className="absolute inset-0 flex items-start"
                   >
-                    <h2 className="font-heading font-extrabold text-4xl lg:text-6xl leading-[1.05] tracking-tight">
+                    <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-6xl leading-[1.05] tracking-tight">
                       {project.title}
                     </h2>
                   </motion.div>
                 </AnimatePresence>
               </div>
-      
-              {/* Description & Details Section - CENTERED */}
+
+              {/* Description + details */}
               <div className="relative flex-1 w-full overflow-hidden z-10 flex items-center">
                 <AnimatePresence custom={direction} initial={false}>
                   <motion.div
@@ -329,51 +310,50 @@ const Projects = () => {
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="absolute inset-0 flex flex-col gap-6 justify-center"
+                    className="absolute inset-0 flex flex-col gap-3 sm:gap-4 lg:gap-6 justify-center"
                   >
-                    <p className="font-body text-base lg:text-lg text-zinc-400 leading-relaxed">
+                    <p className="font-body text-xs sm:text-sm lg:text-lg text-zinc-400 leading-relaxed line-clamp-3 lg:line-clamp-none">
                       {project.description}
                     </p>
-      
-                    <div className="flex flex-wrap gap-2 shrink-0">
+
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 shrink-0">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-xs tracking-[0.1em] text-zinc-300 border border-[#2a2a2a] px-3 py-1.5 rounded-full bg-[#111]/50 backdrop-blur-sm"
+                          className="font-mono text-[10px] sm:text-xs tracking-[0.1em] text-zinc-300 border border-[#2a2a2a] px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#111]/50 backdrop-blur-sm"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
-      
-                    {/* Action Buttons */}
-                    <div className="flex flex-wrap gap-3 pt-2">
+
+                    <div className="flex flex-wrap gap-2 sm:gap-3 pt-1 sm:pt-2">
                       {project.liveUrl !== "#" && (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group flex items-center gap-2 bg-[#FF5733] hover:bg-[#e04a29] transition-all duration-300 text-white font-mono font-medium text-xs tracking-[0.15em] uppercase px-5 py-3 rounded-full"
+                          className="group flex items-center gap-1.5 sm:gap-2 bg-[#FF5733] hover:bg-[#e04a29] transition-all duration-300 text-white font-mono font-medium text-[10px] sm:text-xs tracking-[0.15em] uppercase px-3.5 sm:px-5 py-2 sm:py-3 rounded-full"
                         >
                           Check Live
-                          <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                          <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                         </a>
                       )}
                       <a
                         href={project.caseStudyUrl}
-                        className="group flex items-center gap-2 bg-transparent border border-[#2a2a2a] hover:border-zinc-500 transition-all duration-300 text-white font-mono font-medium text-xs tracking-[0.15em] uppercase px-5 py-3 rounded-full"
+                        className="group flex items-center gap-1.5 sm:gap-2 bg-transparent border border-[#2a2a2a] hover:border-zinc-500 transition-all duration-300 text-white font-mono font-medium text-[10px] sm:text-xs tracking-[0.15em] uppercase px-3.5 sm:px-5 py-2 sm:py-3 rounded-full"
                       >
                         Case Study
-                        <FileText className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white transition-colors" />
+                        <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-zinc-500 group-hover:text-white transition-colors" />
                       </a>
                     </div>
                   </motion.div>
                 </AnimatePresence>
               </div>
             </div>
-      
-            {/* Right Column: Image Hero */}
-            <div className="lg:col-span-8 relative w-full h-[350px] lg:h-[550px] overflow-hidden rounded-md shadow-2xl">
+
+            {/* Right column, image */}
+            <div className="lg:col-span-8 relative w-full h-[200px] sm:h-[260px] lg:h-[550px] overflow-hidden rounded-md shadow-2xl">
               <AnimatePresence custom={direction} initial={false}>
                 <motion.div
                   key={`image-${activeIndex}`}
@@ -391,7 +371,6 @@ const Projects = () => {
                 </motion.div>
               </AnimatePresence>
             </div>
-            
           </div>
         </div>
       </div>
