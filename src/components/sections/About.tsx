@@ -88,7 +88,7 @@ const About = () => {
             <div className="pt-2">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-3 bg-white text-[#080807] font-bold text-lg px-10 py-5 rounded-full hover:bg-[#FF5733] hover:text-white transition-all duration-300"
+                className="inline-flex items-center gap-3 bg-white text-[#080807] font-bold text-lg px-10 py-5 rounded-md hover:bg-[#FF5733] hover:text-white transition-all duration-300"
               >
                 Let's talk about your project
               </a>

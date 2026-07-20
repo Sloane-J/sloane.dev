@@ -96,7 +96,7 @@ function FAQ() {
                   <motion.span
                     animate={{
                       rotate: isOpen ? 45 : 0,
-                      backgroundColor: isOpen ? "#FF5733" : "transparent",
+                      backgroundColor: isOpen ? "#FF5733" : "rgba(0, 0, 0, 0)",
                       borderColor: isOpen ? "#FF5733" : "#242424"
                     }}
                     transition={{ duration: 0.25, ease: "easeOut" }}
