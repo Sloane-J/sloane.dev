@@ -5,7 +5,7 @@ import { FileText, ArrowRight } from "lucide-react";
 
 export default function QuotePanel() {
   return (
-    <div className="relative flex flex-col justify-between p-8 lg:p-12 bg-[#E8E8E3] rounded-md h-full overflow-hidden shadow-sm">
+    <div className="relative flex flex-col justify-between p-8 lg:p-12 bg-[#fdfbf9] rounded-md h-full overflow-hidden shadow-sm">
       {/* Subtle Background Glow */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-[#FF5733]/5 rounded-full blur-[100px] pointer-events-none mix-blend-multiply" />
 

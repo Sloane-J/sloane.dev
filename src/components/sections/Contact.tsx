@@ -14,18 +14,9 @@ function ContactSection() {
   return (
     <section
       id="contact"
-      className="min-h-[100dvh] flex flex-col justify-center bg-[#E8E8E3] px-6 lg:px-10 py-20 overflow-hidden"
+      className="min-h-[100dvh] flex flex-col justify-center bg-[#fdfbf9] px-6 lg:px-10 py-20 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto w-full flex flex-col gap-14">
-        <div className="flex items-center justify-between pb-6 border-b border-[#E8E8E3]">
-          <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#FF5733]">
-            006 / Contact
-          </span>
-          <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#8A8579]">
-            Start a project
-          </span>
-        </div>
-
         <div className="flex flex-col gap-6 max-w-2xl">
           <motion.h2
             initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
@@ -73,16 +64,6 @@ function ContactSection() {
             </div>
 
             <ContactInfoCard />
-
-            <div className="flex flex-col gap-1 pt-2">
-              <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.15em] uppercase text-[#8A8579]">
-                <Clock className="w-3.5 h-3.5" />
-                Office
-              </span>
-              <span className="font-body text-sm text-[#4B4842] pl-[22px]">
-                Monday - Friday | 9AM - 5PM
-              </span>
-            </div>
           </div>
 
           <BookingPanel />

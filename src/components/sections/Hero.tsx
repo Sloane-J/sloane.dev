@@ -26,17 +26,17 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="bg-[#E8E8E3] pt-[76px] min-h-[100dvh] flex flex-col overflow-hidden"
+      className="bg-[#fdfbf9] pt-[76px] min-h-[100dvh] flex flex-col overflow-hidden"
     >
       {/* Grid frame */}
-      <div className="mx-6 lg:mx-10 grid grid-cols-1 lg:grid-cols-5 border-b border-[#E8E8E3] shrink-0">
+      <div className="mx-6 lg:mx-10 grid grid-cols-1 lg:grid-cols-5 border-b border-[#fdfbf9] shrink-0">
         {/* Heading, spans 3 columns */}
         <motion.div
           custom={0}
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="lg:col-span-3 border-r-0 lg:border-r border-[#E8E8E3] px-6 lg:px-10 py-10 lg:py-16 flex items-center"
+          className="lg:col-span-3 border-r-0 lg:border-r border-[#fdfbf9] px-6 lg:px-10 py-10 lg:py-16 flex items-center"
         >
           <h1
             id="hero-heading"
@@ -49,7 +49,7 @@ export default function Hero() {
         </motion.div>
 
         {/* Empty spacer column, desktop only */}
-        <div className="hidden lg:block border-r border-[#E8E8E3]" />
+        <div className="hidden lg:block border-r border-[#fdfbf9]" />
 
         {/* CTA cell, now two buttons */}
         <motion.div
@@ -57,7 +57,7 @@ export default function Hero() {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="lg:col-span-1 px-6 lg:px-10 py-8 lg:py-16 flex flex-col gap-3 items-start lg:items-center justify-center border-t lg:border-t-0 border-[#E8E8E3]"
+          className="lg:col-span-1 px-6 lg:px-10 py-8 lg:py-16 flex flex-col gap-3 items-start lg:items-center justify-center border-t lg:border-t-0 border-[#fdfbf9]"
         >
           <a
             href="/quote"

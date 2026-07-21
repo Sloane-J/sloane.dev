@@ -74,7 +74,7 @@ const TOTAL = projects.length;
 
 // --- Animation configuration ---
 const EASE = [0.32, 0.72, 0, 1] as const;
-const DURATION = 0.55;
+const DURATION = 0.75;
 
 const pushVariants: Variants = {
   enter: (dir: number) => ({ y: dir > 0 ? "100%" : "-100%" }),

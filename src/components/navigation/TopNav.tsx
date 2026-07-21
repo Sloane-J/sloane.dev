@@ -55,7 +55,7 @@ function TopNav() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#E8E8E3] border-b border-[#E8E8E3]">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#fdfbf9] border-b border-[#fdfbf9]">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[64px] flex items-center justify-between">
         {/* Logo */}
         <a href="/#home" onClick={(e) => handleNavClick(e, "/#home")} className="flex items-center gap-2.5">
@@ -105,7 +105,7 @@ function TopNav() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="md:hidden overflow-hidden border-t border-[#0D0D0C]/10 bg-[#E8E8E3]"
+            className="md:hidden overflow-hidden border-t border-[#0D0D0C]/10 bg-[#fdfbf9]"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#0D0D0C]/10">
               {navItems.map((item) => (
