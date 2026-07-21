@@ -44,7 +44,7 @@ export default function Hero() {
           >
             We build the systems your products promises,
             <br />
-            <span className="text-[#FF5733]">but can't yet deliver.</span>
+            <span className="text-[#FF5733] italic">but can't yet deliver.</span>
           </h1>
         </motion.div>
 

@@ -23,9 +23,9 @@ const socialLinks = [
 ];
 
 const quickLinks = [
-  { name: "About", href: "#about", num: "01" },
-  { name: "Services", href: "#services", num: "02" },
-  { name: "Projects", href: "#projects", num: "03" },
+  { name: "About", href: "/#about", num: "01" },
+  { name: "Services", href: "/#services", num: "02" },
+  { name: "Projects", href: "/#projects", num: "03" },
   { name: "Get a quote", href: "/quote", num: "04" },
 ];
 
@@ -41,41 +41,27 @@ const fadeUp = (delay = 0) => ({
 function Footer() {
   const [hoveredSocial, setHoveredSocial] = useState<number | null>(null);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <footer className="bg-[#080807] text-white pt-32 pb-10 px-6 lg:px-10">
+    <footer className="bg-[#080807] text-white pt-16 sm:pt-24 lg:pt-32 pb-8 sm:pb-10 px-6 lg:px-10">
       <div className="max-w-7xl mx-auto w-full">
         {/* Large Brand Heading */}
-        <div className="mb-24">
-          <motion.span
-            variants={fadeUp(0)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="text-[#FF5733] font-mono text-sm tracking-[0.3em] uppercase block mb-6"
-          >
-            007 / Brand
-          </motion.span>
+        <div className="mb-12 sm:mb-16 lg:mb-24">
           <motion.h2
             variants={fadeUp(0.1)}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="font-heading font-extrabold text-5xl lg:text-8xl leading-[1.1] tracking-tight max-w-5xl"
+            className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-8xl leading-[1.15] sm:leading-[1.1] tracking-tight max-w-5xl"
           >
             Let's build your next <br />
-            <span className="text-zinc-500">big idea.</span>
+            <span className="text-[#FF5733]">big idea.</span>
           </motion.h2>
         </div>
 
         {/* Footer Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 mb-20">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-20 mb-12 sm:mb-16 lg:mb-20">
           {/* Brand Info */}
-          <motion.div 
+          <motion.div
             variants={fadeUp(0.2)}
             initial="hidden"
             whileInView="visible"
@@ -83,90 +69,94 @@ function Footer() {
             className="lg:col-span-6 flex flex-col justify-between"
           >
             <div>
-              <h3 className="font-heading font-bold text-3xl mb-6">Sloane Dev.</h3>
-              <p className="font-body text-lg text-zinc-500 leading-relaxed max-w-md">
-                We build full stack software, from storefronts and dashboards
-                to internal tools, with the same care whether the project is
-                small or complex.
+              <h3 className="font-heading font-bold text-xl sm:text-2xl lg:text-3xl mb-3 sm:mb-6">
+                Sloane Dev.
+              </h3>
+              <p className="font-body text-sm sm:text-base lg:text-lg text-zinc-500 leading-relaxed max-w-md">
+                We build for businesses of all kinds. Marketing websites that drive growth, powerful internal tools that keep operations running, and everything in between. Every project, big or small, gets the same level of care and craft.
               </p>
             </div>
-            
           </motion.div>
 
-          {/* Navigation Links */}
-          <motion.div 
+          {/* Navigation + Social, side by side even on mobile */}
+          <motion.div
             variants={fadeUp(0.3)}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="lg:col-span-3"
+            className="lg:col-span-6 grid grid-cols-2 gap-6 sm:gap-10"
           >
-            <h4 className="font-mono text-sm tracking-[0.2em] uppercase text-zinc-500 mb-8">
-              Navigation
-            </h4>
-            <ul className="flex flex-col gap-6">
-              {quickLinks.map((link, i) => (
-                <li key={i}>
-                  <a
-                    href={link.href}
-                    className="group flex items-center gap-4 text-zinc-300 hover:text-white transition-colors text-lg font-heading font-medium"
-                  >
-                    <span className="font-mono text-xs text-zinc-600 group-hover:text-[#FF5733] transition-colors">
-                      {link.num}
-                    </span>
-                    {link.name}
-                    <ArrowUpRight className="w-4 h-4 opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300 text-[#FF5733]" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+            {/* Navigation */}
+            <div>
+              <h4 className="font-mono text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] uppercase text-zinc-500 mb-4 sm:mb-8">
+                Navigation
+              </h4>
+              <ul className="flex flex-col gap-3 sm:gap-6">
+                {quickLinks.map((link, i) => (
+                  <li key={i}>
+                    <a
+                      href={link.href}
+                      className="group flex items-center gap-2 sm:gap-4 text-zinc-300 hover:text-white transition-colors text-sm sm:text-lg font-heading font-medium"
+                    >
+                      <span className="font-mono text-[10px] sm:text-xs text-zinc-600 group-hover:text-[#FF5733] transition-colors">
+                        {link.num}
+                      </span>
+                      <span className="truncate">{link.name}</span>
+                      <ArrowUpRight className="hidden sm:block w-4 h-4 opacity-0 -translate-x-2 translate-y-2 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all duration-300 text-[#FF5733] flex-shrink-0" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Social Links */}
-          <motion.div 
-            variants={fadeUp(0.4)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="lg:col-span-3"
-          >
-            <h4 className="font-mono text-sm tracking-[0.2em] uppercase text-zinc-500 mb-8">
-              Find Us
-            </h4>
-            <ul className="flex flex-col gap-6">
-              {socialLinks.map((social, i) => (
-                <li key={i}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => setHoveredSocial(i)}
-                    onMouseLeave={() => setHoveredSocial(null)}
-                    className="group flex items-center gap-4 text-zinc-300 hover:text-white transition-colors text-lg font-heading font-medium"
-                  >
-                    <span className={`p-2 rounded-lg bg-[#141414] transition-colors duration-300 ${hoveredSocial === i ? 'bg-[#FF5733]' : ''}`}>
-                      <social.icon className={`w-5 h-5 transition-colors duration-300 ${hoveredSocial === i ? 'text-white' : 'text-zinc-400'}`} />
-                    </span>
-                    {social.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {/* Social */}
+            <div>
+              <h4 className="font-mono text-[10px] sm:text-xs tracking-[0.15em] sm:tracking-[0.2em] uppercase text-zinc-500 mb-4 sm:mb-8">
+                Find Us
+              </h4>
+              <ul className="flex flex-col gap-3 sm:gap-6">
+                {socialLinks.map((social, i) => (
+                  <li key={i}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => setHoveredSocial(i)}
+                      onMouseLeave={() => setHoveredSocial(null)}
+                      className="group flex items-center gap-2 sm:gap-4 text-zinc-300 hover:text-white transition-colors text-sm sm:text-lg font-heading font-medium"
+                    >
+                      <span
+                        className={`p-1.5 sm:p-2 rounded-md sm:rounded-lg bg-[#141414] transition-colors duration-300 flex-shrink-0 ${
+                          hoveredSocial === i ? "bg-[#FF5733]" : ""
+                        }`}
+                      >
+                        <social.icon
+                          className={`w-3.5 h-3.5 sm:w-5 sm:h-5 transition-colors duration-300 ${
+                            hoveredSocial === i ? "text-white" : "text-zinc-400"
+                          }`}
+                        />
+                      </span>
+                      <span className="truncate">{social.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </motion.div>
         </div>
 
         {/* Bottom Meta Bar */}
-        <motion.div 
+        <motion.div
           variants={fadeUp(0.5)}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="border-t border-[#1a1a1a] pt-8 flex flex-col sm:flex-row justify-between items-center gap-6"
+          className="border-t border-[#1a1a1a] pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-6"
         >
-          <p className="font-mono text-sm tracking-wide text-zinc-500">
+          <p className="font-mono text-xs sm:text-sm tracking-wide text-zinc-500 text-center sm:text-left">
             © {new Date().getFullYear()}{" "}
             <a
-              href="https://samuel-dorkey.vercel.app/"
+              href="/"
               className="underline text-[#FF5733] transition-colors"
             >
               Sloane Dev.

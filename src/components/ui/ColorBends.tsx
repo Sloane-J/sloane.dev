@@ -213,43 +213,43 @@ export default function ColorBends({
 		renderer.domElement.style.display = "block";
 		container.appendChild(renderer.domElement);
 
-		const clock = new THREE.Clock();
-
+		const timer = new THREE.Timer();
+		
 		const handleResize = () => {
-			const w = container.clientWidth || 1;
-			const h = container.clientHeight || 1;
-			renderer.setSize(w, h, false);
-			(material.uniforms.uCanvas.value as THREE.Vector2).set(w, h);
+  const w = container.clientWidth || 1;
+  const h = container.clientHeight || 1;
+  renderer.setSize(w, h, false);
+  (material.uniforms.uCanvas.value as THREE.Vector2).set(w, h);
 		};
-
+		
 		handleResize();
-
+		
 		if ("ResizeObserver" in window) {
-			const ro = new ResizeObserver(handleResize);
-			ro.observe(container);
-			resizeObserverRef.current = ro;
+  const ro = new ResizeObserver(handleResize);
+  ro.observe(container);
+  resizeObserverRef.current = ro;
 		} else {
-			window.addEventListener("resize", handleResize);
+  window.addEventListener("resize", handleResize);
 		}
-
-		const loop = () => {
-			const dt = clock.getDelta();
-			const elapsed = clock.elapsedTime;
-			material.uniforms.uTime.value = elapsed;
-
-			const deg = (rotationRef.current % 360) + autoRotateRef.current * elapsed;
-			const rad = (deg * Math.PI) / 180;
-			const c = Math.cos(rad);
-			const s = Math.sin(rad);
-			(material.uniforms.uRot.value as THREE.Vector2).set(c, s);
-
-			const cur = pointerCurrentRef.current;
-			const tgt = pointerTargetRef.current;
-			const amt = Math.min(1, dt * pointerSmoothRef.current);
-			cur.lerp(tgt, amt);
-			(material.uniforms.uPointer.value as THREE.Vector2).copy(cur);
-			renderer.render(scene, camera);
-			rafRef.current = requestAnimationFrame(loop);
+		
+		const loop = (timestamp?: number) => {
+  timer.update(timestamp);
+  const elapsed = timer.getElapsed();
+  material.uniforms.uTime.value = elapsed;
+		
+  const deg = (rotationRef.current % 360) + autoRotateRef.current * elapsed;
+  const rad = (deg * Math.PI) / 180;
+  const c = Math.cos(rad);
+  const s = Math.sin(rad);
+  (material.uniforms.uRot.value as THREE.Vector2).set(c, s);
+		
+  const cur = pointerCurrentRef.current;
+  const tgt = pointerTargetRef.current;
+  const amt = Math.min(1, timer.getDelta() * pointerSmoothRef.current);
+  cur.lerp(tgt, amt);
+  (material.uniforms.uPointer.value as THREE.Vector2).copy(cur);
+  renderer.render(scene, camera);
+  rafRef.current = requestAnimationFrame(loop);
 		};
 		rafRef.current = requestAnimationFrame(loop);
 
