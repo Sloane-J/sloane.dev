@@ -11,7 +11,7 @@ const services = [
       "Marketing sites, landing pages, and interactive interfaces built with performance, accessibility, and maintainability at the core.",
     examples: "Landing pages, portfolio sites, corporate websites, interactive dashboards.",
     accent: "#FF5733",
-    image: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=1200&auto=format&fit=crop",
+    image: "/images/frontend-design.webp",
   },
   {
     num: "02",
@@ -20,7 +20,7 @@ const services = [
       "Taking outdated, slow, or clunky websites and rebuilding them with modern frameworks, clean UI, and better performance without losing existing SEO equity.",
     examples: "Legacy site migrations, framework upgrades, UI/UX modernizations, performance overhauls.",
     accent: "#FF9800",
-    image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?q=80&w=1200&auto=format&fit=crop",
+    image: "images/website-redesign.webp",
   },
   {
     num: "03",
@@ -29,7 +29,7 @@ const services = [
       "End-to-end applications connecting polished frontends to robust backends, databases, and APIs. From MVPs to multi-tenant SaaS platforms with authentication, billing, and onboarding.",
     examples: "SaaS platforms, client portals, booking systems, API-driven applications.",
     accent: "#2196F3",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
+    image: "images/product-engineering.webp",
   },
   {
     num: "04",
@@ -38,17 +38,17 @@ const services = [
       "CLI tools, desktop applications, automation scripts, and developer utilities. Fast, portable, and designed to run reliably across environments.",
     examples: "Terminal-based tools, desktop apps, build scripts, internal dev tooling.",
     accent: "#E91E63",
-    image: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?q=80&w=1200&auto=format&fit=crop",
+    image: "images/system-tooling.webp",
   },
-  {
-    num: "05",
-    title: "Deployment, SEO & Ongoing Support",
-    description:
-      "Launch infrastructure, technical SEO, and continued upkeep, so what we ship keeps performing after handover.",
-    examples: "CI/CD pipelines, hosting setup, Core Web Vitals optimization, maintenance retainers.",
-    accent: "#4CAF50",
-    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
-  },
+  // {
+  //   num: "05",
+  //   title: "Deployment, SEO & Ongoing Support",
+  //   description:
+  //     "Launch infrastructure, technical SEO, and continued upkeep, so what we ship keeps performing after handover.",
+  //   examples: "CI/CD pipelines, hosting setup, Core Web Vitals optimization, maintenance retainers.",
+  //   accent: "#4CAF50",
+  //   image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
+  // },
 ];
 
 const rowVariants = {

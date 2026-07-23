@@ -17,7 +17,7 @@ import {
 
 // --- Data ---
 // NOTE: metric / metricContext are placeholders, swap for real, verifiable
-// numbers once confirmed. Q-Vault has no live link yet, caseStudyUrl stays "#".
+// Each image now has mobile/tablet/desktop variants, srcset picks the right one.
 const projects = [
   {
     title: "Acadex",
@@ -27,9 +27,11 @@ const projects = [
     metricContext: "Students actively using the platform each semester",
     caseStudyUrl: "https://acadex-beta.vercel.app/",
     images: [
-      { src: "/acadex/acadex-landing-page.JPG" },
-      // { src: "/acadex/acadex-login-page.JPG" },
-      // { src: "/acadex/acadex-forum.JPG" },
+      {
+        mobile: "/project/acadex-landing-page-mobile.webp",
+        tablet: "/project/acadex-landing-page-tablet.webp",
+        desktop: "/project/acadex-landing-page-desktop.webp",
+      },
     ],
   },
   {
@@ -39,7 +41,13 @@ const projects = [
     metric: "$2,000",
     metricContext: "Accepting donations and reaching families since launch",
     caseStudyUrl: "https://mabecare-foundation.vercel.app/",
-    images: [{ src: "/blog/MummyCare-HeroSection.JPG" }],
+    images: [
+      {
+        mobile: "/project/mabecare-hero-page-mobile.webp",
+        tablet: "/project/mabecare-hero-page-tablet.webp",
+        desktop: "/project/mabecare-hero-page-desktop.webp",
+      },
+    ],
   },
   {
     title: "Affiliate Nexus",
@@ -49,21 +57,26 @@ const projects = [
     metricContext: "Supporting ongoing coaching cohorts and course access",
     caseStudyUrl: "https://affiliate-nexus.vercel.app/",
     images: [
-      { src: "/images/affiliate-nexus-1.png" },
-      // { src: "/images/affiliate-nexus-2.png" },
-      // { src: "/images/affiliate-nexus-3.png" },
+      {
+        mobile: "/project/affiliate-nexus-mobile.webp",
+        tablet: "/project/affiliate-nexus-tablet.webp",
+        desktop: "/project/affiliate-nexus-desktop.webp",
+      },
     ],
   },
   {
-    title: "Q-Vault",
+    title: "Jaaziel Trading Ent.",
     description:
-      "A web platform that streamlines the examination process for educational institutions, with tools for admins, educators, and students.",
+      "An online storefront with a pos and enventory management system",
     metric: "In progress",
     metricContext: "Building toward launch, exam workflows in testing",
     caseStudyUrl: "#",
     images: [
-      { src: "/blog/q-vault.webp" },
-      // { src: "/blog/q-vault-admin.webp" },
+      {
+        mobile: "/project/jaaziel-landing-page-mobile.webp",
+        tablet: "/project/jaaziel-landing-page -tablet.webp",
+        desktop: "/project/jaaziel-landing-page-desktop.webp",
+      },
     ],
   },
 ];
@@ -109,13 +122,15 @@ const reducedVariants: Variants = {
   exit: { opacity: 0, transition: { duration: 0.2 } },
 };
 
-// --- Image slider ---
+// --- Image slider, now using srcset across mobile/tablet/desktop variants ---
+type ProjectImage = { mobile: string; tablet: string; desktop: string };
+
 const ImageSlider = memo(
   ({
     images,
     projectTitle,
   }: {
-    images: { src: string }[];
+    images: ProjectImage[];
     projectTitle: string;
   }) => {
     const [current, setCurrent] = useState(0);
@@ -152,7 +167,9 @@ const ImageSlider = memo(
           {images.map((img, i) => (
             <div key={i} className="w-full h-full flex-shrink-0">
               <img
-                src={img.src}
+                src={img.desktop}
+                srcSet={`${img.mobile} 960w, ${img.tablet} 1600w, ${img.desktop} 1560w`}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 780px"
                 alt={`${projectTitle} screenshot ${i + 1}`}
                 className="w-full h-full object-cover object-top opacity-90 hover:opacity-100 transition-opacity duration-500"
                 loading="lazy"
