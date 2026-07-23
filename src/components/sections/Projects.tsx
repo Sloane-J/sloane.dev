@@ -6,7 +6,7 @@ import {
   useReducedMotion,
   type Variants,
 } from "framer-motion";
-import { ArrowUpRight, ExternalLink, FileText } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import {
   memo,
   useCallback,
@@ -16,18 +16,16 @@ import {
 } from "react";
 
 // --- Data ---
+// NOTE: metric / metricContext are placeholders, swap for real, verifiable
+// numbers once confirmed. Q-Vault has no live link yet, caseStudyUrl stays "#".
 const projects = [
   {
     title: "Acadex",
     description:
       "An academic resource platform for HTU students to upload, browse, and download lecture notes and past questions, with filters, a forum, Paystack payments, and admin tools.",
-    tags: [
-      "Full Stack Development",
-      "Payment Integration",
-      "Database Architecture",
-    ],
-    liveUrl: "https://acadex-beta.vercel.app/",
-    caseStudyUrl: "#",
+    metric: "500+",
+    metricContext: "Students actively using the platform each semester",
+    caseStudyUrl: "https://acadex-beta.vercel.app/",
     images: [
       { src: "/acadex/acadex-landing-page.JPG" },
       // { src: "/acadex/acadex-login-page.JPG" },
@@ -37,19 +35,19 @@ const projects = [
   {
     title: "MabEcare Foundation",
     description:
-      "Built for a nonprofit supporting maternal health, motherhood, and child welfare.",
-    tags: ["Website Development", "SEO", "Payment Integration"],
-    liveUrl: "https://mabecare-foundation.vercel.app/",
-    caseStudyUrl: "#",
+      "Brand website and donation platform for a nonprofit supporting maternal health, motherhood, and child welfare.",
+    metric: "$2,000",
+    metricContext: "Accepting donations and reaching families since launch",
+    caseStudyUrl: "https://mabecare-foundation.vercel.app/",
     images: [{ src: "/blog/MummyCare-HeroSection.JPG" }],
   },
   {
     title: "Affiliate Nexus",
     description:
       "A platform for personalized coaching in affiliate marketing and lifestyle optimization, including training, coaching sessions, and self-paced courses.",
-    tags: ["Frontend Development", "E-Learning Platform", "Course Management"],
-    liveUrl: "https://affiliate-nexus.vercel.app/",
-    caseStudyUrl: "#",
+    metric: "Live",
+    metricContext: "Supporting ongoing coaching cohorts and course access",
+    caseStudyUrl: "https://affiliate-nexus.vercel.app/",
     images: [
       { src: "/images/affiliate-nexus-1.png" },
       // { src: "/images/affiliate-nexus-2.png" },
@@ -60,8 +58,8 @@ const projects = [
     title: "Q-Vault",
     description:
       "A web platform that streamlines the examination process for educational institutions, with tools for admins, educators, and students.",
-    tags: ["Full Stack Development", "Admin Dashboard", "Authentication"],
-    liveUrl: "#",
+    metric: "In progress",
+    metricContext: "Building toward launch, exam workflows in testing",
     caseStudyUrl: "#",
     images: [
       { src: "/blog/q-vault.webp" },
@@ -111,7 +109,7 @@ const reducedVariants: Variants = {
   exit: { opacity: 0, transition: { duration: 0.2 } },
 };
 
-// --- Image slider, restored to just the slider, no stray section/header ---
+// --- Image slider ---
 const ImageSlider = memo(
   ({
     images,
@@ -249,7 +247,7 @@ const Projects = () => {
       className="relative bg-[#080807] w-full text-white"
       style={{ height: `calc(${TOTAL * 150}vh + 200px)` }}
     >
-      {/* Top bar, header lives here since it's outside the height-constrained stage */}
+      {/* Top bar */}
       <div className="sticky top-0 z-30 bg-[#080807]/90 backdrop-blur-md border-b border-[#1a1a1a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 sm:py-6 flex items-center justify-between gap-4">
           <h2 className="font-heading font-extrabold text-base sm:text-xl lg:text-2xl text-white truncate">
@@ -272,7 +270,7 @@ const Projects = () => {
         <div className="w-full max-w-7xl mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16 h-full items-start lg:items-center pt-2 sm:pt-4 lg:pt-0">
             {/* Left column, text */}
-            <div className="lg:col-span-4 flex flex-col relative h-[260px] sm:h-[320px] lg:h-[500px] justify-center z-10">
+            <div className="lg:col-span-4 flex flex-col relative h-[280px] sm:h-[340px] lg:h-[500px] justify-center z-10">
               {/* Title */}
               <div
                 style={{ perspective: "1000px" }}
@@ -300,7 +298,7 @@ const Projects = () => {
                 </AnimatePresence>
               </div>
 
-              {/* Description + details */}
+              {/* Description + metric + CTA */}
               <div className="relative flex-1 w-full overflow-hidden z-10 flex items-center">
                 <AnimatePresence custom={direction} initial={false}>
                   <motion.div
@@ -316,35 +314,24 @@ const Projects = () => {
                       {project.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-1.5 sm:gap-2 shrink-0">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="font-mono text-[10px] sm:text-xs tracking-[0.1em] text-zinc-300 border border-[#2a2a2a] px-2 sm:px-3 py-1 sm:py-1.5 rounded-full bg-[#111]/50 backdrop-blur-sm"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="flex flex-col gap-0.5 sm:gap-1">
+                      <span className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#FF5733] leading-none">
+                        {project.metric}
+                      </span>
+                      <span className="font-mono text-[10px] sm:text-xs tracking-[0.1em] uppercase text-zinc-500">
+                        {project.metricContext}
+                      </span>
                     </div>
 
                     <div className="flex flex-wrap gap-2 sm:gap-3 pt-1 sm:pt-2">
-                      {project.liveUrl !== "#" && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex items-center gap-1.5 sm:gap-2 bg-[#FF5733] hover:bg-[#e04a29] transition-all duration-300 text-white font-mono font-medium text-[10px] sm:text-xs tracking-[0.15em] uppercase px-3.5 sm:px-5 py-2 sm:py-3 rounded-full"
-                        >
-                          Check Live
-                          <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                        </a>
-                      )}
                       <a
                         href={project.caseStudyUrl}
-                        className="group flex items-center gap-1.5 sm:gap-2 bg-transparent border border-[#2a2a2a] hover:border-zinc-500 transition-all duration-300 text-white font-mono font-medium text-[10px] sm:text-xs tracking-[0.15em] uppercase px-3.5 sm:px-5 py-2 sm:py-3 rounded-full"
+                        target={project.caseStudyUrl !== "#" ? "_blank" : undefined}
+                        rel={project.caseStudyUrl !== "#" ? "noopener noreferrer" : undefined}
+                        className="group flex items-center gap-1.5 sm:gap-2 bg-[#FF5733] hover:bg-[#e04a29] transition-all duration-300 text-white font-mono font-medium text-[10px] sm:text-xs tracking-[0.15em] uppercase px-3.5 sm:px-5 py-2 sm:py-3 rounded-full"
                       >
-                        Case Study
-                        <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-zinc-500 group-hover:text-white transition-colors" />
+                        View case study
+                        <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </a>
                     </div>
                   </motion.div>

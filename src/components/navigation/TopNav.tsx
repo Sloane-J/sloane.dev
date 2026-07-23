@@ -3,11 +3,12 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { memo, useEffect, useState } from "react";
+import logo from "../../images/samuel-dorkey-logo.webp";
 
 const navItems = [
   { name: "Home", href: "/#home" },
   { name: "Services", href: "/#services" },
-  { name: "Projects", href: "/#projects" },
+  { name: "Case Studies", href: "/case-studies" },
   { name: "About", href: "/#about" },
   { name: "Contact", href: "/#contact" },
   { name: "Get a Quote", href: "/quote" },
@@ -15,6 +16,7 @@ const navItems = [
 
 function TopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAltTheme, setIsAltTheme] = useState(false);
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -31,6 +33,29 @@ function TopNav() {
     };
   }, [isMenuOpen]);
 
+  // Scroll & Path Listener for dynamic color inversion
+  // (Contact Section, Quote Page, and Case Studies Page all use a light bg)
+  useEffect(() => {
+    const checkTheme = () => {
+      if (typeof window === "undefined") return;
+      const lightBgPaths = ["/quote", "/case-studies"];
+      const isLightBgPage = lightBgPaths.includes(window.location.pathname);
+      const contactEl = document.getElementById("contact");
+
+      let inContact = false;
+      if (contactEl) {
+        const rect = contactEl.getBoundingClientRect();
+        inContact = rect.top <= 300 && rect.bottom >= 150;
+      }
+
+      setIsAltTheme(isLightBgPage || inContact);
+    };
+
+    checkTheme();
+    window.addEventListener("scroll", checkTheme, { passive: true });
+    return () => window.removeEventListener("scroll", checkTheme);
+  }, []);
+
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -44,81 +69,121 @@ function TopNav() {
         window.location.pathname === "/" || window.location.pathname === "";
 
       if (onHomepage && targetPath === "/") {
-        // Already on the homepage, just scroll, no navigation needed
         e.preventDefault();
         document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
       }
-      // Otherwise, let the browser navigate normally to "/#hash",
-      // which lands on the homepage and jumps to the section correctly
     }
-    // Plain page links like "/quote" fall through and navigate normally
   };
 
+  // Glassmorphic Theme Variants: High Transparency + Minimal Blur (backdrop-blur-sm)
+  const pillStyle = isAltTheme
+    ? "bg-[#fdfbf9]/40 border-[#0D0D0C]/15 text-[#0D0D0C]" // Dark text on light glass
+    : "bg-black/30 border-white/20 text-white";           // White text on dark glass
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#fdfbf9] border-b border-[#fdfbf9]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-[64px] flex items-center justify-between">
-        {/* Logo */}
-        <a href="/#home" onClick={(e) => handleNavClick(e, "/#home")} className="flex items-center gap-2.5">
-          <img
-            src="/images/samuel-dorkey-logo.png"
-            alt="Sloane Dev logo"
-            className="w-9 h-9 object-contain"
-          />
-          <span className="font-body font-extrabold text-base text-[#0D0D0C] tracking-wide">
-            Sloane Dev
-          </span>
-        </a>
-
-        {/* Desktop nav */}
-        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              onClick={(e) => handleNavClick(e, item.href)}
-              className="font-mono text-[13px] font-bold tracking-wide text-[#0D0D0C] hover:text-[#FF5733] transition-colors"
-            >
-              {item.name}
-            </a>
-          ))}
-        </nav>
-
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          onClick={() => setIsMenuOpen((v) => !v)}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isMenuOpen}
-          aria-controls="mobile-nav-panel"
-          className="md:hidden w-10 h-10 flex items-center justify-center border border-[#0D0D0C]/15 rounded-full text-[#0D0D0C]"
+    <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4 md:pt-6 pointer-events-none">
+      <div className="max-w-6xl mx-auto flex items-center justify-between w-full gap-4">
+        {/* Desktop Pill 1: Logo & Name (Holds mobile toggle on small screens) */}
+        <div
+          className={`pointer-events-auto flex items-center justify-between md:justify-start w-full md:w-auto px-4 py-2.5 rounded-full backdrop-blur-sm border shadow-lg transition-all duration-300 ${pillStyle}`}
         >
-          {isMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-        </button>
+          <button
+            type="button"
+            onClick={(e) => handleNavClick(e, "/#home")}
+            className="flex items-center gap-2.5 group cursor-pointer"
+          >
+            <img
+              src={logo.src}
+              alt="Sloane Dev logo"
+              className="w-8 h-8 object-contain transition-transform duration-300 group-hover:scale-105"
+              width={logo.width}
+              height={logo.height}
+            />
+            <span className="font-body font-bold text-sm md:text-base tracking-wide">
+              Sloane Dev
+            </span>
+          </button>
+
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((v) => !v)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav-panel"
+            className={`md:hidden w-8 h-8 flex items-center justify-center rounded-full transition-colors ${
+              isAltTheme
+                ? "bg-[#0D0D0C]/5 hover:bg-[#0D0D0C]/10 text-[#0D0D0C]"
+                : "bg-white/10 hover:bg-white/20 text-white"
+            }`}
+          >
+            {isMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+
+        {/* Desktop Pill 2: Navigation Links */}
+        <nav
+          aria-label="Main navigation"
+          className={`hidden md:flex pointer-events-auto items-center gap-1 px-3 py-1.5 rounded-full backdrop-blur-sm border shadow-lg transition-all duration-300 ${pillStyle}`}
+        >
+          {navItems.map((item) => {
+            const isQuote = item.name === "Get a Quote";
+            return (
+              <a
+                key={item.name}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`font-body text-[12px] tracking-wide transition-all duration-200 rounded-full px-3.5 py-1.5 font-bold ${
+                  isQuote
+                    ? isAltTheme
+                      ? "bg-[#0D0D0C] text-[#fdfbf9] hover:bg-[#FF5733] hover:text-white"
+                      : "bg-white text-[#0D0D0C] hover:bg-[#FF5733] hover:text-white"
+                    : isAltTheme
+                    ? "text-[#0D0D0C]/80 hover:text-[#0D0D0C] hover:bg-[#0D0D0C]/5"
+                    : "text-white/80 hover:text-white hover:bg-white/15"
+                }`}
+              >
+                {item.name}
+              </a>
+            );
+          })}
+        </nav>
       </div>
 
-      {/* Mobile panel */}
+      {/* Mobile floating panel */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
             id="mobile-nav-panel"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-            className="md:hidden overflow-hidden border-t border-[#0D0D0C]/10 bg-[#fdfbf9]"
+            initial={{ opacity: 0, y: -10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className={`absolute top-20 left-4 right-4 pointer-events-auto md:hidden overflow-hidden rounded-3xl border backdrop-blur-md shadow-2xl p-2 transition-all duration-300 ${pillStyle}`}
           >
-            <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#0D0D0C]/10">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className="flex items-center justify-between px-6 py-4 font-heading font-bold text-base text-[#0D0D0C] hover:text-[#FF5733] transition-colors"
-                >
-                  {item.name}
-                  <ArrowUpRight className="w-4 h-4 opacity-40" />
-                </a>
-              ))}
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+              {navItems.map((item) => {
+                const isQuote = item.name === "Get a Quote";
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`flex items-center justify-between px-4 py-3 rounded-2xl font-heading font-bold text-sm transition-colors ${
+                      isQuote
+                        ? isAltTheme
+                          ? "bg-[#0D0D0C] text-[#fdfbf9] mt-1"
+                          : "bg-white text-[#0D0D0C] mt-1"
+                        : isAltTheme
+                        ? "hover:bg-[#0D0D0C]/5"
+                        : "hover:bg-white/10"
+                    }`}
+                  >
+                    {item.name}
+                    <ArrowUpRight className="w-4 h-4 opacity-60" />
+                  </a>
+                );
+              })}
             </nav>
           </motion.div>
         )}

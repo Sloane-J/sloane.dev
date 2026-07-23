@@ -1,0 +1,12 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TopNav from "../components/navigation/TopNav";
+import CaseStudies from "../components/sections/CaseStudies";
+---
+<Layout
+  title="Case Studies — Sloane Dev"
+  description="A closer look at the platforms, storefronts, and products we've built, and the outcomes behind them."
+>
+  <TopNav client:load transition:persist />
+  <CaseStudies client:load />
+</Layout>

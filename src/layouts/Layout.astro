@@ -12,7 +12,7 @@ interface Props {
 }
 
 const siteUrl = "https://samuel-dorkey-vercel.app";
-const siteName = "Sloane Dev | Production-Ready Web Applications & Custom Software";
+const siteName = "Sloane Dev";
 const twitterHandle = "@sloanejnr";
 
 const {
@@ -97,11 +97,9 @@ const structuredData = {
     <meta name="twitter:image:alt" content="Sloane Dev — Custom Web Applications & Software" />
 
     <!-- Favicons -->
-    <!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
-
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-       <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-       <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Fonts -->
@@ -118,7 +116,7 @@ const structuredData = {
     <!-- Structured Data: WebSite -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": "WebSite",
       name: siteName,
       url: siteUrl,
     })}></script>
@@ -136,6 +134,24 @@ const structuredData = {
 
     <!-- Astro Transitions -->
     <ClientRouter />
+
+    <!-- Tab visibility title swap -->
+    <script is:inline>
+      let originalTitle = document.title;
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          originalTitle = document.title;
+          document.title = "Lock in...";
+        } else {
+          document.title = originalTitle;
+        }
+      });
+
+      document.addEventListener("astro:page-load", () => {
+        if (!document.hidden) originalTitle = document.title;
+      });
+    </script>
   </head>
 
   <body class="min-h-screen bg-[#080807] text-white antialiased">
