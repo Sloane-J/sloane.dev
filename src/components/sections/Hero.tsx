@@ -39,7 +39,6 @@ export default function Hero() {
           frequency={1.1}
           warpStrength={1}
           mouseInfluence={1}
-          noise={0.15}
           parallax={0.5}
           iterations={2}
           intensity={0.9}
