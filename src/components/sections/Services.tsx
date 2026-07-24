@@ -11,7 +11,11 @@ const services = [
       "Marketing sites, landing pages, and interactive interfaces built with performance, accessibility, and maintainability at the core.",
     examples: "Landing pages, portfolio sites, corporate websites, interactive dashboards.",
     accent: "#FF5733",
-    image: "/images/frontend-design.webp",
+    images: {
+      mobile: "/services/frontend-service-mobile.webp",
+      tablet: "/services/frontend-service-tablet.webp",
+      desktop: "/services/frontend-service-desktop.webp",
+    },
   },
   {
     num: "02",
@@ -20,7 +24,11 @@ const services = [
       "Taking outdated, slow, or clunky websites and rebuilding them with modern frameworks, clean UI, and better performance without losing existing SEO equity.",
     examples: "Legacy site migrations, framework upgrades, UI/UX modernizations, performance overhauls.",
     accent: "#FF9800",
-    image: "images/website-redesign.webp",
+    images: {
+      mobile: "/services/website-redesign-mobile.webp",
+      tablet: "/services/website-redesign-tablet.webp",
+      desktop: "/services/website-redesign-desktop.webp",
+    },
   },
   {
     num: "03",
@@ -29,7 +37,11 @@ const services = [
       "End-to-end applications connecting polished frontends to robust backends, databases, and APIs. From MVPs to multi-tenant SaaS platforms with authentication, billing, and onboarding.",
     examples: "SaaS platforms, client portals, booking systems, API-driven applications.",
     accent: "#2196F3",
-    image: "images/product-engineering.webp",
+    images: {
+      mobile: "/services/product-enginerring-mobile.webp",
+      tablet: "/services/product-enginerring-tablet.webp",
+      desktop: "/services/product-enginerring-desktop.webp",
+    },
   },
   {
     num: "04",
@@ -38,7 +50,11 @@ const services = [
       "CLI tools, desktop applications, automation scripts, and developer utilities. Fast, portable, and designed to run reliably across environments.",
     examples: "Terminal-based tools, desktop apps, build scripts, internal dev tooling.",
     accent: "#E91E63",
-    image: "images/system-tooling.webp",
+    images: {
+      mobile: "/services/system-tooling-mobile.webp",
+      tablet: "/services/system-tooling-tablet.webp",
+      desktop: "/services/system-tooling-desktop.webp",
+    },
   },
   // {
   //   num: "05",
@@ -47,7 +63,7 @@ const services = [
   //     "Launch infrastructure, technical SEO, and continued upkeep, so what we ship keeps performing after handover.",
   //   examples: "CI/CD pipelines, hosting setup, Core Web Vitals optimization, maintenance retainers.",
   //   accent: "#4CAF50",
-  //   image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1200&auto=format&fit=crop",
+  //   images: { mobile: "", tablet: "", desktop: "" },
   // },
 ];
 
@@ -102,7 +118,9 @@ export default function Services() {
               {/* Image, shown first on mobile so it's immediately visible */}
               <div className="order-first lg:order-none w-full lg:w-1/2 h-[180px] sm:h-[240px] lg:h-[380px] relative rounded-xl lg:rounded-2xl overflow-hidden bg-[#111] z-10">
                 <motion.img
-                  src={service.image}
+                  src={service.images.desktop}
+                  srcSet={`${service.images.mobile} 600w, ${service.images.tablet} 1400w, ${service.images.desktop} 1680w`}
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 50vw"
                   alt={service.title}
                   className="w-full h-full object-cover"
                   loading="lazy"

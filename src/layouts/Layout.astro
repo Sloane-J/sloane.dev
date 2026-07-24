@@ -143,20 +143,38 @@ import "@fontsource-variable/roboto-flex";
 
     <!-- Tab visibility title swap -->
     <script is:inline>
-      let originalTitle = document.title;
-
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) {
-          originalTitle = document.title;
-          document.title = "Lock in...";
-        } else {
-          document.title = originalTitle;
-        }
-      });
-
-      document.addEventListener("astro:page-load", () => {
-        if (!document.hidden) originalTitle = document.title;
-      });
+    let originalTitle = document.title;
+    let dotInterval = null;
+    
+    function startDotAnimation() {
+      let dots = 1;
+      document.title = "Lock-in" + ".".repeat(dots); // fires instantly, no wait
+      dotInterval = setInterval(() => {
+        dots = (dots % 3) + 1;
+        document.title = "Lock-in" + ".".repeat(dots);
+      }, 500);
+    }
+    
+    function stopDotAnimation() {
+      if (dotInterval) {
+        clearInterval(dotInterval);
+        dotInterval = null;
+      }
+    }
+    
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        originalTitle = document.title;
+        startDotAnimation();
+      } else {
+        stopDotAnimation();
+        document.title = originalTitle;
+      }
+    });
+    
+    document.addEventListener("astro:page-load", () => {
+      if (!document.hidden) originalTitle = document.title;
+    });
     </script>
   </head>
 
