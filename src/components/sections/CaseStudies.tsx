@@ -1,8 +1,8 @@
 "use client";
 
-import { memo, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { memo, useMemo, useState } from "react";
 
 // NOTE: metric-free here, tags reused from the categorization done earlier.
 // Update image paths, descriptions, and links as real case study detail

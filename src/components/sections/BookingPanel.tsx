@@ -2,7 +2,7 @@
 
 import { getCalApi } from "@calcom/embed-react";
 import { motion } from "framer-motion";
-import { PhoneCall, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, PhoneCall } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function BookingPanel() {

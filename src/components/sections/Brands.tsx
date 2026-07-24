@@ -1,7 +1,7 @@
 "use client";
 
-import { memo } from "react";
 import { motion } from "framer-motion";
+import { memo } from "react";
 
 // Only include clients you've confirmed are okay to display publicly.
 // Swap `logo` paths for real files once ready, onError falls back to a
@@ -28,7 +28,6 @@ function Brands() {
         >
           Brands we have worked with
         </motion.p>
-
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -39,11 +38,13 @@ function Brands() {
           {brands.map((brand) => (
             <div
               key={brand.name}
-              className="flex items-center justify-center h-10 sm:h-12 grayscale-0 opacity-90 hover:opacity-100 transition-opacity duration-300"
+              className="flex items-center justify-center h-10 sm:h-12 opacity-90 hover:opacity-100 transition-opacity duration-300"
             >
               <img
                 src={brand.logo}
                 alt={brand.name}
+                width={160}
+                height={48}
                 className="h-full w-auto object-contain max-w-[140px] sm:max-w-[160px]"
                 loading="lazy"
                 onError={(e) => {

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, memo, useRef } from "react";
-import { motion, useScroll, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { memo, useEffect, useRef, useState } from "react";
 
 const navItems = [
   { name: "Home", href: "#home", num: "01" },

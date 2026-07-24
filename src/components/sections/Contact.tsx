@@ -1,11 +1,11 @@
 "use client";
 
-import { memo } from "react";
 import { motion } from "framer-motion";
-import { Mail, Clock, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
+import { memo } from "react";
 import BookingPanel from "./BookingPanel";
-import QuotePanel from "./QuotePanel";
 import ContactInfoCard from "./ContactInfoCard";
+import QuotePanel from "./QuotePanel";
 
 const CONTACT_EMAIL = "samueldorkeyjr@gmail.com";
 const CONTACT_PHONE = "+233 25 777 4919";
