@@ -1,123 +1,241 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Globe, Rocket, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  Cpu,
+  Database,
+  Globe,
+  Layers,
+  LayoutGrid,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+  Zap,
+} from "lucide-react";
 import { memo } from "react";
 
 const fadeUp = (delay = 0) => ({
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 28 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay, ease: "easeOut" },
+    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
   },
 });
 
 const features = [
   {
     icon: Code2,
-    title: "Full Stack Engineering",
+    title: "Full-Stack Engineering",
     description:
-      "We build production ready web applications, storefronts, POS systems, and admin dashboards. Clean code, scalable architecture, built to last beyond launch day.",
-    size: "lg",
+      "Production-ready web applications, storefronts, POS tools, and admin control panels. Engineered with clean code, type safety, and scalable database architecture.",
   },
   {
     icon: Rocket,
     title: "Performance First",
     description:
-      "Every project ships with performance, SEO, and fast load times built into the core. No bloated templates, no unnecessary dependencies.",
-    size: "sm",
+      "Sub-second page loads, tight SEO optimization, and 100/100 Core Web Vitals targets. Zero template bloat, built purely with modern frameworks.",
   },
   {
     icon: ShieldCheck,
-    title: "Secure by Default",
+    title: "Bank-Grade Security",
     description:
-      "Authentication, payment integration, data handling. Security is never an afterthought. It is part of the architecture from the first commit.",
-    size: "sm",
+      "OAuth, fine-grained access control, encrypted database records, and secure Paystack / Stripe integrations built straight into the core.",
   },
   {
     icon: Globe,
     title: "Built for Real Users",
     description:
-      "Every application we create is driven by the people using it. Internal tools, customer platforms, booking engines. If it runs your business online, we build it.",
-    size: "wide",
+      "Pixel-perfect frontend execution paired with robust API gateways. Designed to run high-concurrency business workflows smoothly.",
   },
 ];
 
-const sizeClasses: Record<string, string> = {
-  lg: "lg:col-span-2 lg:row-span-2",
-  wide: "lg:col-span-2 lg:row-span-1",
-  sm: "lg:col-span-1 lg:row-span-1",
-};
+const techStack = [
+  "Next.js 15",
+  "React",
+  "TypeScript",
+  "Tailwind CSS",
+  "Framer Motion",
+  "Node.js",
+  "Fastify",
+  "Supabase",
+  "PostgreSQL",
+  "Drizzle ORM",
+  "Laravel",
+  "Vite",
+];
+
+const processSteps = [
+  {
+    number: "01",
+    title: "Architecture & Discovery",
+    description: "Mapping database schemas, route structures, and UI state before writing line one.",
+  },
+  {
+    number: "02",
+    title: "Agile Sprints",
+    description: "Building component systems and backend routes with weekly staging builds for testing.",
+  },
+  {
+    number: "03",
+    title: "Hardening & Optimization",
+    description: "Stress testing API latency, verifying RBAC permissions, and auditing lighthouse scores.",
+  },
+  {
+    number: "04",
+    title: "Production Deployment",
+    description: "Seamless launch execution, CI/CD pipeline configuration, and monitoring setup.",
+  },
+];
+
+const stats = [
+  { label: "Lighthouse Performance Target", value: "98+" },
+  { label: "Average API Response Time", value: "<80ms" },
+  { label: "Deployment Reliability", value: "99.9%" },
+  { label: "Custom Code Base", value: "100%" },
+];
 
 const About = () => {
   return (
-    <section id="about" className="bg-[#080807] text-white py-16 sm:py-24 lg:py-32 px-6 lg:px-10">
-      <div className="max-w-7xl mx-auto w-full">
-        <div className="mb-10 sm:mb-16 lg:mb-20">
-          <motion.h2
-            variants={fadeUp(0.1)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="font-heading font-normal text-3xl sm:text-5xl lg:text-7xl leading-[1.1] tracking-tight max-w-4xl"
-          >
-            We build the systems your business promises,{" "}
-            <span className="text-[#FF5733]">but can't yet deliver.</span>
-          </motion.h2>
-        </div>
+    <section
+      id="about"
+      className="relative bg-[#080807] text-white py-24 sm:py-36 px-6 lg:px-10 overflow-hidden"
+    >
+      {/* Background Decorative Ambient Glows */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#FF5733]/10 blur-[140px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-1/3 right-10 w-[400px] h-[400px] bg-white/5 blur-[120px] pointer-events-none rounded-full" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-24 mb-12 sm:mb-16 lg:mb-24">
-          {/* Bio */}
+      <div className="max-w-6xl mx-auto w-full relative z-10">
+        {/* Header Intro */}
+        <motion.div
+          variants={fadeUp(0.1)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="text-center max-w-3xl mx-auto mb-16 sm:mb-24"
+        >
+          <h2 className="font-heading font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.15] tracking-tight">
+            We build high-converting web apps{" "}
+            <span className="text-[#FF5733] font-medium block sm:inline">
+              your users will actually love using.
+            </span>
+          </h2>
+          <p className="font-body text-sm sm:text-base lg:text-lg text-zinc-400 leading-relaxed mt-6 max-w-2xl mx-auto">
+            Sloane Dev turns complex business requirements into fast, production-ready
+            digital platforms — for startups, fast-growing brands, and
+            organisations that need software built properly.
+          </p>
+        </motion.div>
+        
+        {/* Bento Grid Features */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-24">
+          {/* Main Hero Card */}
           <motion.div
             variants={fadeUp(0.2)}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="lg:col-span-5 flex flex-col gap-4 sm:gap-6 lg:gap-8"
+            className="sm:row-span-2 bg-[#0e0e0d] border border-white/5 hover:border-white/15 transition-all duration-500 rounded-3xl p-8 flex flex-col justify-between group relative overflow-hidden shadow-2xl"
           >
-            <p className="text-lg sm:text-2xl lg:text-3xl font-heading leading-snug text-zinc-300">
-              Sloane Dev is a web development agency focused on turning complex business needs into high performing, production ready applications.
-            </p>
-            <p className="text-sm sm:text-base lg:text-lg text-zinc-500 leading-relaxed">
-              We partner with small and medium businesses, startups, and organisations to build websites, storefronts, point of sale systems, admin dashboards, and internal tools. Every project is treated as our own. We take on fewer clients so we can give each one the attention it deserves. From the first conversation to the final deployment, we stay close to the problem and ship solutions that actually work.
-            </p>
-            <div className="pt-1 sm:pt-2">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-3 bg-white text-[#080807] font-bold text-sm sm:text-base lg:text-lg px-6 sm:px-8 lg:px-10 py-3.5 sm:py-4 lg:py-5 rounded-md hover:bg-[#FF5733] hover:text-white transition-all duration-300"
-              >
-                Start a project
-              </a>
+            <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-[#FF5733] group-hover:scale-110 transition-all duration-300">
+              <Code2 className="w-6 h-6 text-white" />
+            </div>
+
+            <div className="my-12">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#FF5733] mb-2 block">
+                Core Competency
+              </span>
+              <h3 className="font-heading font-semibold text-xl lg:text-2xl mb-3">
+                {features[0].title}
+              </h3>
+              <p className="text-zinc-400 leading-relaxed text-sm">
+                {features[0].description}
+              </p>
+            </div>
+
+            {/* Visual Mini Diagram Widget */}
+            <div className="p-4 rounded-xl bg-black/60 border border-white/5 font-mono text-[11px] text-zinc-400 space-y-2">
+              <div className="flex items-center justify-between text-zinc-300 border-b border-white/5 pb-2">
+                <span className="flex items-center gap-1.5">
+                  <Cpu className="w-3.5 h-3.5 text-[#FF5733]" /> API Layer
+                </span>
+                <span className="text-emerald-400">REST / GraphQL</span>
+              </div>
+              <div className="flex items-center justify-between text-zinc-300">
+                <span className="flex items-center gap-1.5">
+                  <Database className="w-3.5 h-3.5 text-[#FF5733]" /> Database
+                </span>
+                <span className="text-zinc-400">PostgreSQL / Supabase</span>
+              </div>
             </div>
           </motion.div>
 
-          {/* Feature grid */}
-          <div className="lg:col-span-7 grid grid-cols-1 lg:grid-cols-4 auto-rows-auto lg:auto-rows-[240px] gap-4 sm:gap-6">
-            {features.map((feature, i) => (
-              <motion.div
-                key={i}
-                variants={fadeUp(0.3 + i * 0.1)}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className={`bg-[#0c0c0b] border border-[#1e1e1e] p-6 sm:p-7 lg:p-8 rounded-2xl lg:rounded-3xl hover:border-[#FF5733]/50 transition-colors duration-300 group flex flex-col justify-between ${sizeClasses[feature.size]}`}
-              >
-                <div className="w-11 h-11 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-[#141414] rounded-xl lg:rounded-2xl flex items-center justify-center mb-4 sm:mb-5 lg:mb-6 group-hover:bg-[#FF5733] transition-colors duration-300 flex-shrink-0">
-                  <feature.icon className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-2 sm:mb-3">
-                    {feature.title}
-                  </h3>
-                  <p className="text-zinc-500 leading-relaxed text-sm lg:text-base">
-                    {feature.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          {/* Feature 2 */}
+          <motion.div
+            variants={fadeUp(0.3)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="bg-[#0e0e0d] border border-white/5 hover:border-white/15 transition-all duration-500 rounded-3xl p-8 flex flex-col justify-between gap-6 group relative"
+          >
+            <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-[#FF5733] group-hover:scale-110 transition-all duration-300">
+              <Rocket className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h3 className="font-heading font-semibold text-lg lg:text-xl mb-2">
+                {features[1].title}
+              </h3>
+              <p className="text-zinc-400 leading-relaxed text-sm">
+                {features[1].description}
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Feature 3 */}
+          <motion.div
+            variants={fadeUp(0.4)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="bg-[#0e0e0d] border border-white/5 hover:border-white/15 transition-all duration-500 rounded-3xl p-8 flex flex-col justify-between gap-6 group relative"
+          >
+            <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-[#FF5733] group-hover:scale-110 transition-all duration-300">
+              <ShieldCheck className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h3 className="font-heading font-semibold text-lg lg:text-xl mb-2">
+                {features[2].title}
+              </h3>
+              <p className="text-zinc-400 leading-relaxed text-sm">
+                {features[2].description}
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Feature 4 (Wide Card) */}
+          <motion.div
+            variants={fadeUp(0.5)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="sm:col-span-2 bg-[#0e0e0d] border border-white/5 hover:border-white/15 transition-all duration-500 rounded-3xl p-8 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10 group"
+          >
+            <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-[#FF5733] group-hover:scale-110 transition-all duration-300 shrink-0">
+              <Globe className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h3 className="font-heading font-semibold text-lg lg:text-xl mb-2">
+                {features[3].title}
+              </h3>
+              <p className="text-zinc-400 leading-relaxed text-sm max-w-2xl">
+                {features[3].description}
+              </p>
+            </div>
+          </motion.div>
         </div>
+        
       </div>
     </section>
   );
