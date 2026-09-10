@@ -267,7 +267,7 @@ const Projects = () => {
       {/* Top bar */}
       <div className="sticky top-0 z-30 bg-[#080807]/90 backdrop-blur-md border-b border-[#1a1a1a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 sm:py-6 flex items-center justify-between gap-4">
-          <h2 className="font-heading font-extrabold text-base sm:text-xl lg:text-2xl text-white truncate">
+          <h2 className="font-heading font-normal text-base sm:text-xl lg:text-2xl text-white truncate">
             Success Stories
           </h2>
           <div className="flex items-center gap-3 sm:gap-4 font-mono text-xs sm:text-sm tracking-[0.2em] flex-shrink-0">
@@ -308,7 +308,7 @@ const Projects = () => {
                     }}
                     className="absolute inset-0 flex items-start"
                   >
-                    <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-6xl leading-[1.05] tracking-tight">
+                    <h2 className="font-heading font-normal text-2xl sm:text-3xl lg:text-6xl leading-[1.05] tracking-tight">
                       {project.title}
                     </h2>
                   </motion.div>
@@ -332,7 +332,7 @@ const Projects = () => {
                     </p>
 
                     <div className="flex flex-col gap-0.5 sm:gap-1">
-                      <span className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#FF5733] leading-none">
+                      <span className="font-heading font-normal text-2xl sm:text-3xl lg:text-4xl text-[#FF5733] leading-none">
                         {project.metric}
                       </span>
                       <span className="font-mono text-[10px] sm:text-xs tracking-[0.1em] uppercase text-zinc-500">

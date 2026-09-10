@@ -159,7 +159,7 @@ export default function QuoteForm() {
           <div className="w-16 h-16 rounded-full bg-[#FF5733]/10 shadow-[0_0_15px_rgba(255,87,51,0.15)] flex items-center justify-center">
             <Check className="w-8 h-8 text-[#FF5733]" />
           </div>
-          <h1 className="font-syne font-extrabold text-3xl text-[#0D0D0C]">
+          <h1 className="font-syne font-normal text-3xl text-[#0D0D0C]">
             Request received
           </h1>
           <p className="font-body text-sm text-[#0D0D0C] leading-relaxed">
@@ -241,7 +241,7 @@ export default function QuoteForm() {
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="font-syne font-extrabold text-3xl lg:text-4xl text-[#0D0D0C] outline-none tracking-tight leading-[1.1]"
+                className="font-syne font-normal text-3xl lg:text-4xl text-[#0D0D0C] outline-none tracking-tight leading-[1.1]"
               >
                 What are you <span className="text-[#4B4842]">looking for?</span>
               </h1>
@@ -276,7 +276,7 @@ export default function QuoteForm() {
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="font-syne font-extrabold text-3xl lg:text-4xl text-[#0D0D0C] outline-none tracking-tight leading-[1.1]"
+                className="font-syne font-normal text-3xl lg:text-4xl text-[#0D0D0C] outline-none tracking-tight leading-[1.1]"
               >
                 Tell us <span className="text-[#4B4842]">about it</span>
               </h1>
@@ -316,7 +316,7 @@ export default function QuoteForm() {
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="font-syne font-extrabold text-3xl lg:text-4xl text-[#0D0D0C] outline-none tracking-tight leading-[1.1]"
+                className="font-syne font-normal text-3xl lg:text-4xl text-[#0D0D0C] outline-none tracking-tight leading-[1.1]"
               >
                 Budget and <span className="text-[#4B4842]">timeline</span>
               </h1>
@@ -375,7 +375,7 @@ export default function QuoteForm() {
               <h1
                 ref={headingRef}
                 tabIndex={-1}
-                className="font-syne font-extrabold text-3xl lg:text-4xl text-[#0D0D0C] outline-none tracking-tight leading-[1.1]"
+                className="font-syne font-normal text-3xl lg:text-4xl text-[#0D0D0C] outline-none tracking-tight leading-[1.1]"
               >
                 How should we <span className="text-[#4B4842]">reach you?</span>
               </h1>

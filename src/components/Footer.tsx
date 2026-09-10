@@ -51,7 +51,7 @@ function Footer() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-8xl leading-[1.15] sm:leading-[1.1] tracking-tight max-w-5xl"
+            className="font-heading font-normal text-3xl sm:text-5xl lg:text-8xl leading-[1.15] sm:leading-[1.1] tracking-tight max-w-5xl"
           >
             Let's build your next <br />
             <span className="text-[#FF5733]">big idea.</span>

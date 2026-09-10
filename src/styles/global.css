@@ -17,7 +17,7 @@
     --color-4: 195 100% 63%;
     --color-5: 90 100% 63%;
     --font-size: calc(clamp(480px, 100vw, 767px) / (460 / 16));
-    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-heading: 'Inter', Georgia, sans-serif;
     --font-body: 'Manrope', -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
     background-color: rgb(23 23 23 / var(--un-bg-opacity));

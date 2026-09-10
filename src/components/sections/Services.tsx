@@ -43,28 +43,28 @@ const services = [
       desktop: "/services/product-enginerring-desktop.webp",
     },
   },
+  // {
+  //   num: "04",
+  //   title: "Systems & Tooling",
+  //   description:
+  //     "CLI tools, desktop applications, automation scripts, and developer utilities. Fast, portable, and designed to run reliably across environments.",
+  //   examples: "Terminal-based tools, desktop apps, build scripts, internal dev tooling.",
+  //   accent: "#E91E63",
+  //   images: {
+  //     mobile: "/services/system-tooling-mobile.webp",
+  //     tablet: "/services/system-tooling-tablet.webp",
+  //     desktop: "/services/system-tooling-desktop.webp",
+  //   },
+  // },
   {
     num: "04",
-    title: "Systems & Tooling",
+    title: "Deployment, SEO & Ongoing Support",
     description:
-      "CLI tools, desktop applications, automation scripts, and developer utilities. Fast, portable, and designed to run reliably across environments.",
-    examples: "Terminal-based tools, desktop apps, build scripts, internal dev tooling.",
-    accent: "#E91E63",
-    images: {
-      mobile: "/services/system-tooling-mobile.webp",
-      tablet: "/services/system-tooling-tablet.webp",
-      desktop: "/services/system-tooling-desktop.webp",
-    },
+      "Launch infrastructure, technical SEO, and continued upkeep, so what we ship keeps performing after handover.",
+    examples: "CI/CD pipelines, hosting setup, Core Web Vitals optimization, maintenance retainers.",
+    accent: "#4CAF50",
+    images: { mobile: "", tablet: "", desktop: "" },
   },
-  // {
-  //   num: "05",
-  //   title: "Deployment, SEO & Ongoing Support",
-  //   description:
-  //     "Launch infrastructure, technical SEO, and continued upkeep, so what we ship keeps performing after handover.",
-  //   examples: "CI/CD pipelines, hosting setup, Core Web Vitals optimization, maintenance retainers.",
-  //   accent: "#4CAF50",
-  //   images: { mobile: "", tablet: "", desktop: "" },
-  // },
 ];
 
 const rowVariants = {
@@ -90,7 +90,7 @@ export default function Services() {
           transition={{ duration: 0.4 }}
           className="mb-10 sm:mb-16"
         >
-          <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-5xl text-white leading-tight max-w-2xl">
+          <h2 className="font-heading font-normal text-2xl sm:text-3xl lg:text-5xl text-white leading-tight max-w-2xl">
             What We Offer
           </h2>
         </motion.div>
@@ -104,7 +104,7 @@ export default function Services() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
-              className="lg:sticky flex flex-col lg:flex-row items-stretch gap-6 lg:gap-12 p-5 sm:p-8 lg:p-14 rounded-2xl lg:rounded-3xl border border-[#1e1e1e] bg-[#080807] shadow-xl overflow-hidden group"
+              className="lg:sticky flex flex-col lg:flex-row items-stretch gap-6 lg:gap-12 p-5 sm:p-8 lg:p-14 rounded-2xl lg:rounded-3xl bg-[#080807] shadow-xl overflow-hidden group"
               style={{ top: `calc(120px + ${i * 24}px)` }}
             >
               <div
@@ -140,7 +140,7 @@ export default function Services() {
                   ({service.num})
                 </span>
 
-                <h3 className="font-heading font-extrabold text-xl sm:text-2xl lg:text-5xl text-white leading-snug">
+                <h3 className="font-heading font-normal text-xl sm:text-2xl lg:text-5xl text-white leading-snug">
                   {service.title}
                 </h3>
 

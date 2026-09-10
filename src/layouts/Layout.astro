@@ -57,9 +57,9 @@ const structuredData = {
   },
 };
 
-import "@fontsource/playfair-display/500.css";
-import "@fontsource/playfair-display/600.css";
-import "@fontsource/playfair-display/700.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
@@ -148,10 +148,10 @@ import "@fontsource-variable/roboto-flex";
     
     function startDotAnimation() {
       let dots = 1;
-      document.title = "Lock-in" + ".".repeat(dots); // fires instantly, no wait
+      document.title = "Lock in" + ".".repeat(dots); // fires instantly, no wait
       dotInterval = setInterval(() => {
         dots = (dots % 3) + 1;
-        document.title = "Lock-in" + ".".repeat(dots);
+        document.title = "Lock in" + ".".repeat(dots);
       }, 500);
     }
     

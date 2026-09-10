@@ -106,7 +106,7 @@ const Blog = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
-            className="font-syne font-extrabold text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] sm:leading-[1.05] tracking-tight"
+            className="font-syne font-normal text-3xl sm:text-5xl lg:text-7xl text-white leading-[1.1] sm:leading-[1.05] tracking-tight"
           >
             Insights &<br />
             <span className="text-zinc-600">Updates</span>

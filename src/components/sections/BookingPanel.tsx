@@ -32,7 +32,7 @@ export default function BookingPanel() {
         <span className="font-mono text-[12px] tracking-[0.2em] uppercase text-[#FF5733]">
           Talk it through
         </span>
-        <h3 className="font-heading font-extrabold text-3xl lg:text-4xl text-[#0D0D0C] leading-tight">
+        <h3 className="font-heading font-normal text-3xl lg:text-4xl text-[#0D0D0C] leading-tight">
           Book a consultation
         </h3>
         <p className="font-body text-sm text-[#4B4842] leading-[1.85] max-w-sm">

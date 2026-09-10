@@ -60,7 +60,7 @@ const About = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-7xl leading-[1.1] tracking-tight max-w-4xl"
+            className="font-heading font-normal text-3xl sm:text-5xl lg:text-7xl leading-[1.1] tracking-tight max-w-4xl"
           >
             We build the systems your business promises,{" "}
             <span className="text-[#FF5733]">but can't yet deliver.</span>

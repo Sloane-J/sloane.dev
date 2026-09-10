@@ -1,7 +1,5 @@
 ---
-
 import HeroBackground from "../ui/HeroBackground";
-
 ---
 
 <section
@@ -12,87 +10,133 @@ import HeroBackground from "../ui/HeroBackground";
   <!-- Decorative background, mounts independently, never blocks text -->
   <HeroBackground client:only="react" />
 
-  <!-- Grid frame, plain static HTML, renders immediately -->
-  <div class="relative z-10 mx-6 lg:mx-10 grid grid-cols-1 lg:grid-cols-5 shrink-0">
-    <div
-      class="hero-fade lg:col-span-3 px-6 lg:px-10 py-10 lg:py-16 flex items-center"
-      style="animation-delay: 0ms;"
-    >
-      <h1
-        id="hero-heading"
-        class="font-heading font-extrabold text-[clamp(2.2rem,5.5vw,4.2rem)] leading-[1.05] text-white tracking-tight"
+  <!-- Centered hero content -->
+  <div
+    class="relative z-10 flex-1 flex flex-col items-center justify-center text-center mx-6 lg:mx-10 px-4"
+  >
+    <!-- Badge -->
+    <div class="hero-fade mb-6 lg:mb-8" style="animation-delay: 0ms;">
+      <span
+        class="inline-flex items-center gap-2 font-mono uppercase text-xs sm:text-sm text-zinc-300 border border-white/15 bg-zinc-900/40 backdrop-blur-md rounded-full px-4 py-2"
       >
-        We build the systems your product promises,
-        <br />
-        <span class="text-[#FF5733]">but can't yet deliver.</span>
-      </h1>
+        For B2B tech brands + Built for Clarity + Credibility + Conversion
     </div>
 
-    <div class="hidden lg:block" />
-
-    <div
-      class="hero-fade lg:col-span-1 px-6 lg:px-10 py-8 lg:py-16 flex flex-col gap-3 items-start lg:items-center justify-center"
+    <!-- Headline -->
+    <h1
+      id="hero-heading"
+      class="hero-fade font-heading font-normal text-[clamp(2.4rem,6vw,4.8rem)] leading-[1.05] text-white tracking-tight max-w-4xl"
       style="animation-delay: 80ms;"
     >
+      We build the systems your product promises,
+      <br class="hidden sm:block" />
+      <span class="text-[#FF5733]">but can't yet deliver.</span>
+    </h1>
+
+    <!-- Short copy -->
+    <p
+      class="hero-fade font-body text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed max-w-xl mt-6 lg:mt-8"
+      style="animation-delay: 160ms;"
+    >
+      People first software, built to last — from internal tools to customer
+      platforms.
+    </p>
+
+    <!-- CTA row -->
+    <div
+      class="hero-fade flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-8 lg:mt-10 w-full max-w-md sm:max-w-none"
+      style="animation-delay: 240ms;"
+    >
+      <!-- Primary Pill: Get a Quote -->
       <a
         href="/quote"
-        class="group inline-flex items-center gap-2.5 sm:gap-3 lg:gap-4 bg-white hover:opacity-85 transition-opacity text-[#0D0D0C] font-body font-bold text-sm sm:text-base lg:text-lg tracking-wide pl-5 sm:pl-6 lg:pl-8 pr-1.5 sm:pr-2 lg:pr-3 py-1.5 sm:py-2 lg:py-3 rounded-full w-full lg:w-auto justify-center"
+        class="group relative inline-flex items-center justify-between gap-4 sm:gap-6 bg-white hover:bg-zinc-100 text-[#0D0D0C] font-body font-bold text-sm sm:text-base tracking-wide pl-6 sm:pl-7 pr-2 py-2 sm:py-2.5 rounded-full w-full sm:w-auto shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-[#FF5733]/10 transition-all duration-300 border border-white/80 active:scale-[0.98]"
       >
-        Get a quote
-        <span class="w-8 h-8 sm:w-9 sm:h-9 lg:w-12 lg:h-12 flex items-center justify-center bg-[#FF5733] rounded-full transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0">
+        <span class="whitespace-nowrap">Get a quote</span>
+        <span
+          class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center bg-[#FF5733] group-hover:bg-[#ff451d] text-white rounded-full transition-all duration-300 group-hover:scale-105 shrink-0 shadow-md shadow-[#FF5733]/30"
+        >
           <svg
-            width="14"
-            height="14"
+            width="16"
+            height="16"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="white"
+            stroke="currentColor"
             stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
             aria-hidden="true"
-            class="sm:w-4 sm:h-4 lg:w-5 lg:h-5"
+            class="sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           >
             <path d="M7 17L17 7M17 7H7M17 7V17" />
           </svg>
         </span>
       </a>
 
+      <!-- Secondary Pill: Intro Call -->
+      <!-- Secondary Pill: Strategy Call -->
       <a
         href="#contact"
-        class="inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white/60 transition-colors text-white font-body font-bold text-xs sm:text-sm tracking-wide px-5 sm:px-6 py-2.5 sm:py-3 rounded-full w-full lg:w-auto"
+        class="group relative inline-flex items-center justify-between gap-4 sm:gap-6 bg-zinc-900/40 hover:bg-zinc-800/60 backdrop-blur-md border border-white/15 hover:border-white/40 text-zinc-200 hover:text-white font-body font-semibold text-sm sm:text-base tracking-wide pl-6 sm:pl-7 pr-2 py-2 sm:py-2.5 rounded-full w-full sm:w-auto shadow-lg shadow-black/30 transition-all duration-300 active:scale-[0.98]"
       >
-        Schedule a strategy call
+        <span class="whitespace-nowrap">Schedule an intro call</span>
+        <span
+          class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center border border-white/15 group-hover:border-[#FF5733] group-hover:bg-[#FF5733] text-zinc-200 group-hover:text-white rounded-full transition-all duration-300 group-hover:scale-105 shrink-0"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
       </a>
     </div>
   </div>
 
+  <!-- Bottom strip: corner copy + work link -->
   <div
-    class="hero-fade relative z-10 px-6 lg:px-10 flex-1 flex flex-col justify-end pb-6 lg:pb-10"
-    style="animation-delay: 160ms;"
+    class="hero-fade relative z-10 mx-6 lg:mx-10 pb-6 lg:pb-10"
+    style="animation-delay: 320ms;"
   >
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-      <p class="font-body text-xs sm:text-sm lg:text-base text-white leading-relaxed text-left max-w-md">
-        <span class="font-bold">People first software, built to last.</span>
-        <br />
-        We do more than write code, we solve real problems. Whether building
-        internal tools or customer platforms, every application we create is
-        driven by the people using it.
+    <div
+      class="border-t border-white/10 pt-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
+    >
+      <p class="font-body text-xs sm:text-sm text-zinc-400 leading-relaxed text-left max-w-md">
+        We do more than write code — we solve real problems. Every application
+        we create is driven by the people using it.
       </p>
 
       <a
         href="/case-studies"
-        class="inline-flex items-center gap-2 font-mono text-[11px] sm:text-[12px] tracking-[0.15em] uppercase text-[#FF5733] hover:text-white transition-colors flex-shrink-0"
+        class="group inline-flex items-center gap-2 font-body text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition-colors flex-shrink-0"
       >
         View our work
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
+        <span
+          class="w-7 h-7 flex items-center justify-center rounded-full border border-white/15 group-hover:border-[#FF5733] group-hover:bg-[#FF5733] text-[#FF5733] group-hover:text-white transition-all duration-300"
         >
-          <path d="M7 17L17 7M17 7H7M17 7V17" />
-        </svg>
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17L17 7M17 7H7M17 7V17" />
+          </svg>
+        </span>
       </a>
     </div>
   </div>

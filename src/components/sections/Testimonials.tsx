@@ -91,7 +91,7 @@ const Testimonials = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-20 items-center">
           {/* Left, quote */}
           <div className="lg:col-span-7 relative flex flex-col justify-center min-h-[220px] sm:min-h-[300px] lg:min-h-[450px]">
-            <div className="absolute -top-6 sm:-top-10 lg:-top-16 -left-2 sm:-left-6 lg:-left-12 opacity-5 font-syne font-extrabold text-[6rem] sm:text-[9rem] lg:text-[18rem] leading-none pointer-events-none select-none text-white">
+            <div className="absolute -top-6 sm:-top-10 lg:-top-16 -left-2 sm:-left-6 lg:-left-12 opacity-5 font-syne font-normal text-[6rem] sm:text-[9rem] lg:text-[18rem] leading-none pointer-events-none select-none text-white">
               &ldquo;
             </div>
 

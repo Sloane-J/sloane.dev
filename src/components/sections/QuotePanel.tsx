@@ -13,7 +13,7 @@ export default function QuotePanel() {
         <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#FF5733]">
           Ready to scope it
         </span>
-        <h3 className="font-syne font-extrabold text-3xl lg:text-4xl text-[#0D0D0C] leading-[1.1]">
+        <h3 className="font-syne font-normal text-3xl lg:text-4xl text-[#0D0D0C] leading-[1.1]">
           Request a quote
         </h3>
         <p className="font-body text-sm text-[#4B4842] leading-[1.8] max-w-sm">

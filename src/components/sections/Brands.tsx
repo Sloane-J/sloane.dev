@@ -17,35 +17,36 @@ const brands = [
 
 function Brands() {
   return (
-    <section className="bg-[#E8E8E3] py-14 sm:py-20 px-6 lg:px-10">
-      <div className="max-w-7xl mx-auto w-full">
+    <section className="bg-[#E8E8E3] py-16 sm:py-24 px-6 lg:px-10">
+      <div className="max-w-7xl mx-auto w-full flex flex-col items-center">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#8A8579] text-center mb-8 sm:mb-12"
+          className="font-body text-xs sm:text-sm font-mono font-semibold tracking-wide text-[#8A8579] text-center"
         >
-          Brands we have worked with
+          Trusted by teams we've worked with
         </motion.p>
+
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="flex flex-wrap items-center justify-center gap-x-10 sm:gap-x-16 gap-y-8"
+          className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6"
         >
           {brands.map((brand) => (
             <div
               key={brand.name}
-              className="flex items-center justify-center h-10 sm:h-12 opacity-90 hover:opacity-100 transition-opacity duration-300"
+              className="group flex items-center justify-center h-20 sm:h-24 px-8 sm:px-12 rounded-2xl bg-[#FDFDFB]/70 border border-[#0D0D0C]/8 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
             >
               <img
                 src={brand.logo}
                 alt={brand.name}
-                width={160}
-                height={48}
-                className="h-full w-auto object-contain max-w-[140px] sm:max-w-[160px]"
+                width={180}
+                height={56}
+                className="h-8 sm:h-10 w-auto object-contain opacity-80 group-hover:opacity-100 transition-opacity duration-300"
                 loading="lazy"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";

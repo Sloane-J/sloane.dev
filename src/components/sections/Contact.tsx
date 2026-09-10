@@ -23,7 +23,7 @@ function ContactSection() {
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, ease: [0.25, 0.4, 0.25, 1] }}
-            className="font-heading font-extrabold text-[clamp(2.2rem,5.5vw,4.2rem)] text-[#0D0D0C] leading-[1.05] tracking-tight"
+            className="font-heading font-normal text-[clamp(2.2rem,5.5vw,4.2rem)] text-[#0D0D0C] leading-[1.05] tracking-tight"
           >
             Ready to build
             <br />
@@ -57,7 +57,7 @@ function ContactSection() {
               </span>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="font-heading font-extrabold text-xl lg:text-2xl text-[#0D0D0C] hover:text-[#FF5733] transition-colors break-all"
+                className="font-heading font-normal text-xl lg:text-2xl text-[#0D0D0C] hover:text-[#FF5733] transition-colors break-all"
               >
                 {CONTACT_EMAIL}
               </a>

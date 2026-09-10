@@ -92,7 +92,7 @@ function MobileNav({ isOpen, onClose }: MobileNavProps) {
                           {item.num}
                         </span>
 
-                        <span className="font-syne font-extrabold text-lg text-white group-hover:text-[#FF5733] transition-colors">
+                        <span className="font-syne font-normal text-lg text-white group-hover:text-[#FF5733] transition-colors">
                           {item.name}
                         </span>
                       </div>

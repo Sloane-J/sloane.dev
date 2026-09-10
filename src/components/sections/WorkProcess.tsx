@@ -88,7 +88,7 @@ function WorkProcess() {
             transition={{ duration: 0.4 }}
             className="flex flex-col gap-3 sm:gap-4 lg:gap-6 lg:sticky lg:top-32"
           >
-            <h2 className="font-heading font-extrabold text-2xl sm:text-4xl lg:text-6xl text-white leading-tight">
+            <h2 className="font-heading font-normal text-2xl sm:text-4xl lg:text-6xl text-white leading-tight">
               Our Work Process.
             </h2>
             <p className="font-body text-sm sm:text-base lg:text-lg text-zinc-500 leading-relaxed mt-1 sm:mt-2">
@@ -142,7 +142,7 @@ function WorkProcess() {
                   ({step.num})
                 </span>
                 <div>
-                  <h3 className="font-heading font-extrabold text-xl sm:text-3xl lg:text-5xl text-white leading-snug mb-2 sm:mb-4">
+                  <h3 className="font-heading font-normal text-xl sm:text-3xl lg:text-5xl text-white leading-snug mb-2 sm:mb-4">
                     {step.title}
                   </h3>
                   <p className="font-body text-sm sm:text-lg lg:text-xl text-[#999] leading-relaxed max-w-lg">

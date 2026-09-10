@@ -60,7 +60,7 @@ function CaseStudies() {
       <div className="max-w-7xl mx-auto w-full">
         {/* Top header */}
         <div className="flex items-start justify-between border-b border-[#0D0D0C]/10 pb-6 sm:pb-8 pt-10 sm:pt-14 mb-8 sm:mb-12">
-          <h1 className="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-[#0D0D0C] leading-[1.05] tracking-tight">
+          <h1 className="font-heading font-normal text-3xl sm:text-5xl lg:text-6xl text-[#0D0D0C] leading-[1.05] tracking-tight">
             All success
             <br />
             stories
