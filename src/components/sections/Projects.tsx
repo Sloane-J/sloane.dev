@@ -16,13 +16,11 @@ import {
 } from "react";
 
 // --- Data ---
-// NOTE: metric / metricContext are placeholders, swap for real, verifiable
-// Each image now has mobile/tablet/desktop variants, srcset picks the right one.
 const projects = [
   {
     title: "Acadex",
     description:
-      "An academic resource platform for HTU students to upload, browse, and download lecture notes and past questions, with filters, a forum, Paystack payments, and admin tools.",
+      "An academic resource platform for HTU students to upload, browse, and download lecture notes and past questions, with study forums and Paystack integration.",
     metric: "500+",
     metricContext: "Students actively using the platform each semester",
     caseStudyUrl: "https://acadex-beta.vercel.app/",
@@ -52,7 +50,7 @@ const projects = [
   {
     title: "Affiliate Nexus",
     description:
-      "A platform for personalized coaching in affiliate marketing and lifestyle optimization, including training, coaching sessions, and self-paced courses.",
+      "A platform for personalized coaching in affiliate marketing and lifestyle optimization, including self-paced training and live cohorts.",
     metric: "Live",
     metricContext: "Supporting ongoing coaching cohorts and course access",
     caseStudyUrl: "https://affiliate-nexus.vercel.app/",
@@ -67,14 +65,14 @@ const projects = [
   {
     title: "Jaaziel Trading Ent.",
     description:
-      "An online storefront with a pos and enventory management system",
+      "An online storefront paired with a real-time POS and inventory management system.",
     metric: "In progress",
-    metricContext: "Building toward launch, exam workflows in testing",
+    metricContext: "Building toward launch, workflow testing phase",
     caseStudyUrl: "#",
     images: [
       {
         mobile: "/project/jaaziel-landing-page-mobile.webp",
-        tablet: "/project/jaaziel-landing-page -tablet.webp",
+        tablet: "/project/jaaziel-landing-page-tablet.webp",
         desktop: "/project/jaaziel-landing-page-desktop.webp",
       },
     ],
@@ -122,7 +120,6 @@ const reducedVariants: Variants = {
   exit: { opacity: 0, transition: { duration: 0.2 } },
 };
 
-// --- Image slider, now using srcset across mobile/tablet/desktop variants ---
 type ProjectImage = { mobile: string; tablet: string; desktop: string };
 
 const ImageSlider = memo(
@@ -156,7 +153,7 @@ const ImageSlider = memo(
 
     return (
       <div
-        className="relative w-full h-full overflow-hidden rounded-sm bg-[#141414] border border-[#1a1a1a]"
+        className="relative w-full h-full overflow-hidden flex items-center justify-center"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -165,42 +162,46 @@ const ImageSlider = memo(
           style={{ transform: `translateX(-${current * 100}%)` }}
         >
           {images.map((img, i) => (
-            <div key={i} className="w-full h-full flex-shrink-0">
-              <img
-                src={img.desktop}
-                srcSet={`${img.mobile} 960w, ${img.tablet} 1600w, ${img.desktop} 1560w`}
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 780px"
-                alt={`${projectTitle} screenshot ${i + 1}`}
-                className="w-full h-full object-cover object-top opacity-90 hover:opacity-100 transition-opacity duration-500"
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
-
-        {images.length > 1 && (
-          <div className="absolute bottom-3 sm:bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10 p-1.5 sm:p-2 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
-            {images.map((_, idx) => (
-              <button
-                type="button"
-                key={idx}
-                onClick={() => setCurrent(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  current === idx ? "w-6 bg-[#FF5733]" : "w-1.5 bg-zinc-500 hover:bg-zinc-300"
-                }`}
-                aria-label={`Go to image ${idx + 1}`}
-              />
-            ))}
-          </div>
-        )}
-      </div>
+            <div
+                          key={i}
+                          className="w-full h-full flex-shrink-0 flex items-center justify-center p-0"
+                        >
+                          <img
+                            src={img.desktop}
+                            srcSet={`${img.mobile} 960w, ${img.tablet} 1600w, ${img.desktop} 1560w`}
+                            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 680px"
+                            alt={`${projectTitle} screenshot ${i + 1}`}
+                            className="w-full aspect-video object-cover object-top transition-opacity duration-500 shadow-xl"
+                            loading="lazy"
+                          />
+                        </div>
+                      ))}
+                    </div>
+            
+                    {images.length > 1 && (
+                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10 p-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10">
+                        {images.map((_, idx) => (
+                          <button
+                            type="button"
+                            key={idx}
+                            onClick={() => setCurrent(idx)}
+                            className={`h-1.5 rounded-full transition-all duration-300 ${
+                              current === idx
+                                ? "w-6 bg-[#FF5733]"
+                                : "w-1.5 bg-zinc-500 hover:bg-zinc-300"
+                            }`}
+                            aria-label={`Go to image ${idx + 1}`}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </div>
     );
   },
 );
 
 ImageSlider.displayName = "ImageSlider";
 
-// --- Main component ---
 const Projects = () => {
   const containerRef = useRef<HTMLElement>(null);
   const bounds = useRef({ top: 0, height: 0, vh: 0 });
@@ -264,12 +265,9 @@ const Projects = () => {
       className="relative bg-[#080807] w-full text-white"
       style={{ height: `calc(${TOTAL * 150}vh + 200px)` }}
     >
-      {/* Top bar */}
+      {/* Top Bar */}
       <div className="sticky top-0 z-30 bg-[#080807]/90 backdrop-blur-md border-b border-[#1a1a1a]">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 sm:py-6 flex items-center justify-between gap-4">
-          <h2 className="font-heading font-normal text-base sm:text-xl lg:text-2xl text-white truncate">
-            Success Stories
-          </h2>
           <div className="flex items-center gap-3 sm:gap-4 font-mono text-xs sm:text-sm tracking-[0.2em] flex-shrink-0">
             <span className="text-white">
               {String(activeIndex + 1).padStart(2, "0")}
@@ -282,41 +280,16 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Fixed stage */}
+      {/* Fixed Stage */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center pt-16 sm:pt-20">
-        <div className="w-full max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-16 h-full items-start lg:items-center pt-2 sm:pt-4 lg:pt-0">
-            {/* Left column, text */}
-            <div className="lg:col-span-4 flex flex-col relative h-[280px] sm:h-[340px] lg:h-[500px] justify-center z-10">
-              {/* Title */}
-              <div
-                style={{ perspective: "1000px" }}
-                className="relative h-12 sm:h-16 lg:h-28 mb-2 sm:mb-4 lg:mb-6 shrink-0 z-10"
-              >
-                <AnimatePresence custom={direction} initial={false}>
-                  <motion.div
-                    key={`title-${activeIndex}`}
-                    custom={direction}
-                    variants={tVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    style={{
-                      transformStyle: "preserve-3d",
-                      backfaceVisibility: "hidden",
-                      transformOrigin: "center left",
-                    }}
-                    className="absolute inset-0 flex items-start"
-                  >
-                    <h2 className="font-heading font-normal text-2xl sm:text-3xl lg:text-6xl leading-[1.05] tracking-tight">
-                      {project.title}
-                    </h2>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+        <div className="w-full max-w-6xl mx-auto px-6 lg:px-10">
+          {/* Equal 50/50 Split Layout */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 h-[480px] sm:h-[500px] lg:h-[520px] items-center">
 
-              {/* Description + metric + CTA */}
-              <div className="relative flex-1 w-full overflow-hidden z-10 flex items-center">
+            {/* Left Column: Vertically Centered Text Card */}
+            <div className="relative w-full h-full flex flex-col justify-center">
+              {/* Animated Content Wrapper */}
+              <div className="relative w-full h-full overflow-hidden">
                 <AnimatePresence custom={direction} initial={false}>
                   <motion.div
                     key={`content-${activeIndex}`}
@@ -325,14 +298,26 @@ const Projects = () => {
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    className="absolute inset-0 flex flex-col gap-3 sm:gap-4 lg:gap-6 justify-center"
+                    className="absolute inset-0 flex flex-col justify-center gap-6 sm:gap-8"
                   >
-                    <p className="font-body text-xs sm:text-sm lg:text-lg text-zinc-400 leading-relaxed line-clamp-3 lg:line-clamp-none">
+                    {/* Animated Title */}
+                    <div
+                      style={{ perspective: "1000px" }}
+                      className="relative shrink-0"
+                    >
+                      <h2 className="font-heading font-normal text-sm sm:text-4xl lg:text-5xl leading-[1.1] tracking-tight">
+                        {project.title}
+                      </h2>
+                    </div>
+
+                    {/* Description */}
+                    <p className="font-body text-sm sm:text-base lg:text-lg text-zinc-400 leading-relaxed max-w-md">
                       {project.description}
                     </p>
 
-                    <div className="flex flex-col gap-0.5 sm:gap-1">
-                      <span className="font-heading font-normal text-2xl sm:text-3xl lg:text-4xl text-[#FF5733] leading-none">
+                    {/* Key Metric */}
+                    <div className="flex flex-col gap-1">
+                      <span className="font-heading font-normal text-sm sm:text-4xl lg:text-5xl text-[#FF5733] leading-none">
                         {project.metric}
                       </span>
                       <span className="font-mono text-[10px] sm:text-xs tracking-[0.1em] uppercase text-zinc-500">
@@ -340,15 +325,16 @@ const Projects = () => {
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 sm:gap-3 pt-1 sm:pt-2">
+                    {/* CTA Button */}
+                    <div className="pt-2">
                       <a
                         href={project.caseStudyUrl}
                         target={project.caseStudyUrl !== "#" ? "_blank" : undefined}
                         rel={project.caseStudyUrl !== "#" ? "noopener noreferrer" : undefined}
-                        className="group flex items-center gap-1.5 sm:gap-2 bg-[#FF5733] hover:bg-[#e04a29] transition-all duration-300 text-white font-mono font-medium text-[10px] sm:text-xs tracking-[0.15em] uppercase px-3.5 sm:px-5 py-2 sm:py-3 rounded-full"
+                        className="group inline-flex items-center gap-2 bg-[#FF5733] hover:bg-[#e04a29] transition-all duration-300 text-white font-mono font-sm text-xs tracking-[0.15em] uppercase px-5 sm:px-6 py-3 rounded-full"
                       >
                         View case study
-                        <ArrowUpRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                        <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </a>
                     </div>
                   </motion.div>
@@ -356,8 +342,8 @@ const Projects = () => {
               </div>
             </div>
 
-            {/* Right column, image */}
-            <div className="lg:col-span-8 relative w-full h-[200px] sm:h-[260px] lg:h-[550px] overflow-hidden rounded-md shadow-2xl">
+            {/* Right Column: 16:9 Display Image Frame */}
+            <div className="relative w-full aspect-video sm:aspect-[16/10] lg:h-full flex items-center justify-center overflow-hidden">
               <AnimatePresence custom={direction} initial={false}>
                 <motion.div
                   key={`image-${activeIndex}`}
@@ -366,7 +352,7 @@ const Projects = () => {
                   initial="enter"
                   animate="center"
                   exit="exit"
-                  className="absolute inset-0"
+                  className="absolute inset-0 flex items-center justify-center"
                 >
                   <ImageSlider
                     images={project.images}
@@ -375,6 +361,7 @@ const Projects = () => {
                 </motion.div>
               </AnimatePresence>
             </div>
+
           </div>
         </div>
       </div>
