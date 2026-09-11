@@ -35,7 +35,7 @@ export const siteConfig = {
   },
   navigation: {
     main: [
-      { name: "Home", href: "#home" },
+      { name: "Home", href: "/" },
       { name: "About", href: "#about" },
       { name: "Services", href: "#services" },
       { name: "Projects", href: "#projects" },

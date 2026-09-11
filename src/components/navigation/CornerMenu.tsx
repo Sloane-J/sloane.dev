@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { memo, useEffect, useRef, useState } from "react";
 
 const navItems = [
-  { name: "Home", href: "/#home", num: "01" },
+  { name: "Home", href: "/", num: "01" },
   { name: "Services", href: "/#services", num: "02" },
   { name: "Case Studies", href: "/case-studies", num: "03" },
   { name: "About", href: "/#about", num: "04" },

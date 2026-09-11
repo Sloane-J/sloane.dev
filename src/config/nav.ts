@@ -17,7 +17,7 @@ export interface NavSection {
 export const mainNav: NavItem[] = [
   {
     title: "Home",
-    href: "#home",
+    href: "/",
     icon: "Home",
   },
   {

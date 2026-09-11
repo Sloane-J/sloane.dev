@@ -50,7 +50,7 @@ const projects = [
   {
     title: "Affiliate Nexus",
     description:
-      "A platform for personalized coaching in affiliate marketing and lifestyle optimization, including self-paced training and live cohorts.",
+      "A coaching and e-learning platform offering mentorship and practical courses in affiliate marketing, digital marketing, graphic design, and product importation.",
     metric: "Live",
     metricContext: "Supporting ongoing coaching cohorts and course access",
     caseStudyUrl: "https://affiliate-nexus.vercel.app/",
@@ -63,9 +63,9 @@ const projects = [
     ],
   },
   {
-    title: "Jaaziel Trading Ent.",
+    title: "Jaaziel Trading",
     description:
-      "An online storefront paired with a real-time POS and inventory management system.",
+      "A unified e-commerce and retail platform combining an online storefront with a real-time POS, integrated payment gateway, and role-based access control for cashiers and managers.",
     metric: "In progress",
     metricContext: "Building toward launch, workflow testing phase",
     caseStudyUrl: "#",

@@ -6,7 +6,7 @@ import { memo, useEffect, useState } from "react";
 import logo from "../../images/samuel-dorkey-logo.webp";
 
 const navItems = [
-  { name: "Home", href: "/#home" },
+  { name: "Home", href: "/" },
   { name: "Services", href: "/#services" },
   { name: "Case Studies", href: "/case-studies" },
   { name: "About", href: "/#about" },
@@ -103,7 +103,7 @@ function TopNav() {
           <div className="relative z-10 flex-1 flex justify-start items-center">
             <button
               type="button"
-              onClick={(e) => handleNavClick(e, "/#home")}
+              onClick={(e) => handleNavClick(e, "/")}
               className="flex items-center gap-3 group cursor-pointer pl-1"
             >
               <img
