@@ -8,7 +8,6 @@
   let rafId: number | null = null;
 
   function initLenis() {
-    // Guard against double-init if this script somehow re-runs
     if (lenisInstance) return;
 
     const prefersReducedMotion = window.matchMedia(
@@ -17,11 +16,13 @@
     if (prefersReducedMotion) return;
 
     lenisInstance = new Lenis({
-      duration: 1.2,
+      duration: 1.6,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      gestureDirection: "vertical",
-      smoothTouch: false,
-      touchMultiplier: 2,
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.5,
       infinite: false,
     });
 
@@ -31,16 +32,11 @@
     }
     rafId = requestAnimationFrame(raf);
 
-    // Expose for other components (e.g. ScrollToTop) to call scrollTo
+    // Expose for external controls
     (window as any).lenis = lenisInstance;
     (window as any).scrollToTop = () => {
-      lenisInstance?.scrollTo(0, { duration: 2 });
+      lenisInstance?.scrollTo(0, { duration: 2.2 });
     };
-
-    // NOTE: hash-link smooth scrolling is intentionally NOT handled here.
-    // TopNav.tsx already owns click handling for every #hash link via
-    // handleNavClick, adding a second global listener here just double-binds
-    // every anchor and does redundant work on every click.
   }
 
   function destroyLenis() {
@@ -48,32 +44,58 @@
     lenisInstance?.destroy();
     lenisInstance = null;
     rafId = null;
+    delete (window as any).lenis;
+    delete (window as any).scrollToTop;
   }
 
-  // Init on first load
-  initLenis();
+  // Initialize on load
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initLenis);
+  } else {
+    initLenis();
+  }
 
-  // Re-init cleanly on Astro client-side navigation, tearing down the
-  // previous instance first so we never stack multiple Lenis/raf loops
+  // Handle Astro view transitions cleanly
   document.addEventListener("astro:before-swap", destroyLenis);
-  document.addEventListener("astro:page-load", initLenis);
+  document.addEventListener("astro:page-load", () => {
+    if (!lenisInstance) initLenis();
+  });
 </script>
 
-<style>
-  html {
+<style is:global>
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
     scroll-behavior: auto !important;
   }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  /* Custom Scrollbar */
   html::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
   html::-webkit-scrollbar-track {
-    background: transparent;
+    background: #080807;
   }
   html::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
   }
   html::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 87, 51, 0.6);
   }
 </style>

@@ -52,7 +52,7 @@ function FAQ() {
             transition={{ duration: 0.4 }}
             className="flex flex-col gap-3 sm:gap-6 lg:sticky lg:top-32"
           >
-            <h2 className="font-heading font-normal text-2xl sm:text-4xl lg:text-5xl text-white leading-tight">
+            <h2 className="font-heading font-normal text-xl sm:text-4xl lg:text-5xl text-white leading-tight">
               Questions worth
               <br />
               answering upfront.

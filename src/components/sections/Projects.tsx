@@ -85,13 +85,46 @@ const TOTAL = projects.length;
 const EASE = [0.32, 0.72, 0, 1] as const;
 const DURATION = 0.75;
 
-const pushVariants: Variants = {
-  enter: (dir: number) => ({ y: dir > 0 ? "100%" : "-100%" }),
-  center: { y: "0%", transition: { duration: DURATION, ease: EASE } },
+const stackVariants: Variants = {
+  enter: (dir: number) => ({
+    y: dir > 0 ? "100%" : "-20%",
+    scale: dir > 0 ? 1 : 0.9,
+    opacity: dir > 0 ? 1 : 0.5,
+    zIndex: dir > 0 ? 2 : 1,
+  }),
+  center: {
+    y: "0%",
+    scale: 1,
+    opacity: 1,
+    zIndex: 2,
+    transition: { duration: DURATION, ease: EASE },
+  },
   exit: (dir: number) => ({
-    y: dir > 0 ? "-100%" : "100%",
+    y: dir > 0 ? "-20%" : "100%",
+    scale: dir > 0 ? 0.9 : 1,
+    opacity: dir > 0 ? 0 : 1,
+    zIndex: dir > 0 ? 1 : 2,
     transition: { duration: DURATION, ease: EASE },
   }),
+};
+
+const textContainerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const textItemVariants: Variants = {
+  hidden: { opacity: 0, y: 25 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: EASE },
+  },
 };
 
 const flipVariants: Variants = {
@@ -163,39 +196,39 @@ const ImageSlider = memo(
         >
           {images.map((img, i) => (
             <div
-                          key={i}
-                          className="w-full h-full flex-shrink-0 flex items-center justify-center p-0"
-                        >
-                          <img
-                            src={img.desktop}
-                            srcSet={`${img.mobile} 960w, ${img.tablet} 1600w, ${img.desktop} 1560w`}
-                            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 680px"
-                            alt={`${projectTitle} screenshot ${i + 1}`}
-                            className="w-full aspect-video object-cover object-top transition-opacity duration-500 shadow-xl"
-                            loading="lazy"
-                          />
-                        </div>
-                      ))}
-                    </div>
-            
-                    {images.length > 1 && (
-                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10 p-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10">
-                        {images.map((_, idx) => (
-                          <button
-                            type="button"
-                            key={idx}
-                            onClick={() => setCurrent(idx)}
-                            className={`h-1.5 rounded-full transition-all duration-300 ${
-                              current === idx
-                                ? "w-6 bg-[#FF5733]"
-                                : "w-1.5 bg-zinc-500 hover:bg-zinc-300"
-                            }`}
-                            aria-label={`Go to image ${idx + 1}`}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </div>
+              key={i}
+              className="w-full h-full flex-shrink-0 flex items-center justify-center p-0"
+            >
+              <img
+                src={img.desktop}
+                srcSet={`${img.mobile} 960w, ${img.tablet} 1600w, ${img.desktop} 1560w`}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 680px"
+                alt={`${projectTitle} screenshot ${i + 1}`}
+                className="w-full aspect-video object-cover object-top transition-opacity duration-500 shadow-xl"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+
+        {images.length > 1 && (
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10 p-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10">
+            {images.map((_, idx) => (
+              <button
+                type="button"
+                key={idx}
+                onClick={() => setCurrent(idx)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  current === idx
+                    ? "w-6 bg-[#FF5733]"
+                    : "w-1.5 bg-zinc-500 hover:bg-zinc-300"
+                }`}
+                aria-label={`Go to image ${idx + 1}`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     );
   },
 );
@@ -255,7 +288,7 @@ const Projects = () => {
   }, [updateBounds]);
 
   const project = projects[activeIndex];
-  const pVariants = shouldReduceMotion ? reducedVariants : pushVariants;
+  const cardVariants = shouldReduceMotion ? reducedVariants : stackVariants;
   const tVariants = shouldReduceMotion ? reducedVariants : flipVariants;
 
   return (
@@ -293,40 +326,42 @@ const Projects = () => {
                 <AnimatePresence custom={direction} initial={false}>
                   <motion.div
                     key={`content-${activeIndex}`}
-                    custom={direction}
-                    variants={pVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
+                    variants={textContainerVariants}
+                    initial="hidden"
+                    animate="visible"
                     className="absolute inset-0 flex flex-col justify-center gap-6 sm:gap-8"
                   >
                     {/* Animated Title */}
-                    <div
+                    <motion.div
+                      variants={textItemVariants}
                       style={{ perspective: "1000px" }}
                       className="relative shrink-0"
                     >
                       <h2 className="font-heading font-normal text-sm sm:text-4xl lg:text-5xl leading-[1.1] tracking-tight">
                         {project.title}
                       </h2>
-                    </div>
+                    </motion.div>
 
                     {/* Description */}
-                    <p className="font-body text-sm sm:text-base lg:text-lg text-zinc-400 leading-relaxed max-w-md">
+                    <motion.p
+                      variants={textItemVariants}
+                      className="font-body text-sm sm:text-base lg:text-lg text-zinc-400 leading-relaxed max-w-md"
+                    >
                       {project.description}
-                    </p>
+                    </motion.p>
 
                     {/* Key Metric */}
-                    <div className="flex flex-col gap-1">
+                    <motion.div variants={textItemVariants} className="flex flex-col gap-1">
                       <span className="font-heading font-normal text-sm sm:text-4xl lg:text-5xl text-[#FF5733] leading-none">
                         {project.metric}
                       </span>
                       <span className="font-mono text-[10px] sm:text-xs tracking-[0.1em] uppercase text-zinc-500">
                         {project.metricContext}
                       </span>
-                    </div>
+                    </motion.div>
 
                     {/* CTA Button */}
-                    <div className="pt-2">
+                    <motion.div variants={textItemVariants} className="pt-2">
                       <a
                         href={project.caseStudyUrl}
                         target={project.caseStudyUrl !== "#" ? "_blank" : undefined}
@@ -336,7 +371,7 @@ const Projects = () => {
                         View case study
                         <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </a>
-                    </div>
+                    </motion.div>
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -348,7 +383,7 @@ const Projects = () => {
                 <motion.div
                   key={`image-${activeIndex}`}
                   custom={direction}
-                  variants={pVariants}
+                  variants={cardVariants}
                   initial="enter"
                   animate="center"
                   exit="exit"

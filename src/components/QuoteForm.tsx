@@ -58,9 +58,9 @@ const budgetRanges = [
 ];
 
 const timelines = [
-  "ASAP / within a month",
   "1–3 months",
-  "Flexible / no rush",
+  "3–6 months",
+  "More then 6 months / Flexible",
 ];
 
 const TOTAL_STEPS = 4;
@@ -163,7 +163,7 @@ export default function QuoteForm() {
             Request received
           </h1>
           <p className="font-body text-sm text-[#0D0D0C] leading-relaxed">
-            Thanks, {data.name.split(" ")[0] || "there"}. I'll review the
+            Thanks, {data.name.split(" ")[0] || "there"}. We'll review the
             details and get back to you within 24 hours with a tailored
             estimate.
           </p>

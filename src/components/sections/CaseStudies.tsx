@@ -4,15 +4,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { memo, useMemo, useState } from "react";
 
-// NOTE: metric-free here, tags reused from the categorization done earlier.
-// Update image paths, descriptions, and links as real case study detail
-// pages come online, currently linking out to each project's live URL.
 const projects = [
   {
     title: "Acadex",
     description:
       "An academic resource platform for HTU students to upload, browse, and download lecture notes and past questions.",
-    tags: ["Full Stack", "Frontend", "Backend", "Payment Integration"],
+    tags: ["Full-Stack", "Payment Integration"],
     image: "/acadex/acadex-landing-page.JPG",
     href: "https://acadex-beta.vercel.app/",
   },
@@ -20,15 +17,23 @@ const projects = [
     title: "MabeCare Foundation",
     description:
       "Brand website and donation platform for a nonprofit supporting maternal health, motherhood, and child welfare.",
-    tags: ["Frontend", "Full Stack"],
+    tags: ["Full-Stack", "Payment Integration"],
     image: "/blog/MummyCare-HeroSection.JPG",
     href: "https://mabecare-foundation.vercel.app/",
+  },
+  {
+    title: "Jaaziel Trading",
+    description:
+      "Brand website and donation platform for a nonprofit supporting maternal health, motherhood, and child welfare.",
+    tags: ["Full-Stack", "Payment Integration"],
+    image: "/blog/jaaziel-trading-hero.JPG",
+    href: "https://jaaziel-trading.vercel.app/",
   },
   {
     title: "Affiliate Nexus",
     description:
       "A platform for personalized coaching in affiliate marketing and lifestyle optimization.",
-    tags: ["Frontend", "Animation & Interaction"],
+    tags: ["Frontend"],
     image: "/images/affiliate-nexus-1.png",
     href: "https://affiliate-nexus.vercel.app/",
   },
@@ -36,7 +41,7 @@ const projects = [
     title: "Q-Vault",
     description:
       "A web platform that streamlines the examination process for educational institutions.",
-    tags: ["Full Stack", "Backend"],
+    tags: ["Full-Stack"],
     image: "/blog/q-vault.webp",
     href: "#",
   },
@@ -58,53 +63,66 @@ function CaseStudies() {
   return (
     <section className="min-h-screen bg-[#E8E8E3] pt-[76px] pb-20 sm:pb-28 px-6 lg:px-10">
       <div className="max-w-7xl mx-auto w-full">
-        {/* Top header */}
-        <div className="flex items-start justify-between border-b border-[#0D0D0C]/10 pb-6 sm:pb-8 pt-10 sm:pt-14 mb-8 sm:mb-12">
-          <h1 className="font-heading font-normal text-3xl sm:text-5xl lg:text-6xl text-[#0D0D0C] leading-[1.05] tracking-tight">
-            All success
-            <br />
-            stories
-          </h1>
+        {/* Top Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#0D0D0C]/20 pb-6 sm:pb-8 pt-10 sm:pt-14 mb-10 sm:mb-16 gap-4">
+          <div>
+            <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#3D3A34] font-semibold block mb-3">
+              // Selected Works
+            </span>
+            <h1 className="font-heading font-normal text-4xl sm:text-6xl lg:text-7xl text-[#0D0D0C] leading-[1.02] tracking-tight">
+              Success stories
+            </h1>
+          </div>
+          <p className="font-mono text-xs tracking-widest text-[#3D3A34] font-semibold uppercase">
+            ({filtered.length} {filtered.length === 1 ? "Case" : "Cases"})
+          </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
-          {/* Filter sidebar, horizontal scroll on mobile, vertical list on desktop */}
-          <div className="lg:w-56 flex-shrink-0">
-            <div className="flex items-center gap-2 mb-4 lg:mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0D0D0C]/40" aria-hidden="true" />
-              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-[#8A8579]">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
+          {/* Sidebar Filter */}
+          <div className="lg:w-60 flex-shrink-0">
+            <div className="flex items-center gap-2 mb-4 lg:mb-6">
+              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-[#3D3A34] font-semibold">
                 Filter by service
               </span>
             </div>
 
             <div
-              className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0"
+              className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0"
               role="tablist"
               aria-label="Filter case studies by service"
             >
-              {allCategories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeFilter === cat}
-                  onClick={() => setActiveFilter(cat)}
-                  className={`flex-shrink-0 text-left font-body text-sm px-4 py-2 rounded-md whitespace-nowrap transition-colors duration-200 ${
-                    activeFilter === cat
-                      ? "bg-[#0D0D0C] text-white"
-                      : "bg-[#0D0D0C]/[0.06] text-[#4B4842] hover:bg-[#0D0D0C]/10"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+              {allCategories.map((cat) => {
+                const isActive = activeFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveFilter(cat)}
+                    className={`relative text-left font-mono text-xs tracking-wider uppercase px-3 py-2 rounded transition-colors duration-200 whitespace-nowrap ${
+                      isActive ? "text-white font-medium" : "text-[#1A1918] hover:text-[#0D0D0C] font-semibold"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeFilterPill"
+                        className="absolute inset-0 bg-[#0D0D0C] rounded"
+                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative z-10">{cat}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Cards grid */}
+          {/* Flat Grid */}
           <motion.div
             layout
-            className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-6"
+            className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 sm:gap-y-16"
           >
             <AnimatePresence mode="popLayout">
               {filtered.map((project, i) => (
@@ -114,48 +132,57 @@ function CaseStudies() {
                   target={project.href !== "#" ? "_blank" : undefined}
                   rel={project.href !== "#" ? "noopener noreferrer" : undefined}
                   layout
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 20 }}
-                  transition={{ duration: 0.35, delay: i * 0.05, ease: "easeOut" }}
+                  exit={{ opacity: 0, y: 15 }}
+                  transition={{ duration: 0.35, delay: i * 0.04 }}
                   className="group flex flex-col"
                 >
-                  {/* Portrait, flat image */}
-                  <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#0D0D0C]/5 mb-4">
+                  {/* Flat Image Container */}
+                  <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#0D0D0C]/5 mb-5">
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                       loading="lazy"
                       onError={(e) => {
                         e.currentTarget.src =
-                          "https://placehold.co/600x800/E8E8E3/8A8579?text=" +
+                          "https://placehold.co/600x800/E8E8E3/3D3A34?text=" +
                           encodeURIComponent(project.title);
                       }}
                     />
-                    <div className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-white/90 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                      <ArrowUpRight className="w-4 h-4 text-[#0D0D0C]" />
+                    
+                    <div className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-[#0D0D0C] text-white opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-0 -translate-x-2">
+                      <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>
 
-                  {/* Title + description */}
-                  <h3 className="font-heading font-bold text-base sm:text-lg text-[#0D0D0C] mb-1.5">
-                    {project.title}
-                  </h3>
-                  <p className="font-body text-sm text-[#4B4842] leading-relaxed mb-3">
-                    {project.description}
-                  </p>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mt-auto">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-[10px] tracking-[0.05em] text-[#4B4842] bg-[#0D0D0C]/[0.06] px-2.5 py-1 rounded"
-                      >
-                        {tag}
+                  {/* Meta Information Layout */}
+                  <div className="flex flex-col flex-1">
+                    <div className="flex items-baseline justify-between mb-2">
+                      <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[#0D0D0C] group-hover:text-[#D93D1A] transition-colors duration-200 flex items-center gap-2">
+                        {project.title}
+                      </h3>
+                      <span className="font-mono text-xs text-[#2A2824] font-semibold">
+                        0{i + 1}
                       </span>
-                    ))}
+                    </div>
+
+                    <p className="font-body text-sm text-[#1A1918] font-normal leading-relaxed mb-4">
+                      {project.description}
+                    </p>
+
+                    {/* Minimal Inline Tags */}
+                    <div className="flex flex-wrap gap-1.5 mt-auto pt-2 border-t border-[#0D0D0C]/15">
+                      {project.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="font-mono text-[10px] tracking-wider uppercase text-[#2A2824] font-semibold"
+                        >
+                          #{tag.toLowerCase().replace(/\s+/g, "-")}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </motion.a>
               ))}
