@@ -2,17 +2,12 @@
 
 import { motion } from "framer-motion";
 import {
-  ArrowUpRight,
   Code2,
   Cpu,
   Database,
   Globe,
-  Layers,
-  LayoutGrid,
   Rocket,
   ShieldCheck,
-  Sparkles,
-  Zap,
 } from "lucide-react";
 import { memo } from "react";
 
