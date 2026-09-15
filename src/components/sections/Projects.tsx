@@ -35,7 +35,7 @@ const projects = [
   {
     title: "MabEcare Foundation",
     description:
-      "Brand website and donation platform for a nonprofit supporting maternal health, motherhood, and child welfare.",
+      "A complete web and donation platform for a maternal and child welfare NGO, featuring automated payment processing, real-time donation tracking, and a custom administrative dashboard.",
     metric: "$2,000",
     metricContext: "Accepting donations and reaching families since launch",
     caseStudyUrl: "https://mabecare-foundation.vercel.app/",
