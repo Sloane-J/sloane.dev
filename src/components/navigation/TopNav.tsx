@@ -38,16 +38,21 @@ function TopNav() {
     }
   };
 
+  const pillBase =
+    "inline-flex items-center rounded-full bg-white px-4 py-2 font-bold text-sm uppercase tracking-wide text-black shadow-sm transition-shadow";
+  // Thin ring while the menu is open so the white pills stay visible on the white panel
+  const pillOpen = isMenuOpen ? " ring-1 ring-black/10" : "";
+
   return (
-    <header className="relative z-20 flex items-center justify-between px-6 lg:px-10 pt-6 lg:pt-8">
+    <header className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-10 pt-6 lg:pt-8">
       {/* Brand - desktop */}
-      <span className="hidden sm:inline font-heading font-semibold text-sm sm:text-base tracking-tight text-black">
+      <a href="/" className="hidden sm:inline font-heading font-bold text-sm sm:text-base tracking-tight uppercase text-black">
         sloane.dev
-      </span>
+      </a>
 
       {/* Desktop nav links */}
       <nav aria-label="Primary" className="hidden sm:block">
-        <ul className="flex items-center gap-5 sm:gap-8 font-body text-xs sm:text-sm font-medium text-black">
+        <ul className="flex items-center gap-5 sm:gap-8 font-body text-xs sm:text-sm font-bold uppercase tracking-wide text-black">
           {navItems.map((item) => (
             <li key={item.name}>
               <a
@@ -62,11 +67,9 @@ function TopNav() {
         </ul>
       </nav>
 
-      {/* Mobile: two pills - name + menu toggle */}
-      <div className="flex sm:hidden items-center justify-between w-full gap-3">
-        <span className="inline-flex items-center rounded-full bg-white px-4 py-2 font-heading font-semibold text-sm text-black shadow-sm">
-          sloane.dev
-        </span>
+      {/* Mobile: two pills - name + menu toggle (above the panel) */}
+      <div className="relative z-10 flex sm:hidden items-center justify-between w-full gap-3">
+        <a href="/" className={`${pillBase}${pillOpen} font-heading`}>sloane.dev</a>
 
         <button
           type="button"
@@ -74,55 +77,73 @@ function TopNav() {
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-nav-panel"
-          className="inline-flex items-center rounded-full bg-white px-4 py-2 font-body font-semibold text-sm text-black shadow-sm"
+          className={`${pillBase}${pillOpen} font-body`}
         >
-          .Menu
+          {isMenuOpen ? "•Close" : "•Menu"}
         </button>
       </div>
 
-      {/* Mobile dropdown panel */}
+      {/* Mobile menu: half-page white panel, no dividers */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
-            id="mobile-nav-panel"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="absolute top-full left-0 right-0 mt-3 mx-4 sm:hidden rounded-3xl bg-white shadow-xl overflow-hidden"
-            style={{ maxHeight: "50vh" }}
-          >
-            <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-black/10">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className="px-6 py-4 font-heading font-semibold text-base text-black hover:bg-black/5 transition-colors"
-                >
-                  {item.name}
-                </a>
-              ))}
-            </nav>
+          <>
+            {/* Dimmed area below the panel; tap to close */}
+            <motion.div
+              key="mobile-nav-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setIsMenuOpen(false)}
+              className="fixed inset-0 z-0 bg-black/20 sm:hidden"
+              aria-hidden="true"
+            />
 
-            <div className="px-6 py-4 border-t border-black/10 flex flex-col gap-2 bg-black/[0.02]">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-black/50">
-                  Region
-                </span>
-                <span className="font-mono text-xs text-black/70">GMT+0 · Ho, GH</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-black/50">
-                  Status
-                </span>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[rgb(163,230,53)]" />
-                  <span className="font-mono text-xs text-black/70">Available</span>
+            <motion.div
+              key="mobile-nav-panel"
+              id="mobile-nav-panel"
+              initial={{ y: "-100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "-100%" }}
+              transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
+              className="fixed top-0 left-0 right-0 z-0 h-[50dvh] bg-white sm:hidden flex flex-col justify-between overflow-y-auto px-6 pb-8 pt-24"
+            >
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-5">
+                {navItems.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className="font-heading font-bold text-3xl uppercase tracking-wide text-black hover:text-[rgb(163,230,53)] transition-colors"
+                  >
+                    {item.name}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono font-bold text-[10px] tracking-[0.2em] uppercase text-black/50">
+                    Region
+                  </span>
+                  <span className="font-mono font-bold text-xs uppercase text-black/70">
+                    GMT+0 · Ho, GH
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono font-bold text-[10px] tracking-[0.2em] uppercase text-black/50">
+                    Status
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[rgb(163,230,53)]" />
+                    <span className="font-mono font-bold text-xs uppercase text-black/70">
+                      Available
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

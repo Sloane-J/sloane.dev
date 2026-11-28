@@ -1,190 +1,288 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUpRight, Rocket } from "lucide-react";
+import { memo, useCallback, useEffect, useState } from "react";
 
-const services = [
+// --- Data ---
+interface Service {
+  id: string;
+  title: string;
+  description: string;
+  features: string[];
+  image: string;
+}
+
+const services: Service[] = [
   {
-    num: "01",
-    title: "Frontend Engineering",
+    id: "web-development",
+    title: "Web Development",
     description:
-      "Marketing sites, landing pages, and interactive interfaces built with performance, accessibility, and maintainability at the core.",
-    examples: "Landing pages, portfolio sites, corporate websites, interactive dashboards.",
-    accent: "#FF5733",
-    images: {
-      mobile: "/services/frontend-service-mobile.webp",
-      tablet: "/services/frontend-service-tablet.webp",
-      desktop: "/services/frontend-service-desktop.webp",
-    },
+      "Custom web applications built with modern frameworks and best practices.",
+    features: [
+      "Responsive design implementation",
+      "Frontend and backend development",
+      "Database design and optimization",
+    ],
+    image: "/services/frontend-service-desktop.webp",
   },
   {
-    num: "02",
-    title: "Website Redesigns & Overhauls",
+    id: "ui-ux-design",
+    title: "UI/UX Design",
     description:
-      "Taking outdated, slow, or clunky websites and rebuilding them with modern frameworks, clean UI, and better performance without losing existing SEO equity.",
-    examples: "Legacy site migrations, framework upgrades, UI/UX modernizations, performance overhauls.",
-    accent: "#FF9800",
-    images: {
-      mobile: "/services/website-redesign-mobile.webp",
-      tablet: "/services/website-redesign-tablet.webp",
-      desktop: "/services/website-redesign-desktop.webp",
-    },
+      "User-centered design solutions that enhance user experience.",
+    features: [
+      "User research and analysis",
+      "Wireframing and prototyping",
+      "Design system creation",
+    ],
+    image: "/services/website-redesign-desktop.webp",
   },
   {
-    num: "03",
-    title: "Fullstack & Product Engineering",
+    id: "technical-consulting",
+    title: "Technical Consulting",
     description:
-      "End-to-end applications connecting polished frontends to robust backends, databases, and APIs. From MVPs to multi-tenant SaaS platforms with authentication, billing, and onboarding.",
-    examples: "SaaS platforms, client portals, booking systems, API-driven applications.",
-    accent: "#2196F3",
-    images: {
-      mobile: "/services/product-enginerring-mobile.webp",
-      tablet: "/services/product-enginerring-tablet.webp",
-      desktop: "/services/product-enginerring-desktop.webp",
-    },
+      "Expert guidance on technology strategy and implementation.",
+    features: [
+      "Technology stack assessment",
+      "Architecture planning",
+      "Security audit",
+    ],
+    image: "/services/product-enginerring-desktop.webp",
   },
-  // {
-  //   num: "04",
-  //   title: "Systems & Tooling",
-  //   description:
-  //     "CLI tools, desktop applications, automation scripts, and developer utilities. Fast, portable, and designed to run reliably across environments.",
-  //   examples: "Terminal-based tools, desktop apps, build scripts, internal dev tooling.",
-  //   accent: "#E91E63",
-  //   images: {
-  //     mobile: "/services/system-tooling-mobile.webp",
-  //     tablet: "/services/system-tooling-tablet.webp",
-  //     desktop: "/services/system-tooling-desktop.webp",
-  //   },
-  // },
   {
-    num: "04",
-    title: "Deployment, SEO & Ongoing Support",
+    id: "mobile-development",
+    title: "Mobile Development",
     description:
-      "Launch infrastructure, technical SEO, and continued upkeep, so what we ship keeps performing after handover.",
-    examples: "CI/CD pipelines, hosting setup, Core Web Vitals optimization, maintenance retainers.",
-    accent: "#4CAF50",
-    images: { mobile: "", tablet: "", desktop: "" },
+      "Cross-platform mobile apps built for performance and polish.",
+    features: [
+      "Cross-platform architecture",
+      "Offline-first data handling",
+      "App store deployment",
+    ],
+    image: "",
   },
 ];
 
-const rowVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: i * 0.08, ease: "easeOut" },
-  }),
-};
+// --- Animation settings ---
+const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
+const DURATION = 500; // ms, opening
+const CLOSE_FACTOR = 0.8; // closing is slightly quicker so handoffs feel fluid
+const REDUCED_DURATION = 350; // ms, used when the OS requests reduced motion
 
-export default function Services() {
+// Resting crop box (8px inset, bottom edge at 62.245% - 8px)
+const CLIP_REST = "inset(8px 8px calc(37.755% + 8px) 8px)";
+const CLIP_ACTIVE = "inset(0px 0px 0px 0px)";
+
+// Scaling the square resting image from the top covers the full card height
+const IMG_SCALE_ACTIVE = 1.75;
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return reduced;
+}
+
+// --- Crop selection overlay ---
+const CropHandles = ({
+  active,
+  duration,
+}: {
+  active: boolean;
+  duration: number;
+}) => (
+  <div
+    className="pointer-events-none absolute inset-0 z-30"
+    style={{
+      opacity: active ? 1 : 0,
+      transition: `opacity ${duration * 0.8}ms ${EASE}`,
+    }}
+  >
+    {/* Selection border */}
+    <div className="absolute inset-0 border border-neutral-950" />
+
+    {/* Corner handles */}
+    <span className="absolute -top-1 -left-1 w-2 h-2 bg-white border border-neutral-900" />
+    <span className="absolute -top-1 -right-1 w-2 h-2 bg-white border border-neutral-900" />
+    <span className="absolute -bottom-1 -left-1 w-2 h-2 bg-white border border-neutral-900" />
+    <span className="absolute -bottom-1 -right-1 w-2 h-2 bg-white border border-neutral-900" />
+
+    {/* Edge handles */}
+    <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white border border-neutral-900" />
+    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white border border-neutral-900" />
+    <span className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-white border border-neutral-900" />
+    <span className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 bg-white border border-neutral-900" />
+  </div>
+);
+
+// --- Card ---
+interface ServiceCardProps {
+  service: Service;
+  active: boolean;
+  onActivate: (id: string | null) => void;
+}
+
+const ServiceCard = memo(({ service, active, onActivate }: ServiceCardProps) => {
+  const reduced = usePrefersReducedMotion();
+  const openDuration = reduced ? REDUCED_DURATION : DURATION;
+  // The transition uses whichever duration matches the state it is moving INTO
+  const duration = active ? openDuration : openDuration * CLOSE_FACTOR;
+
+  // Mouse: switch the active card on enter (no close on leave; the grid handles that).
+  // Touch: tap toggles.
+  const handlePointerEnter = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse") onActivate(service.id);
+  };
+  const handleClick = () => {
+    if (window.matchMedia("(hover: none)").matches) {
+      onActivate(active ? null : service.id);
+    }
+  };
+
+  const textStyle = {
+    transition: `color ${duration * 0.7}ms ${EASE}`,
+    transitionDelay: active ? `${duration * 0.15}ms` : "0ms",
+  };
+
+  return (
+    <div
+      className="relative w-full max-w-[305px] aspect-[305/490]"
+      onPointerEnter={handlePointerEnter}
+      onClick={handleClick}
+    >
+      {/* Card */}
+      <div className="relative flex flex-col w-full h-full rounded-xs overflow-hidden bg-white border ">
+        {/* Image placeholder maintains the original layout */}
+        <div className="relative w-full aspect-square shrink-0" />
+
+        {/* Full-card layer, revealed by an animated clip-path */}
+        {service.image && (
+          <div
+            className="absolute inset-0 z-10 overflow-hidden"
+            style={{
+              backgroundColor: "#ececec",
+              clipPath: active ? CLIP_ACTIVE : CLIP_REST,
+              transition: `clip-path ${duration}ms ${EASE}`,
+              willChange: "clip-path",
+            }}
+          >
+            <img
+              src={service.image}
+              alt={service.title}
+              loading="lazy"
+              className="absolute object-cover"
+              style={{
+                top: 8,
+                left: 8,
+                width: "calc(100% - 16px)",
+                aspectRatio: "1 / 1",
+                transformOrigin: "50% 0%",
+                transform: active
+                  ? `translateY(-8px) scale(${IMG_SCALE_ACTIVE})`
+                  : "translateY(0px) scale(1)",
+                transition: `transform ${duration}ms ${EASE}`,
+                willChange: "transform",
+              }}
+            />
+
+            {/* Shade: own layer, fades in */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(rgba(0,0,0,0) 35%, rgba(0,0,0,0.72) 100%)",
+                opacity: active ? 1 : 0,
+                transition: `opacity ${duration}ms ${EASE}`,
+                willChange: "opacity",
+              }}
+            />
+          </div>
+        )}
+
+        {/* Text content stays above the expanding image */}
+        <div
+          className={`relative z-20 flex flex-col gap-2 p-4 sm:p-5 mt-0 ${
+            active ? "text-white" : "text-black"
+          }`}
+          style={textStyle}
+        >
+          <h3 className="font-heading font-semibold text-lg sm:text-xl">
+            {service.title}
+          </h3>
+
+          <p
+            className={`font-body text-sm leading-relaxed ${
+              active ? "text-white/85" : "text-black/60"
+            }`}
+            style={textStyle}
+          >
+            {service.description}
+          </p>
+
+          <ul className="mt-2 flex flex-col gap-1">
+            {service.features.slice(0, 3).map((feature) => (
+              <li
+                key={feature}
+                className={`font-body text-xs ${
+                  active ? "text-white/75" : "text-black/50"
+                }`}
+                style={textStyle}
+              >
+                · {feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* Original editor selection frame */}
+      <CropHandles active={active} duration={duration} />
+    </div>
+  );
+});
+
+ServiceCard.displayName = "ServiceCard";
+
+// --- Section ---
+function Services() {
+  // Single source of truth: only one card is open at a time
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const handleActivate = useCallback((id: string | null) => setActiveId(id), []);
+
   return (
     <section
       id="services"
-      className="lg:min-h-screen flex flex-col justify-center bg-[#080807]/95 py-16 sm:py-20 px-6 lg:px-10"
+      className="relative bg-[rgb(250,250,249)] py-20 sm:py-28 px-6 lg:px-10"
     >
-      <div className="w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mb-10 sm:mb-16"
+      <div className="max-w-[1316px] mx-auto w-full">
+        <h2 className="font-heading font-semibold text-2xl sm:text-3xl lg:text-4xl text-black mb-10 sm:mb-14">
+          What I Do
+        </h2>
+
+        {/* Reset only when the mouse leaves the whole grid, so crossing
+            the gap between cards hands off instead of close-then-open */}
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 justify-items-center gap-6 sm:gap-8"
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") setActiveId(null);
+          }}
         >
-          <h2 className="font-heading font-normal text-2xl sm:text-3xl lg:text-5xl text-white leading-tight max-w-2xl">
-            What We Offer
-          </h2>
-        </motion.div>
-
-        <div className="relative flex flex-col gap-4 sm:gap-6 pb-12 lg:pb-20">
-          {services.map((service, i) => (
-            <motion.div
-              key={service.num}
-              custom={i}
-              variants={rowVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-80px" }}
-              className="lg:sticky flex flex-col lg:flex-row items-stretch gap-6 lg:gap-12 p-5 sm:p-8 lg:p-14 rounded-2xl lg:rounded-3xl bg-[#080807] shadow-xl overflow-hidden group"
-              style={{ top: `calc(120px + ${i * 24}px)` }}
-            >
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none"
-                style={{
-                  background: `radial-gradient(circle at center, ${service.accent}, transparent 70%)`,
-                }}
-                aria-hidden="true"
-              />
-
-              {/* Image, shown first on mobile so it's immediately visible */}
-              <div className="order-first lg:order-none w-full lg:w-1/2 h-[180px] sm:h-[240px] lg:h-[380px] relative rounded-xl lg:rounded-2xl overflow-hidden bg-[#111] z-10">
-                <motion.img
-                  src={service.images.desktop}
-                  srcSet={`${service.images.mobile} 600w, ${service.images.tablet} 1400w, ${service.images.desktop} 1680w`}
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 50vw"
-                  alt={service.title}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                />
-                <div
-                  className="absolute inset-0 mix-blend-multiply opacity-40 transition-opacity duration-300 group-hover:opacity-60"
-                  style={{ background: service.accent }}
-                  aria-hidden="true"
-                />
-              </div>
-
-              {/* Text content */}
-              <div className="order-last lg:order-none flex-1 flex flex-col gap-3 sm:gap-4 lg:gap-5 z-10 w-full">
-                <span className="font-mono text-base sm:text-lg lg:text-xl text-[#555] tracking-wide font-bold">
-                  ({service.num})
-                </span>
-
-                <h3 className="font-heading font-normal text-xl sm:text-2xl lg:text-5xl text-white leading-snug">
-                  {service.title}
-                </h3>
-
-                <p className="font-body text-sm sm:text-base lg:text-lg text-[#999] leading-relaxed max-w-xl">
-                  {service.description}
-                </p>
-
-                <div className="mt-1 lg:mt-2">
-                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.15em] text-zinc-600 block mb-1.5 sm:mb-2">
-                    Examples
-                  </span>
-                  <p className="font-body text-xs sm:text-sm text-[#777] leading-relaxed max-w-xl">
-                    {service.examples}
-                  </p>
-                </div>
-
-                <a
-                  href="#contact"
-                  aria-label={`Start a project about ${service.title}`}
-                  className="mt-3 sm:mt-6 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-[#242424] rounded-md transition-colors duration-200 group/arrow flex-shrink-0"
-                >
-                  <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-zinc-400 group-hover/arrow:text-white transition-colors duration-200" />
-                </a>
-              </div>
-            </motion.div>
+          {services.map((service) => (
+            <ServiceCard
+              key={service.id}
+              service={service}
+              active={activeId === service.id}
+              onActivate={handleActivate}
+            />
           ))}
         </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.3 }}
-          className="mt-6 lg:mt-8 flex flex-wrap items-center gap-6 relative z-20"
-        >
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 bg-[#FF5733] hover:opacity-85 transition-opacity text-white font-heading font-bold text-sm tracking-wide px-7 py-3.5 rounded-sm"
-          >
-            <Rocket className="w-4 h-4" />
-            Start a project
-          </a>
-        </motion.div>
       </div>
     </section>
   );
 }
+
+export default memo(Services);

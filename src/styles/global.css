@@ -35,46 +35,38 @@
     font-family: var(--font-body);
     font-feature-settings: "rlig" 1, "calt" 1;
     position: relative;
-    cursor: none; /* custom cursor replaces default */
   }
 
   h1, h2, h3, h4, h5, h6,
   .heading {
     font-family: var(--font-heading);
   }
-
-  a, button, [role="button"] {
-    cursor: none;
-  }
 }
 
-/* ---------- Custom cursor ---------- */
+/* ---------- Custom cursor (follower dot; the real cursor stays visible) ---------- */
 .cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 9999px;
-  background: rgb(var(--foreground));
+  background: #000;
   pointer-events: none;
   z-index: 9999;
-  transform: translate(-50%, -50%);
+  /* Position is set by CustomCursor.tsx via transform */
   transition: width 0.18s ease, height 0.18s ease, background-color 0.18s ease;
-  mix-blend-mode: difference;
 }
 
 .cursor-dot.is-hovering {
-  width: 28px;
-  height: 28px;
+  width: 35px;
+  height: 35px;
   background: rgb(var(--accent));
+  mix-blend-mode: difference;
 }
 
 @media (hover: none) {
   .cursor-dot {
     display: none;
-  }
-  body, a, button, [role="button"] {
-    cursor: auto;
   }
 }
