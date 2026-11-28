@@ -7,7 +7,7 @@ interface Service {
   id: string;
   title: string;
   description: string;
-  features: string[];
+  features: string[]; 
   image: string;
 }
 
@@ -205,7 +205,7 @@ const ServiceCard = memo(({ service, active, onActivate }: ServiceCardProps) => 
 
         {/* Text content stays above the expanding image */}
         <div
-          className={`relative z-20 flex flex-col gap-2 p-4 sm:p-5 mt-0 ${
+          className={`relative z-20 flex flex-col gap-2 p-4 sm:p-5 mt-auto ${
             active ? "text-white" : "text-black"
           }`}
           style={textStyle}
@@ -215,7 +215,7 @@ const ServiceCard = memo(({ service, active, onActivate }: ServiceCardProps) => 
           </h3>
 
           <p
-            className={`font-body text-sm leading-relaxed ${
+            className={`font-body text-md font-semibold leading-relaxed ${
               active ? "text-white/85" : "text-black/60"
             }`}
             style={textStyle}
@@ -223,19 +223,6 @@ const ServiceCard = memo(({ service, active, onActivate }: ServiceCardProps) => 
             {service.description}
           </p>
 
-          <ul className="mt-2 flex flex-col gap-1">
-            {service.features.slice(0, 3).map((feature) => (
-              <li
-                key={feature}
-                className={`font-body text-xs ${
-                  active ? "text-white/75" : "text-black/50"
-                }`}
-                style={textStyle}
-              >
-                · {feature}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
@@ -256,12 +243,17 @@ function Services() {
   return (
     <section
       id="services"
-      className="relative bg-[rgb(250,250,249)] py-20 sm:py-28 px-6 lg:px-10"
+      className="relative bg-[rgb(250,250,249)] pt-4 pb-20 sm:pt-6 sm:pb-28 px-6 lg:px-10"
     >
       <div className="max-w-[1316px] mx-auto w-full">
-        <h2 className="font-heading font-semibold text-2xl sm:text-3xl lg:text-4xl text-black mb-10 sm:mb-14">
-          What I Do
-        </h2>
+        <div className="mb-10 sm:mb-14 max-w-2xl">
+          <h2 className="font-heading font-semibold text-2xl sm:text-3xl lg:text-4xl text-black">
+            What I can help you with
+          </h2>
+          <p className="font-body text-base sm:text-lg font-semibold leading-relaxed text-black/65 mt-3 sm:mt-4">
+            From clean architecture and intuitive interfaces to reliable production code, I build software that scales with your product.
+          </p>
+        </div>
 
         {/* Reset only when the mouse leaves the whole grid, so crossing
             the gap between cards hands off instead of close-then-open */}

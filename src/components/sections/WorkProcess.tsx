@@ -9,6 +9,13 @@ import {
   useState,
 } from "react";
 
+// useLayoutEffect warns during SSR (Astro pre-renders this component on
+// the server before it hydrates on the client). Falling back to
+// useEffect on the server avoids the warning with no visible difference,
+// since the server render never actually runs the effect body anyway.
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 // --- Data ---
 
 interface Step {
@@ -110,71 +117,44 @@ const StepCard = memo(
           className="
             flex w-full flex-col-reverse overflow-hidden
             rounded-xs bg-white
-            md:w-[68%] md:flex-row
+            md:h-[310px] md:w-[48%] md:flex-row
           "
         >
-          {/* Left: title, description and examples */}
+          {/* Left: label, title and description, spaced apart like the reference */}
           <div
             className="
               flex min-w-0 flex-1 flex-col justify-between
               gap-4 p-4 sm:p-5
             "
           >
-            <div className="flex items-start gap-3">
-              <span
-                className="
-                  font-mono text-xs tracking-[0.2em]
-                  text-[rgb(var(--muted))]
-                "
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
+            <span
+              className="
+                font-body text-xs tracking-[0.2em] uppercase
+                text-[rgb(var(--muted))]
+              "
+            >
+              {String(index + 1).padStart(2, "0")} / {step.title}
+            </span>
 
+            <div className="flex flex-col gap-2">
               <h3
                 className="
-                  font-heading text-xl font-semibold
+                  font-body text-base font-semibold
                   text-[rgb(var(--foreground))]
-                  sm:text-2xl
-                "
-              >
-                {step.title}
-              </h3>
-            </div>
-
-            <div className="flex flex-col gap-3">
-              <p
-                className="
-                  max-w-md font-body text-sm leading-relaxed
-                  text-[rgb(var(--muted))]
+                  sm:text-lg
                 "
               >
                 {step.description}
-              </p>
-
-              <ul className="flex flex-wrap gap-1.5">
-                {step.examples.map((ex) => (
-                  <li
-                    key={ex}
-                    className="
-                      rounded-full bg-[rgb(var(--background))]
-                      px-2 py-1 font-mono text-[9px]
-                      uppercase tracking-[0.08em]
-                      text-[rgb(var(--foreground))]
-                    "
-                  >
-                    {ex}
-                  </li>
-                ))}
-              </ul>
+              </h3>
             </div>
           </div>
 
-          {/* Right: compact image */}
+          {/* Right: square image with no padding or margin */}
           <div
             className="
-              m-2 aspect-[16/9] shrink-0 overflow-hidden
+              aspect-square w-full shrink-0 overflow-hidden
               bg-[rgb(var(--border))]
-              md:aspect-auto md:w-1/3
+              md:h-full md:w-auto md:aspect-square
             "
           >
             <img
@@ -195,7 +175,7 @@ StepCard.displayName = "StepCard";
 
 // --- Section ---
 
-function Process() {
+function WorkProcess() {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
@@ -321,7 +301,9 @@ function Process() {
   }, []);
 
   // Initialize SVG dash lengths after geometry changes.
-  useLayoutEffect(() => {
+  // Uses useIsomorphicLayoutEffect so this never runs during
+  // Astro's server render, which is what triggered the warning.
+  useIsomorphicLayoutEffect(() => {
     if (!geo) return;
 
     geo.paths.forEach((_, i) => {
@@ -389,9 +371,10 @@ function Process() {
         <h2
           id="process-title"
           className="
-            mb-10 font-heading text-2xl font-semibold
+            mb-10 font-body text-xs font-semibold
+            tracking-[0.2em] uppercase
             text-[rgb(var(--foreground))]
-            sm:mb-14 sm:text-3xl lg:text-4xl
+            sm:mb-14
           "
         >
           My Process
@@ -471,4 +454,4 @@ function Process() {
   );
 }
 
-export default memo(Process);
+export default memo(WorkProcess);

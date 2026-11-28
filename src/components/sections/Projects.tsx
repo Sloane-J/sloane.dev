@@ -240,7 +240,7 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
       }}
     >
       {/* Card: no border */}
-      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-xs bg-white">
+      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-xs bg-inherit">
         {/* Image wrapper: 629x427 on desktop. Holds the clipped image AND the
             selection frame, so the frame hugs the image only. */}
         <div className="relative m-2 aspect-[629/427] shrink-0">
@@ -296,17 +296,17 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
           <h3 className="font-heading text-xl font-semibold sm:text-2xl">
             {project.title}
           </h3>
-
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-            <p className="font-body flex-1 text-sm leading-relaxed text-[rgb(var(--muted))]">
+        
+          <div className="mt-auto flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+            <p className="font-body flex-1 text-semibold leading-relaxed text-[rgb(var(--muted))]">
               {project.description}
             </p>
-
+        
             <div className="flex shrink-0 flex-col gap-1 sm:w-[34%] sm:text-right">
               <span className="font-heading text-2xl font-semibold leading-none sm:text-3xl">
                 {project.metric}
               </span>
-              <span className="font-mono text-[10px] uppercase leading-snug tracking-[0.1em] text-[rgb(var(--muted))]">
+              <span className="font-body text-[10px] uppercase leading-snug tracking-[0.1em] text-[rgb(var(--muted))]">
                 {project.metricContext}
               </span>
             </div>
