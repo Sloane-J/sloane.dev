@@ -1,407 +1,361 @@
 "use client";
 
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  type Variants,
-} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import {
-  memo,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { memo, useCallback, useEffect, useState } from "react";
 
 // --- Data ---
-const projects = [
+interface Project {
+  id: string;
+  title: string;
+  description: string;
+  metric: string;
+  metricContext: string;
+  url?: string; // external (https://...) or internal (/case-studies/acadex). Leave out if not ready.
+  image: { mobile: string; desktop: string };
+}
+
+const projects: Project[] = [
   {
+    id: "acadex",
     title: "Acadex",
     description:
       "An academic resource platform for HTU students to upload, browse, and download lecture notes and past questions, with study forums and Paystack integration.",
     metric: "500+",
     metricContext: "Students actively using the platform each semester",
-    caseStudyUrl: "https://acadex-beta.vercel.app/",
-    images: [
-      {
-        mobile: "/project/acadex-landing-page-mobile.webp",
-        tablet: "/project/acadex-landing-page-tablet.webp",
-        desktop: "/project/acadex-landing-page-desktop.webp",
-      },
-    ],
+    url: "https://acadex-beta.vercel.app/",
+    image: {
+      mobile: "/project/acadex-landing-page-mobile.webp",
+      desktop: "/project/acadex-landing-page-desktop.webp",
+    },
   },
   {
+    id: "mabecare",
     title: "MabEcare Foundation",
     description:
       "A complete web and donation platform for a maternal and child welfare NGO, featuring automated payment processing, real-time donation tracking, and a custom administrative dashboard.",
     metric: "$2,000",
     metricContext: "Accepting donations and reaching families since launch",
-    caseStudyUrl: "https://mabecare-foundation.vercel.app/",
-    images: [
-      {
-        mobile: "/project/mabecare-hero-page-mobile.webp",
-        tablet: "/project/mabecare-hero-page-tablet.webp",
-        desktop: "/project/mabecare-hero-page-desktop.webp",
-      },
-    ],
+    url: "https://mabecare-foundation.vercel.app/",
+    image: {
+      mobile: "/project/mabecare-hero-page-mobile.webp",
+      desktop: "/project/mabecare-hero-page-desktop.webp",
+    },
   },
   {
+    id: "affiliate-nexus",
     title: "Affiliate Nexus",
     description:
       "A coaching and e-learning platform offering mentorship and practical courses in affiliate marketing, digital marketing, graphic design, and product importation.",
     metric: "Live",
     metricContext: "Supporting ongoing coaching cohorts and course access",
-    caseStudyUrl: "https://affiliate-nexus.vercel.app/",
-    images: [
-      {
-        mobile: "/project/affiliate-nexus-mobile.webp",
-        tablet: "/project/affiliate-nexus-tablet.webp",
-        desktop: "/project/affiliate-nexus-desktop.webp",
-      },
-    ],
+    url: "https://affiliate-nexus.vercel.app/",
+    image: {
+      mobile: "/project/affiliate-nexus-mobile.webp",
+      desktop: "/project/affiliate-nexus-desktop.webp",
+    },
   },
   {
+    id: "jaaziel",
     title: "Jaaziel Trading",
     description:
       "A unified e-commerce and retail platform combining an online storefront with a real-time POS, integrated payment gateway, and role-based access control for cashiers and managers.",
     metric: "In progress",
     metricContext: "Building toward launch, workflow testing phase",
-    caseStudyUrl: "#",
-    images: [
-      {
-        mobile: "/project/jaaziel-landing-page-mobile.webp",
-        tablet: "/project/jaaziel-landing-page-tablet.webp",
-        desktop: "/project/jaaziel-landing-page-desktop.webp",
-      },
-    ],
+    // no url yet, so this card is not a link
+    image: {
+      mobile: "/project/jaaziel-landing-page-mobile.webp",
+      desktop: "/project/jaaziel-landing-page-desktop.webp",
+    },
   },
 ];
 
-const TOTAL = projects.length;
+// --- Animation settings ---
+const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
+const DURATION = 500; // ms, opening
+const CLOSE_FACTOR = 0.8; // closing is slightly quicker so handoffs feel fluid
+const REDUCED_DURATION = 350; // ms, used when the OS requests reduced motion
+const IMAGE_ZOOM = 1.04; // very subtle
 
-// --- Animation configuration ---
-const EASE = [0.32, 0.72, 0, 1] as const;
-const DURATION = 0.75;
+const BADGE_TEXT = "VIEW CASE STUDY · VIEW CASE STUDY · ";
 
-const stackVariants: Variants = {
-  enter: (dir: number) => ({
-    y: dir > 0 ? "100%" : "-20%",
-    scale: dir > 0 ? 1 : 0.9,
-    opacity: dir > 0 ? 1 : 0.5,
-    zIndex: dir > 0 ? 2 : 1,
-  }),
-  center: {
-    y: "0%",
-    scale: 1,
-    opacity: 1,
-    zIndex: 2,
-    transition: { duration: DURATION, ease: EASE },
-  },
-  exit: (dir: number) => ({
-    y: dir > 0 ? "-20%" : "100%",
-    scale: dir > 0 ? 0.9 : 1,
-    opacity: dir > 0 ? 0 : 1,
-    zIndex: dir > 0 ? 1 : 2,
-    transition: { duration: DURATION, ease: EASE },
-  }),
-};
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return reduced;
+}
 
-const textContainerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.1,
-    },
-  },
-};
+// --- Crop selection overlay (designer selection frame) ---
+const CropHandles = ({
+  active,
+  duration,
+}: {
+  active: boolean;
+  duration: number;
+}) => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 z-30"
+    style={{
+      opacity: active ? 1 : 0,
+      transition: `opacity ${duration * 0.8}ms ${EASE}`,
+    }}
+  >
+    {/* Selection border */}
+    <div className="absolute inset-0 border border-neutral-950" />
 
-const textItemVariants: Variants = {
-  hidden: { opacity: 0, y: 25 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: EASE },
-  },
-};
+    {/* Corner handles */}
+    <span className="absolute -top-1 -left-1 h-2 w-2 border border-neutral-900 bg-white" />
+    <span className="absolute -top-1 -right-1 h-2 w-2 border border-neutral-900 bg-white" />
+    <span className="absolute -bottom-1 -left-1 h-2 w-2 border border-neutral-900 bg-white" />
+    <span className="absolute -bottom-1 -right-1 h-2 w-2 border border-neutral-900 bg-white" />
 
-const flipVariants: Variants = {
-  enter: (dir: number) => ({
-    rotateX: dir > 0 ? -90 : 90,
-    y: dir > 0 ? 40 : -40,
-    opacity: 0,
-  }),
-  center: {
-    rotateX: 0,
-    y: 0,
-    opacity: 1,
-    transition: { duration: DURATION, ease: EASE },
-  },
-  exit: (dir: number) => ({
-    rotateX: dir > 0 ? 90 : -90,
-    y: dir > 0 ? -40 : 40,
-    opacity: 0,
-    transition: { duration: DURATION, ease: EASE },
-  }),
-};
-
-const reducedVariants: Variants = {
-  enter: { opacity: 0 },
-  center: { opacity: 1, transition: { duration: 0.25 } },
-  exit: { opacity: 0, transition: { duration: 0.2 } },
-};
-
-type ProjectImage = { mobile: string; tablet: string; desktop: string };
-
-const ImageSlider = memo(
-  ({
-    images,
-    projectTitle,
-  }: {
-    images: ProjectImage[];
-    projectTitle: string;
-  }) => {
-    const [current, setCurrent] = useState(0);
-    const [paused, setPaused] = useState(false);
-    const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-    useEffect(() => {
-      setCurrent(0);
-    }, [images]);
-
-    useEffect(() => {
-      if (paused || images.length <= 1) return;
-      timerRef.current = setInterval(
-        () => setCurrent((p) => (p + 1) % images.length),
-        4000,
-      );
-      return () => {
-        if (timerRef.current) clearInterval(timerRef.current);
-      };
-    }, [paused, images.length]);
-
-    if (!images.length) return null;
-
-    return (
-      <div
-        className="relative w-full h-full overflow-hidden flex items-center justify-center"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <div
-          className="flex w-full h-full transition-transform duration-700 ease-ios-out"
-          style={{ transform: `translateX(-${current * 100}%)` }}
-        >
-          {images.map((img, i) => (
-            <div
-              key={i}
-              className="w-full h-full flex-shrink-0 flex items-center justify-center p-0"
-            >
-              <img
-                src={img.desktop}
-                srcSet={`${img.mobile} 960w, ${img.tablet} 1600w, ${img.desktop} 1560w`}
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 680px"
-                alt={`${projectTitle} screenshot ${i + 1}`}
-                className="w-full aspect-video object-cover object-top transition-opacity duration-500 shadow-xl"
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
-
-        {images.length > 1 && (
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10 p-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/10">
-            {images.map((_, idx) => (
-              <button
-                type="button"
-                key={idx}
-                onClick={() => setCurrent(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  current === idx
-                    ? "w-6 bg-[#FF5733]"
-                    : "w-1.5 bg-zinc-500 hover:bg-zinc-300"
-                }`}
-                aria-label={`Go to image ${idx + 1}`}
-              />
-            ))}
-          </div>
-        )}
-      </div>
-    );
-  },
+    {/* Edge handles */}
+    <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 border border-neutral-900 bg-white" />
+    <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 border border-neutral-900 bg-white" />
+    <span className="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 border border-neutral-900 bg-white" />
+    <span className="absolute -right-1 top-1/2 h-2 w-2 -translate-y-1/2 border border-neutral-900 bg-white" />
+  </div>
 );
 
-ImageSlider.displayName = "ImageSlider";
+// --- Circular "view case study" badge ---
+const CircleBadge = ({
+  id,
+  active,
+  duration,
+  reduced,
+}: {
+  id: string;
+  active: boolean;
+  duration: number;
+  reduced: boolean;
+}) => {
+  const pathId = `badge-path-${id}`;
 
-const Projects = () => {
-  const containerRef = useRef<HTMLElement>(null);
-  const bounds = useRef({ top: 0, height: 0, vh: 0 });
-  const prevIndexRef = useRef(0);
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"
+    >
+      <div
+        className="relative h-[150px] w-[150px] sm:h-[170px] sm:w-[170px]"
+        style={{
+          opacity: active ? 1 : 0,
+          transform: active ? "scale(1)" : "scale(0.6)",
+          transition: `opacity ${duration * 0.6}ms ${EASE}, transform ${duration * 0.8}ms ${EASE}`,
+          transitionDelay: active ? `${duration * 0.25}ms` : "0ms",
+        }}
+      >
+        <svg
+          viewBox="0 0 200 200"
+          className="absolute inset-0 h-full w-full"
+          style={{
+            animation: reduced ? "none" : "projects-spin 14s linear infinite",
+            animationPlayState: active ? "running" : "paused",
+          }}
+        >
+          <defs>
+            <path
+              id={pathId}
+              d="M 100,100 m -80,0 a 80,80 0 1,1 160,0 a 80,80 0 1,1 -160,0"
+            />
+          </defs>
+          <text
+            fill="white"
+            className="font-body"
+            style={{ fontSize: 16, fontWeight: 700, letterSpacing: "0.04em" }}
+          >
+            <textPath
+              href={`#${pathId}`}
+              textLength="500"
+              lengthAdjust="spacing"
+            >
+              {BADGE_TEXT}
+            </textPath>
+          </text>
+        </svg>
 
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[rgb(var(--accent))] text-[rgb(var(--accent-foreground))] sm:h-14 sm:w-14">
+            <ArrowUpRight className="h-5 w-5 sm:h-6 sm:w-6" />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
 
-  const shouldReduceMotion = useReducedMotion();
+// --- Card ---
+interface ProjectCardProps {
+  project: Project;
+  active: boolean;
+  onActivate: (id: string | null) => void;
+}
 
-  const updateBounds = useCallback(() => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    bounds.current = {
-      top: rect.top + scrollTop,
-      height: rect.height,
-      vh: window.innerHeight,
-    };
-  }, []);
+const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => {
+  const reduced = usePrefersReducedMotion();
+  const openDuration = reduced ? REDUCED_DURATION : DURATION;
+  const duration = active ? openDuration : openDuration * CLOSE_FACTOR;
 
-  useEffect(() => {
-    updateBounds();
+  const hasLink = Boolean(project.url);
+  const isExternal = hasLink && /^https?:\/\//.test(project.url!);
 
-    const handleScroll = () => {
-      const { top, height, vh } = bounds.current;
-      const scrollY = window.scrollY;
-      const start = top - vh * 0.5;
-      const end = top + height - vh;
-      const raw = (scrollY - start) / (end - start);
-      const clamped = Math.max(0, Math.min(1, raw));
+  const handlePointerEnter = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse") onActivate(project.id);
+  };
 
-      const rawIndex = clamped * TOTAL;
-      const nextIndex = Math.min(TOTAL - 1, Math.max(0, Math.floor(rawIndex)));
+  const handleClick = (e: React.MouseEvent) => {
+    if (!hasLink) {
+      e.preventDefault();
+      return;
+    }
+    // Touch: first tap activates the card, second tap follows the link
+    if (window.matchMedia("(hover: none)").matches && !active) {
+      e.preventDefault();
+      onActivate(project.id);
+    }
+  };
 
-      if (nextIndex !== prevIndexRef.current) {
-        setDirection(nextIndex > prevIndexRef.current ? 1 : -1);
-        prevIndexRef.current = nextIndex;
-        setActiveIndex(nextIndex);
-      }
-    };
+  return (
+    <a
+      href={hasLink ? project.url : undefined}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      aria-label={hasLink ? `View case study: ${project.title}` : project.title}
+      onPointerEnter={handlePointerEnter}
+      onClick={handleClick}
+      onFocus={() => onActivate(project.id)}
+      onBlur={() => onActivate(null)}
+      className="relative block h-full w-full max-w-[645px]"
+      style={{
+        zIndex: active ? 20 : 1,
+        transform: active ? "scale(1.03)" : "scale(1)",
+        transition: `transform ${duration}ms ${EASE}`,
+        willChange: "transform",
+      }}
+    >
+      {/* Card: no border */}
+      <div className="relative flex h-full w-full flex-col overflow-hidden rounded-xs bg-white">
+        {/* Image wrapper: 629x427 on desktop. Holds the clipped image AND the
+            selection frame, so the frame hugs the image only. */}
+        <div className="relative m-2 aspect-[629/427] shrink-0">
+          {/* Clipped layer: image, shade and badge */}
+          <div className="absolute inset-0 overflow-hidden bg-[rgb(var(--border))]">
+            <img
+              src={project.image.desktop}
+              srcSet={`${project.image.mobile} 960w, ${project.image.desktop} 1560w`}
+              sizes="(max-width: 639px) 100vw, 629px"
+              width={629}
+              height={427}
+              alt={`${project.title} screenshot`}
+              loading="lazy"
+              className="h-full w-full object-cover object-top"
+              style={{
+                transform: active ? `scale(${IMAGE_ZOOM})` : "scale(1)",
+                transformOrigin: "50% 50%",
+                transition: `transform ${duration}ms ${EASE}`,
+                willChange: "transform",
+              }}
+            />
 
-    const throttled = () => requestAnimationFrame(handleScroll);
-    window.addEventListener("scroll", throttled, { passive: true });
-    window.addEventListener("resize", updateBounds);
+            {/* Light shade so the circular text stays readable */}
+            {hasLink && (
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background: "rgba(0,0,0,0.4)",
+                  opacity: active ? 1 : 0,
+                  transition: `opacity ${duration}ms ${EASE}`,
+                  willChange: "opacity",
+                }}
+              />
+            )}
 
-    return () => {
-      window.removeEventListener("scroll", throttled);
-      window.removeEventListener("resize", updateBounds);
-    };
-  }, [updateBounds]);
+            {/* Circular "view case study" text, only for cards with a link */}
+            {hasLink && (
+              <CircleBadge
+                id={project.id}
+                active={active}
+                duration={duration}
+                reduced={reduced}
+              />
+            )}
+          </div>
 
-  const project = projects[activeIndex];
-  const cardVariants = shouldReduceMotion ? reducedVariants : stackVariants;
-  const tVariants = shouldReduceMotion ? reducedVariants : flipVariants;
+          {/* Selection frame: sibling of the clipped layer so handles aren't cut off */}
+          <CropHandles active={active} duration={duration} />
+        </div>
+
+        {/* Text: name, then description (left) and metric (right) */}
+        <div className="flex flex-1 flex-col gap-3 px-4 pb-5 pt-1 text-[rgb(var(--foreground))] sm:px-5">
+          <h3 className="font-heading text-xl font-semibold sm:text-2xl">
+            {project.title}
+          </h3>
+
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+            <p className="font-body flex-1 text-sm leading-relaxed text-[rgb(var(--muted))]">
+              {project.description}
+            </p>
+
+            <div className="flex shrink-0 flex-col gap-1 sm:w-[34%] sm:text-right">
+              <span className="font-heading text-2xl font-semibold leading-none sm:text-3xl">
+                {project.metric}
+              </span>
+              <span className="font-mono text-[10px] uppercase leading-snug tracking-[0.1em] text-[rgb(var(--muted))]">
+                {project.metricContext}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  );
+});
+
+ProjectCard.displayName = "ProjectCard";
+
+// --- Section ---
+function Projects() {
+  // Single source of truth: only one card is active at a time
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const handleActivate = useCallback((id: string | null) => setActiveId(id), []);
 
   return (
     <section
-      ref={containerRef}
-      id="projects"
-      className="relative bg-[#080807] w-full text-white"
-      style={{ height: `calc(${TOTAL * 150}vh + 200px)` }}
+      id="work"
+      className="relative bg-[rgb(var(--background))] px-6 py-20 sm:py-28 lg:px-10"
     >
-      {/* Top Bar */}
-      <div className="sticky top-0 z-30 bg-[#080807]/90 backdrop-blur-md border-b border-[#1a1a1a]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 sm:py-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 sm:gap-4 font-mono text-xs sm:text-sm tracking-[0.2em] flex-shrink-0">
-            <span className="text-white">
-              {String(activeIndex + 1).padStart(2, "0")}
-            </span>
-            <span className="w-6 sm:w-8 h-[1px] bg-[#1a1a1a]" />
-            <span className="text-zinc-600">
-              {String(TOTAL).padStart(2, "0")}
-            </span>
-          </div>
-        </div>
-      </div>
+      <style>{`@keyframes projects-spin { to { transform: rotate(360deg); } }`}</style>
 
-      {/* Fixed Stage */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center pt-16 sm:pt-20">
-        <div className="w-full max-w-6xl mx-auto px-6 lg:px-10">
-          {/* Equal 50/50 Split Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 h-[480px] sm:h-[500px] lg:h-[520px] items-center">
+      <div className="mx-auto w-full max-w-[1322px]">
+        <h2 className="font-heading mb-10 text-2xl font-semibold text-[rgb(var(--foreground))] sm:mb-14 sm:text-3xl lg:text-4xl">
+          Selected Works
+        </h2>
 
-            {/* Left Column: Vertically Centered Text Card */}
-            <div className="relative w-full h-full flex flex-col justify-center">
-              {/* Animated Content Wrapper */}
-              <div className="relative w-full h-full overflow-hidden">
-                <AnimatePresence custom={direction} initial={false}>
-                  <motion.div
-                    key={`content-${activeIndex}`}
-                    variants={textContainerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="absolute inset-0 flex flex-col justify-center gap-6 sm:gap-8"
-                  >
-                    {/* Animated Title */}
-                    <motion.div
-                      variants={textItemVariants}
-                      style={{ perspective: "1000px" }}
-                      className="relative shrink-0"
-                    >
-                      <h2 className="font-heading font-normal text-sm sm:text-4xl lg:text-5xl leading-[1.1] tracking-tight">
-                        {project.title}
-                      </h2>
-                    </motion.div>
-
-                    {/* Description */}
-                    <motion.p
-                      variants={textItemVariants}
-                      className="font-body text-sm sm:text-base lg:text-lg text-zinc-400 leading-relaxed max-w-md"
-                    >
-                      {project.description}
-                    </motion.p>
-
-                    {/* Key Metric */}
-                    <motion.div variants={textItemVariants} className="flex flex-col gap-1">
-                      <span className="font-heading font-normal text-sm sm:text-4xl lg:text-5xl text-[#FF5733] leading-none">
-                        {project.metric}
-                      </span>
-                      <span className="font-mono text-[10px] sm:text-xs tracking-[0.1em] uppercase text-zinc-500">
-                        {project.metricContext}
-                      </span>
-                    </motion.div>
-
-                    {/* CTA Button */}
-                    <motion.div variants={textItemVariants} className="pt-2">
-                      <a
-                        href={project.caseStudyUrl}
-                        target={project.caseStudyUrl !== "#" ? "_blank" : undefined}
-                        rel={project.caseStudyUrl !== "#" ? "noopener noreferrer" : undefined}
-                        className="group inline-flex items-center gap-2 bg-[#FF5733] hover:bg-[#e04a29] transition-all duration-300 text-white font-mono font-sm text-xs tracking-[0.15em] uppercase px-5 sm:px-6 py-3 rounded-full"
-                      >
-                        View case study
-                        <ArrowUpRight className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                      </a>
-                    </motion.div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            {/* Right Column: 16:9 Display Image Frame */}
-            <div className="relative w-full aspect-video sm:aspect-[16/10] lg:h-full flex items-center justify-center overflow-hidden">
-              <AnimatePresence custom={direction} initial={false}>
-                <motion.div
-                  key={`image-${activeIndex}`}
-                  custom={direction}
-                  variants={cardVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  className="absolute inset-0 flex items-center justify-center"
-                >
-                  <ImageSlider
-                    images={project.images}
-                    projectTitle={project.title}
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-          </div>
+        {/* Reset only when the mouse leaves the whole grid */}
+        <div
+          className="grid grid-cols-1 justify-items-center gap-6 sm:grid-cols-2 sm:gap-8"
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") setActiveId(null);
+          }}
+        >
+          {projects.map((project) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              active={activeId === project.id}
+              onActivate={handleActivate}
+            />
+          ))}
         </div>
       </div>
     </section>
   );
-};
+}
 
-export default Projects;
+export default memo(Projects);
