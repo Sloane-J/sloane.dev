@@ -1,199 +1,474 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { memo, useRef } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
-const steps = [
+// --- Data ---
+
+interface Step {
+  id: string;
+  title: string;
+  description: string;
+  examples: string[];
+  image: string;
+}
+
+const steps: Step[] = [
   {
-    num: "01",
-    title: "Discovery & Strategy",
+    id: "discover",
+    title: "Discover",
     description:
-      "Understanding your goals, pain points, audience, and what sets you apart in the digital landscape.",
-    bullets: [
-      "WORKFLOW AUDITS",
-      "MARKET RESEARCH",
-      "COMPETITOR ANALYSIS",
-      "STRATEGIC PLANNING",
+      "We start by understanding the problem, the users and the constraints, so every decision after this has a reason behind it.",
+    examples: [
+      "Stakeholder interviews",
+      "User research",
+      "Scope and roadmap",
     ],
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop",
+    image: "/process/discover.webp",
   },
   {
-    num: "02",
-    title: "Design & Prototyping",
+    id: "design",
+    title: "Design",
     description:
-      "Setting up projects, aligning on scope and milestones, and crafting intuitive interactive systems.",
-    bullets: [
-      "UI/UX DESIGN",
-      "WIREFRAMING",
-      "INTERACTIVE PROTOTYPING",
-      "DESIGN SYSTEMS",
+      "Ideas become wireframes and clickable prototypes that get tested early, before any production code is written.",
+    examples: [
+      "Wireframes",
+      "Prototypes",
+      "Design system",
     ],
-    image:
-      "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1200&auto=format&fit=crop",
+    image: "/process/design.webp",
   },
   {
-    num: "03",
-    title: "Develop & Integrate",
+    id: "build",
+    title: "Build",
     description:
-      "Engineering clean code bases, integrating APIs, and ensuring scalability from day one.",
-    bullets: [
-      "FRONTEND DEVELOPMENT",
-      "BACKEND ARCHITECTURE",
-      "API INTEGRATION",
-      "QUALITY ASSURANCE",
+      "Production-grade code, built in small, reviewable increments with regular demos so you always see real progress.",
+    examples: [
+      "Frontend and backend",
+      "Payments and auth",
+      "Testing",
     ],
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop",
+    image: "/process/build.webp",
   },
   {
-    num: "04",
-    title: "Launch & Grow",
+    id: "launch",
+    title: "Launch",
     description:
-      "Shipping with confidence, monitoring core web performance, and supporting continuous evolution.",
-    bullets: [
-      "PERFORMANCE OPTIMIZATION",
-      "SEO STRATEGY",
-      "POST-LAUNCH SUPPORT",
-      "SCALING",
+      "Deployment, monitoring and handover, followed by support and iteration once real users are on the product.",
+    examples: [
+      "Deployment",
+      "Analytics",
+      "Ongoing support",
     ],
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
+    image: "/process/launch.webp",
   },
 ];
 
-interface ProcessCardProps {
-  step: (typeof steps)[0];
-  total: number;
+// --- Helpers ---
+
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
+
+const isDesktop = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(min-width: 768px)").matches;
+
+interface Geometry {
+  w: number;
+  h: number;
+  paths: string[];
+  centers: number[];
 }
 
-const ProcessCard = ({ step, total }: ProcessCardProps) => {
-  const containerRef = useRef<HTMLDivElement>(null);
+// --- Card ---
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
+const StepCard = memo(
+  ({
+    step,
+    index,
+    cardRef,
+  }: {
+    step: Step;
+    index: number;
+    cardRef: (el: HTMLDivElement | null) => void;
+  }) => {
+    const alignRight = index % 2 === 1;
 
-  // Entry from Left (-80% -> 0%) -> Hold at center -> Exit to Right (0% -> 80%)
-  const x = useTransform(
-    scrollYProgress,
-    [0, 0.4, 0.6, 1],
-    ["-80%", "0%", "0%", "80%"]
-  );
-
-  // Smooth Opacity Phase
-  const opacity = useTransform(
-    scrollYProgress,
-    [0, 0.35, 0.65, 1],
-    [0, 1, 1, 0]
-  );
-
-  // Subtle Scale Phase to add depth
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.4, 0.6, 1],
-    [0.94, 1, 1, 0.94]
-  );
-
-  // Dynamic Motion Blur during movement transitions
-  const filter = useTransform(
-    scrollYProgress,
-    [0, 0.38, 0.42, 0.58, 0.62, 1],
-    [
-      "blur(12px)",
-      "blur(1px)",
-      "blur(0px)",
-      "blur(0px)",
-      "blur(1px)",
-      "blur(12px)",
-    ]
-  );
-
-  return (
-    <div
-      ref={containerRef}
-      className="h-[65vh] md:h-[70vh] sticky top-24 md:top-28 flex items-center justify-center py-4"
-    >
-      <motion.div
-        style={{ x, opacity, scale, filter }}
-        className="w-full max-w-2xl p-4 md:p-6 lg:p-7 relative overflow-hidden backdrop-blur-xl transition-shadow duration-300"
+    return (
+      <div
+        className={`flex w-full ${
+          alignRight ? "md:justify-end" : "md:justify-start"
+        }`}
       >
-        <div className="flex flex-col gap-4 md:gap-5 relative z-10">
-          {/* Header row */}
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
-            <span className="font-mono text-xs font-normal text-zinc-500 tracking-wider">
-              PHASE ({step.num} / 0{total})
-            </span>
-          </div>
+        <div
+          ref={cardRef}
+          className="
+            flex w-full flex-col-reverse overflow-hidden
+            rounded-xs bg-white
+            md:w-[68%] md:flex-row
+          "
+        >
+          {/* Left: title, description and examples */}
+          <div
+            className="
+              flex min-w-0 flex-1 flex-col justify-between
+              gap-4 p-4 sm:p-5
+            "
+          >
+            <div className="flex items-start gap-3">
+              <span
+                className="
+                  font-mono text-xs tracking-[0.2em]
+                  text-[rgb(var(--muted))]
+                "
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
 
-          {/* 16:9 Widescreen Image (Sharp Edges / No Rounded Corners) */}
-          <div className="w-full aspect-[16/9] relative overflow-hidden bg-zinc-900 border border-white/10 rounded-md">
-            <img
-              src={step.image}
-              alt={step.title}
-              className="w-full h-full object-cover rounded-none"
-              loading="lazy"
-            />
-          </div>
-
-          {/* Card Content */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start pt-1">
-            <div className="md:col-span-7 space-y-1.5">
-              <h3 className="font-heading font-normal text-lg md:text-xl lg:text-2xl text-white tracking-tight">
+              <h3
+                className="
+                  font-heading text-xl font-semibold
+                  text-[rgb(var(--foreground))]
+                  sm:text-2xl
+                "
+              >
                 {step.title}
               </h3>
-              <p className="font-body font-normal text-xs md:text-sm text-zinc-400 leading-relaxed">
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <p
+                className="
+                  max-w-md font-body text-sm leading-relaxed
+                  text-[rgb(var(--muted))]
+                "
+              >
                 {step.description}
               </p>
-            </div>
 
-            {/* Bullets */}
-            <div className="md:col-span-5 flex flex-wrap gap-1.5 md:justify-end">
-              {step.bullets.map((bullet) => (
-                <span
-                  key={bullet}
-                  className="font-mono text-[9px] md:text-[10px] font-normal text-zinc-300 bg-white/5 border border-white/10 px-2 py-1 rounded-sm"
-                >
-                  {bullet}
-                </span>
-              ))}
+              <ul className="flex flex-wrap gap-1.5">
+                {step.examples.map((ex) => (
+                  <li
+                    key={ex}
+                    className="
+                      rounded-full bg-[rgb(var(--background))]
+                      px-2 py-1 font-mono text-[9px]
+                      uppercase tracking-[0.08em]
+                      text-[rgb(var(--foreground))]
+                    "
+                  >
+                    {ex}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-};
 
-function WorkProcess() {
+          {/* Right: compact image */}
+          <div
+            className="
+              m-2 aspect-[16/9] shrink-0 overflow-hidden
+              bg-[rgb(var(--border))]
+              md:aspect-auto md:w-1/3
+            "
+          >
+            <img
+              src={step.image}
+              alt={`${step.title} stage`}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    );
+  },
+);
+
+StepCard.displayName = "StepCard";
+
+// --- Section ---
+
+function Process() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pathRefs = useRef<(SVGPathElement | null)[]>([]);
+  const dotRef = useRef<SVGCircleElement>(null);
+
+  const lengths = useRef<number[]>([]);
+  const geoRef = useRef<Geometry | null>(null);
+
+  const [geo, setGeo] = useState<Geometry | null>(null);
+
+  // Measure the actual card positions and build the curves.
+  const measure = useCallback(() => {
+    const container = containerRef.current;
+
+    if (!container || !isDesktop()) {
+      geoRef.current = null;
+      setGeo(null);
+      return;
+    }
+
+    const cr = container.getBoundingClientRect();
+
+    const rects = steps.map((_, i) =>
+      cardRefs.current[i]?.getBoundingClientRect()
+    );
+
+    if (rects.some((r) => !r)) return;
+
+    const paths: string[] = [];
+    const centers: number[] = [];
+
+    rects.forEach((rect, i) => {
+      if (!rect) return;
+
+      centers.push(
+        (rect.top + rect.bottom) / 2 - cr.top
+      );
+
+      const next = rects[i + 1];
+      if (!next) return;
+
+      const x1 = rect.left - cr.left + rect.width / 2;
+      const y1 = rect.bottom - cr.top;
+
+      const x2 = next.left - cr.left + next.width / 2;
+      const y2 = next.top - cr.top;
+
+      const distance = (y2 - y1) * 0.6;
+
+      paths.push(
+        `M ${x1} ${y1} ` +
+          `C ${x1} ${y1 + distance}, ` +
+          `${x2} ${y2 - distance}, ${x2} ${y2}`
+      );
+    });
+
+    const next = {
+      w: cr.width,
+      h: cr.height,
+      paths,
+      centers,
+    };
+
+    geoRef.current = next;
+    setGeo(next);
+  }, []);
+
+  // Update the line directly from scroll position.
+  const update = useCallback(() => {
+    const container = containerRef.current;
+    const g = geoRef.current;
+
+    if (!container || !g) return;
+
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const middle =
+      window.innerHeight / 2 -
+      container.getBoundingClientRect().top;
+
+    let tip: { x: number; y: number } | null = null;
+
+    g.paths.forEach((_, i) => {
+      const path = pathRefs.current[i];
+      const len = lengths.current[i];
+
+      if (!path || !len) return;
+
+      const progress = reduce
+        ? 1
+        : clamp(
+            (middle - g.centers[i]) /
+              (g.centers[i + 1] - g.centers[i])
+          );
+
+      path.style.strokeDashoffset = String(
+        len * (1 - progress)
+      );
+
+      if (progress > 0 && progress < 1) {
+        const point = path.getPointAtLength(len * progress);
+
+        tip = {
+          x: point.x,
+          y: point.y,
+        };
+      }
+    });
+
+    const dot = dotRef.current;
+
+    if (dot) {
+      if (tip) {
+        dot.setAttribute("cx", String(tip.x));
+        dot.setAttribute("cy", String(tip.y));
+        dot.style.opacity = "1";
+      } else {
+        dot.style.opacity = "0";
+      }
+    }
+  }, []);
+
+  // Initialize SVG dash lengths after geometry changes.
+  useLayoutEffect(() => {
+    if (!geo) return;
+
+    geo.paths.forEach((_, i) => {
+      const path = pathRefs.current[i];
+      if (!path) return;
+
+      const len = path.getTotalLength();
+
+      lengths.current[i] = len;
+      path.style.strokeDasharray = String(len);
+      path.style.strokeDashoffset = String(len);
+    });
+
+    update();
+  }, [geo, update]);
+
+  // Observe actual card sizes and update on scroll.
+  useEffect(() => {
+    measure();
+
+    let raf = 0;
+
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+
+    const ro = new ResizeObserver(measure);
+
+    if (containerRef.current) {
+      ro.observe(containerRef.current);
+    }
+
+    cardRefs.current.forEach((card) => {
+      if (card) ro.observe(card);
+    });
+
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
+    };
+  }, [measure, update]);
+
   return (
     <section
       id="process"
-      className="bg-[#080807] text-white py-16 md:py-24 px-4 sm:px-6 lg:px-10 relative overflow-x-hidden"
+      aria-labelledby="process-title"
+      className="
+        relative bg-[rgb(var(--background))]
+        px-6 py-20 sm:py-28 lg:px-10
+      "
     >
-      {/* Section Heading */}
-      <div className="max-w-2xl mx-auto text-center mb-10 md:mb-16">
-        <span className="font-mono text-xs uppercase tracking-widest text-zinc-400 mb-2.5 block font-normal">
-          Workflow Architecture
-        </span>
-        <h2 className="font-heading font-normal text-2xl md:text-3xl lg:text-4xl text-white leading-tight">
-          Our Process
+      <div className="mx-auto w-full max-w-[1316px]">
+        <h2
+          id="process-title"
+          className="
+            mb-10 font-heading text-2xl font-semibold
+            text-[rgb(var(--foreground))]
+            sm:mb-14 sm:text-3xl lg:text-4xl
+          "
+        >
+          My Process
         </h2>
-        <p className="font-body font-normal text-xs md:text-sm text-zinc-400 leading-relaxed mt-3 max-w-lg mx-auto">
-          We combine engineering precision, thoughtful design, and clear
-          communication to ship software that performs and scales.
-        </p>
-      </div>
 
-      {/* Cards Scroll Track */}
-      <div className="max-w-3xl mx-auto relative">
-        {steps.map((step, i) => (
-          <ProcessCard key={step.num} step={step} total={steps.length} />
-        ))}
+        <div
+          ref={containerRef}
+          className="
+            relative flex flex-col gap-8
+            md:gap-[clamp(48px,calc(50svh-180px),40svh)]
+          "
+        >
+          {/* Beeline overlay */}
+          {geo && (
+            <svg
+              aria-hidden="true"
+              width={geo.w}
+              height={geo.h}
+              viewBox={`0 0 ${geo.w} ${geo.h}`}
+              className="
+                pointer-events-none absolute left-0 top-0
+                z-10 hidden md:block
+              "
+              fill="none"
+            >
+              {/* Faint track */}
+              {geo.paths.map((d, i) => (
+                <path
+                  key={`track-${i}`}
+                  d={d}
+                  stroke="rgb(var(--border))"
+                  strokeWidth="2"
+                  strokeDasharray="4 8"
+                  strokeLinecap="round"
+                />
+              ))}
+
+              {/* Scroll-drawn line */}
+              {geo.paths.map((d, i) => (
+                <path
+                  key={`line-${i}`}
+                  ref={(el) => {
+                    pathRefs.current[i] = el;
+                  }}
+                  d={d}
+                  stroke="rgb(var(--foreground))"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              ))}
+
+              {/* Moving dot */}
+              <circle
+                ref={dotRef}
+                r="7"
+                fill="rgb(var(--accent))"
+                stroke="rgb(var(--foreground))"
+                strokeWidth="2"
+                style={{ opacity: 0 }}
+              />
+            </svg>
+          )}
+
+          {steps.map((step, i) => (
+            <StepCard
+              key={step.id}
+              step={step}
+              index={i}
+              cardRef={(el) => {
+                cardRefs.current[i] = el;
+              }}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
-export default memo(WorkProcess);
+export default memo(Process);
