@@ -1,0 +1,135 @@
+---
+interface Brand {
+  name: string;
+  mark: "mabecare" | "acadex" | "nexus" | "jaaziel";
+}
+
+const brands: Brand[] = [
+  { name: "MabeCare Foundation", mark: "mabecare" },
+  { name: "Acadex", mark: "acadex" },
+  { name: "Affiliate Nexus", mark: "nexus" },
+  { name: "Jaaziel Trading Ent.", mark: "jaaziel" },
+];
+
+// Duplicate so the horizontal carousel loops seamlessly
+const loopBrands = [...brands, ...brands, ...brands];
+---
+
+<section
+  class="relative bg-[#E8E8E3] py-20 sm:py-28 overflow-hidden border-t border-b border-[#0D0D0C]/10"
+>
+  <div class="relative max-w-7xl mx-auto w-full flex flex-col items-center">
+    <!-- Section Tag -->
+    <div
+      class="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase text-[#8A8579] mb-10 sm:mb-14 px-6"
+    >
+      <span class="w-2 h-2 rounded-full bg-[#FF5733]"></span>
+      <span>Trusted By Forward-Thinking Teams</span>
+      <span class="w-2 h-2 rounded-full bg-[#FF5733]"></span>
+    </div>
+
+    <!-- Moving Carousel with Edge Fade -->
+    <div class="relative w-full overflow-hidden edge-fade-mask">
+      <div class="flex items-center w-max marquee-track">
+        {
+          loopBrands.map((brand) => (
+            <div
+              title={brand.name}
+              aria-label={brand.name}
+              class="group relative flex items-center justify-center h-20 sm:h-24 px-10 sm:px-14 shrink-0"
+            >
+              {brand.mark === "mabecare" && (
+                <svg
+                  viewBox="0 0 48 48"
+                  class="h-9 sm:h-11 w-auto fill-[#0D0D0C] opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
+                  role="img"
+                  aria-label={brand.name}
+                >
+                  <path d="M24 6a6 6 0 0 0-6 6v6h-6a6 6 0 0 0 0 12h6v6a6 6 0 0 0 12 0v-6h6a6 6 0 0 0 0-12h-6v-6a6 6 0 0 0-6-6Z" />
+                </svg>
+              )}
+
+              {brand.mark === "acadex" && (
+                <svg
+                  viewBox="0 0 48 48"
+                  class="h-9 sm:h-11 w-auto fill-[#0D0D0C] opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
+                  role="img"
+                  aria-label={brand.name}
+                >
+                  <polygon points="24,6 44,40 35,40 24,21 13,40 4,40" />
+                  <rect x="16" y="31" width="16" height="5" />
+                </svg>
+              )}
+
+              {brand.mark === "nexus" && (
+                <svg
+                  viewBox="0 0 48 48"
+                  class="h-9 sm:h-11 w-auto fill-[#0D0D0C] opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
+                  role="img"
+                  aria-label={brand.name}
+                >
+                  <circle cx="14" cy="14" r="7" />
+                  <circle cx="34" cy="14" r="7" />
+                  <circle cx="14" cy="34" r="7" />
+                  <circle cx="34" cy="34" r="7" />
+                  <rect x="14" y="11" width="20" height="6" />
+                  <rect x="14" y="31" width="20" height="6" />
+                </svg>
+              )}
+
+              {brand.mark === "jaaziel" && (
+                <svg
+                  viewBox="0 0 48 48"
+                  class="h-9 sm:h-11 w-auto fill-[#0D0D0C] opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
+                  role="img"
+                  aria-label={brand.name}
+                >
+                  <rect x="8" y="8" width="14" height="32" rx="2" />
+                  <rect x="26" y="8" width="14" height="14" rx="2" />
+                  <polygon points="26,26 40,26 40,40" />
+                </svg>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edge-fade-mask {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 15%,
+      black 85%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 15%,
+      black 85%,
+      transparent 100%
+    );
+  }
+
+  .marquee-track {
+    animation: marquee-scroll 24s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-33.3333%);
+    }
+  }
+</style>
