@@ -12,7 +12,7 @@
     --foreground: 23 23 23;         /* matte black */
     --muted: 115 115 115;
     --border: 229 229 227;
-    --accent: 163 230 53;           /* lime-400 */
+    --accent: 255 87 51;
     --accent-foreground: 23 23 23;
 
     --radius: 0.5rem;

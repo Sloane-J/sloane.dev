@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 // Lower = more lag, higher = snappier. 0.25-0.35 gives a very tiny delay.
-const FOLLOW = 0.3;
+const FOLLOW = 1;
 
 export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);

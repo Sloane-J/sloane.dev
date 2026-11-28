@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { memo, useMemo, useState } from "react";
 
@@ -64,6 +64,8 @@ const categories = [
   ...Array.from(new Set(blogPosts.map((p) => p.category))),
 ];
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 const formatDate = (dateStr: string) =>
   new Date(dateStr).toLocaleDateString("en-GB", {
     day: "2-digit",
@@ -71,8 +73,9 @@ const formatDate = (dateStr: string) =>
     year: "numeric",
   });
 
-const Blog = () => {
+function Blog() {
   const [selected, setSelected] = useState("All");
+  const reduced = useReducedMotion();
 
   const filtered = useMemo(() => {
     return selected === "All"
@@ -81,137 +84,155 @@ const Blog = () => {
   }, [selected]);
 
   return (
-    <section id="blog" className="w-full text-white py-12 sm:py-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        
+    <section
+      id="blog"
+      aria-labelledby="blog-heading"
+      className="relative bg-[rgb(var(--background))] px-6 py-20 sm:py-28 lg:px-10"
+    >
+      <div className="mx-auto w-full max-w-[1316px]">
         {/* Header Bar */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6 sm:mb-8">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#FF5733] font-normal">
-            005 / WRITING & PROJECTS
+        <div className="mb-10 flex items-center justify-between border-b border-[rgb(var(--border))] pb-4 sm:mb-14">
+          <span className="font-body text-xs uppercase tracking-[0.2em] text-[rgb(var(--muted))]">
+            (WRITING &amp; NOTES)
           </span>
-          <div className="flex items-center gap-3 font-mono text-xs font-normal text-zinc-500">
-            <span className="text-white">
+
+          <div className="flex items-center gap-2.5 font-body text-xs tracking-[0.15em] text-[rgb(var(--muted))]">
+            <span className="font-semibold text-[rgb(var(--foreground))]">
               {String(filtered.length).padStart(2, "0")}
             </span>
-            <span className="w-4 h-[1px] bg-white/20" aria-hidden="true" />
+            <span className="h-[1px] w-5 bg-[rgb(var(--border))]" aria-hidden="true" />
             <span>{String(blogPosts.length).padStart(2, "0")}</span>
           </div>
         </div>
 
-        {/* Title & Flat Filter Bar */}
-        <div className="flex flex-col items-center text-center gap-4 mb-8 sm:mb-10">
-          <motion.h2
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35 }}
-            className="font-syne font-normal text-2xl sm:text-4xl text-white tracking-tight"
-          >
-            Insights & <span className="text-zinc-500">Updates</span>
-          </motion.h2>
+        {/* Section Heading & Category Filters */}
+        <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 md:flex-row md:items-end">
+          <div>
+            <motion.h2
+              id="blog-heading"
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45, ease: EASE }}
+              className="font-heading text-2xl font-semibold text-[rgb(var(--foreground))] sm:text-3xl lg:text-4xl"
+            >
+              Insights &amp; Builds
+            </motion.h2>
+            <p className="mt-2 font-body text-sm text-[rgb(var(--muted))] sm:text-base">
+              Practical notes on engineering, product architecture, and shipping software.
+            </p>
+          </div>
 
-          {/* Minimal Text Filters */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.35, delay: 0.05 }}
-            className="flex flex-wrap items-center justify-center gap-4 pt-1"
+          {/* Category Filter Pills */}
+          <div
+            className="flex flex-wrap items-center gap-2"
             role="tablist"
-            aria-label="Filter blog posts by category"
+            aria-label="Filter posts by category"
           >
-            {categories.map((cat) => (
-              <button
-                type="button"
-                key={cat}
-                role="tab"
-                aria-selected={selected === cat}
-                onClick={() => setSelected(cat)}
-                className={`font-mono text-xs tracking-wider uppercase transition-colors duration-200 focus-visible:outline-none focus-visible:underline ${
-                  selected === cat
-                    ? "text-[#FF5733] font-medium"
-                    : "text-zinc-500 hover:text-zinc-300"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </motion.div>
+            {categories.map((cat) => {
+              const isActive = selected === cat;
+              return (
+                <button
+                  type="button"
+                  key={cat}
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setSelected(cat)}
+                  className={`rounded-full px-4 py-1.5 font-body text-xs font-medium transition-colors duration-200 sm:text-sm ${
+                    isActive
+                      ? "bg-[rgb(var(--foreground))] text-[rgb(var(--background))]"
+                      : "border border-[rgb(var(--border))] bg-white/80 text-[rgb(var(--foreground))]/75 hover:border-[rgb(var(--foreground))]/40 hover:text-[rgb(var(--foreground))]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Grid without container backgrounds or card boxes */}
+        {/* Posts Grid */}
         <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-6"
+          layout={!reduced}
+          className="grid grid-cols-1 gap-8 md:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((post, i) => (
               <motion.article
                 key={post.id}
-                layout
-                initial={{ opacity: 0, y: 12 }}
+                layout={!reduced}
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 12 }}
-                transition={{ duration: 0.3, delay: i * 0.04 }}
-                className="group flex flex-col"
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
+                transition={{
+                  duration: 0.35,
+                  delay: reduced ? 0 : i * 0.05,
+                  ease: EASE,
+                }}
+                className="group flex flex-col justify-between rounded-xs border border-[rgb(var(--border))] bg-white"
               >
-                {/* Thumbnail Image */}
-                <a
-                  href={post.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative aspect-[16/9] overflow-hidden bg-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5733] mb-3"
-                  aria-label={`Read post: ${post.title}`}
-                >
-                  <img
-                    src={post.image}
-                    alt=""
-                    role="presentation"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.src =
-                        "https://placehold.co/600x337/111111/333333?text=Article";
-                    }}
-                  />
-                  <div className="absolute top-2 left-2">
-                    <span className="font-mono text-[9px] tracking-wider uppercase text-white bg-[#FF5733] px-1.5 py-0.5 font-normal">
-                      {post.category}
-                    </span>
-                  </div>
-                </a>
-
-                {/* Body Content */}
-                <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider uppercase text-zinc-500 mb-1.5">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  <span className="text-zinc-700">•</span>
-                  <span>{post.readTime}</span>
-                </div>
-
-                <h3 className="font-syne font-medium text-sm sm:text-base text-white leading-snug mb-1.5 group-hover:text-[#FF5733] transition-colors duration-200 line-clamp-2">
+                <div>
+                  {/* Image */}
                   <a
                     href={post.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="focus-visible:outline-none focus-visible:underline"
+                    aria-label={`Read post: ${post.title}`}
+                    className="relative block aspect-[16/10] w-full overflow-hidden border-b border-[rgb(var(--border))] bg-[rgb(var(--border))]"
                   >
-                    {post.title}
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      onError={(e) => {
+                        e.currentTarget.src =
+                          "https://placehold.co/800x500/ececec/111111?text=Article";
+                      }}
+                    />
                   </a>
-                </h3>
 
-                <p className="font-body text-xs text-zinc-400 leading-relaxed line-clamp-2 mb-3">
-                  {post.excerpt}
-                </p>
+                  {/* Meta & Copy */}
+                  <div className="p-5 sm:p-6">
+                    <div className="mb-3 flex items-center justify-between gap-2 font-body text-xs text-[rgb(var(--muted))]">
+                      <span className="uppercase tracking-[0.14em] text-[rgb(var(--foreground))]">
+                        {post.category}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <time dateTime={post.date}>
+                          {formatDate(post.date)}
+                        </time>
+                        <span aria-hidden="true">&middot;</span>
+                        <span>{post.readTime}</span>
+                      </div>
+                    </div>
 
-                {/* Metadata Row */}
-                <div className="mt-auto flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-                  <div className="flex flex-wrap gap-1">
+                    <h3 className="font-heading text-lg font-semibold leading-snug text-[rgb(var(--foreground))] transition-opacity duration-200 group-hover:opacity-75 sm:text-xl">
+                      <a
+                        href={post.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {post.title}
+                      </a>
+                    </h3>
+
+                    <p className="mt-2.5 font-body text-sm leading-relaxed text-[rgb(var(--muted))] line-clamp-3">
+                      {post.excerpt}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Card Footer */}
+                <div className="flex items-center justify-between gap-3 border-t border-[rgb(var(--border))] px-5 py-3.5 sm:px-6">
+                  <div className="flex flex-wrap gap-1.5">
                     {post.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="font-mono text-[9px] tracking-wide text-zinc-500"
+                        className="rounded-full bg-[rgb(var(--background))] px-2.5 py-0.5 font-body text-xs text-[rgb(var(--muted))]"
                       >
-                        #{tag}
+                        {tag}
                       </span>
                     ))}
                   </div>
@@ -221,9 +242,9 @@ const Blog = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Read full article: ${post.title}`}
-                    className="text-zinc-500 group-hover:text-[#FF5733] transition-colors duration-200"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[rgb(var(--border))] text-[rgb(var(--foreground))] transition-colors duration-200 group-hover:bg-[rgb(var(--foreground))] group-hover:text-[rgb(var(--background))]"
                   >
-                    <ArrowUpRight size={14} />
+                    <ArrowUpRight size={15} />
                   </a>
                 </div>
               </motion.article>
@@ -231,25 +252,24 @@ const Blog = () => {
           </AnimatePresence>
         </motion.div>
 
-        {/* Footer Link */}
-        <div className="mt-8 pt-4 border-t border-white/10 flex justify-center">
+        {/* Bottom Archive Link */}
+        <div className="mt-10 flex justify-center sm:mt-12">
           <a
             href="https://sloane-dev-blog.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-zinc-400 hover:text-white transition-colors duration-200"
+            className="group inline-flex items-center gap-2 rounded-full border border-[rgb(var(--border))] bg-white px-6 py-2.5 font-body text-sm font-medium text-[rgb(var(--foreground))] transition-colors duration-200 hover:bg-[rgb(var(--foreground))] hover:text-[rgb(var(--background))]"
           >
-            View all publications
+            <span>View all publications</span>
             <ArrowUpRight
-              size={14}
-              className="text-zinc-500 group-hover:text-[#FF5733] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+              size={15}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </a>
         </div>
-
       </div>
     </section>
   );
-};
+}
 
 export default memo(Blog);

@@ -1,234 +1,237 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { memo, useEffect, useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 
-const testimonials = [
+interface Testimonial {
+  name: string;
+  role: string;
+  company: string;
+  content: string;
+  image: string;
+}
+
+const testimonials: Testimonial[] = [
   {
     name: "Sarah Johnson",
     role: "CEO",
     company: "TechStart",
     content:
-      "They delivered our project on time and exceeded expectations. The attention to detail and innovative solutions were beyond what we imagined possible.",
-    image: "/images/samuel-dorkey-logo.png",
+      "Samuel delivered our platform on time and exceeded expectations. His attention to detail and clean engineering turned a complex brief into an effortless product.",
+    image:
+      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
   },
   {
     name: "Michael Chen",
     role: "Marketing Director",
     company: "Global Marketing Solutions",
     content:
-      "Exceptional attention to detail and creative solutions. Their understanding of our brand and market positioning led to outstanding results.",
-    image: "/images/samuel-dorkey-logo.png",
+      "Exceptional craft and communication from start to finish. His understanding of performance, UX, and our brand led to measurable results right after launch.",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
   },
   {
     name: "Emma Davis",
     role: "Product Manager",
     company: "Tech Innovations Ltd",
     content:
-      "Outstanding work on our web application. The ability to translate requirements into a functional, beautiful product was remarkable.",
-    image: "/images/samuel-dorkey-logo.png",
+      "Outstanding work on our web application. His ability to translate product requirements into fast, scalable, production-grade code was remarkable.",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
   },
 ];
 
-const cardVariants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? 40 : -40,
-    opacity: 0,
-    filter: "blur(6px)",
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-    filter: "blur(0px)",
-    transition: {
-      duration: 0.45,
-      ease: [0.25, 1, 0.5, 1],
-    },
-  },
-  exit: (direction: number) => ({
-    x: direction > 0 ? -40 : 40,
-    opacity: 0,
-    filter: "blur(6px)",
-    transition: {
-      duration: 0.35,
-      ease: [0.7, 0, 0.84, 0],
-    },
-  }),
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const WordReveal = ({
+  text,
+  reduced,
+}: {
+  text: string;
+  reduced: boolean | null;
+}) => {
+  const words = useMemo(() => text.split(" "), [text]);
+
+  if (reduced) {
+    return <span>&ldquo;{text}&rdquo;</span>;
+  }
+
+  return (
+    <span className="inline">
+      <span className="inline-block overflow-hidden align-bottom">
+        <motion.span
+          className="inline-block"
+          initial={{ y: "100%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-60%", opacity: 0 }}
+          transition={{ duration: 0.38, ease: EASE }}
+        >
+          &ldquo;
+        </motion.span>
+      </span>
+      {words.map((word, idx) => (
+        <span
+          key={`${word}-${idx}`}
+          className="mr-[0.28em] inline-block overflow-hidden align-bottom"
+        >
+          <motion.span
+            className="inline-block"
+            initial={{ y: "100%", opacity: 0 }}
+            animate={{ y: "0%", opacity: 1 }}
+            exit={{ y: "-60%", opacity: 0 }}
+            transition={{
+              duration: 0.42,
+              delay: Math.min(idx * 0.018, 0.35),
+              ease: EASE,
+            }}
+          >
+            {word}
+          </motion.span>
+        </span>
+      ))}
+      <span className="inline-block overflow-hidden align-bottom">
+        <motion.span
+          className="inline-block"
+          initial={{ y: "100%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-60%", opacity: 0 }}
+          transition={{
+            duration: 0.42,
+            delay: Math.min(words.length * 0.018, 0.35),
+            ease: EASE,
+          }}
+        >
+          &rdquo;
+        </motion.span>
+      </span>
+    </span>
+  );
 };
 
-const Testimonials = () => {
+function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [direction, setDirection] = useState(1);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const nextIndex = (activeIndex + 1) % testimonials.length;
     const prevIndex =
       (activeIndex - 1 + testimonials.length) % testimonials.length;
-    const preloadImage = (src: string) => {
-      const img = new Image();
-      img.src = src;
-    };
-    preloadImage(testimonials[nextIndex].image);
-    preloadImage(testimonials[prevIndex].image);
+
+    [testimonials[nextIndex].image, testimonials[prevIndex].image].forEach(
+      (src) => {
+        const img = new Image();
+        img.src = src;
+      }
+    );
   }, [activeIndex]);
 
-  const navigate = (dir: number) => {
-    if (isTransitioning) return;
-    setIsTransitioning(true);
-    setDirection(dir);
+  const navigate = useCallback((dir: number) => {
     setActiveIndex(
       (prev) => (prev + dir + testimonials.length) % testimonials.length
     );
-    setTimeout(() => setIsTransitioning(false), 450);
-  };
+  }, []);
 
-  const goTo = (index: number) => {
-    if (isTransitioning || index === activeIndex) return;
-    setIsTransitioning(true);
-    setDirection(index > activeIndex ? 1 : -1);
-    setActiveIndex(index);
-    setTimeout(() => setIsTransitioning(false), 450);
-  };
-
-  const current = useMemo(() => testimonials[activeIndex], [activeIndex]);
+  const current = testimonials[activeIndex];
 
   return (
     <section
       id="testimonials"
-      className="bg-[#080807] w-full text-white py-12 sm:py-16 lg:py-24"
+      aria-labelledby="testimonials-heading"
+      className="relative bg-[rgb(var(--background))] px-6 py-20 sm:py-28 lg:px-10"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Modern Compact Container Card */}
-        <div className="bg-[#0e0e0d] rounded-xl sm:rounded-2xl p-6 sm:p-8 lg:p-10 relative overflow-hidden backdrop-blur-xl shadow-2xl">
-          {/* Subtle Ambient Glow */}
-          <motion.div
-            animate={{
-              x: [0, -30, 20, 0],
-              y: [0, 20, -20, 0],
-              scale: [1, 1.15, 0.95, 1],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute top-0 right-0 w-64 h-64 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"
-          />
+      <div className="mx-auto w-full max-w-[1316px]">
 
-          {/* Top Bar / Header */}
-          <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6 sm:mb-8 relative z-10">
-            <span className="font-mono text-xs uppercase tracking-widest text-zinc-400 font-normal">
-              TESTIMONIALS
-            </span>
-            <div className="flex items-center gap-3 font-mono text-xs font-normal text-zinc-500">
-              <span className="text-white">
-                {String(activeIndex + 1).padStart(2, "0")}
-              </span>
-              <span className="w-4 h-[1px] bg-white/20" />
-              <span>{String(testimonials.length).padStart(2, "0")}</span>
-            </div>
-          </div>
-
-          {/* Main Card Content */}
-          <div className="min-h-[220px] sm:min-h-[200px] relative z-10 flex flex-col justify-between">
-            <AnimatePresence custom={direction} mode="wait">
-              <motion.div
+        {/* Editorial Quote Card */}
+        <div className="rounded-xs bg-inherit p-6 sm:p-10 lg:p-14">
+          <div className="flex min-h-[260px] flex-col justify-between gap-10 sm:min-h-[240px]">
+            <AnimatePresence mode="wait">
+              <motion.blockquote
                 key={activeIndex}
-                custom={direction}
-                variants={cardVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                className="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-center"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.2 } }}
+                className="font-heading max-w-4xl text-xl font-semibold leading-snug text-[rgb(var(--foreground))] sm:text-2xl lg:text-3xl"
               >
-                {/* Image Section (Clean, Small Aspect Box) */}
-                <div className="sm:col-span-4 lg:col-span-3">
-                  <div className="w-20 h-20 sm:w-28 sm:h-28 lg:w-32 lg:h-32 relative overflow-hidden rounded-md border border-white/10 bg-zinc-900 mx-auto sm:mx-0">
+                <WordReveal text={current.content} reduced={reduced} />
+              </motion.blockquote>
+            </AnimatePresence>
+
+            {/* Footer: Author & Controls */}
+            <div className="flex flex-col justify-between gap-6 border-t border-[rgb(var(--border))] pt-6 sm:flex-row sm:items-center">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeIndex}
+                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                  className="flex items-center gap-4"
+                >
+                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[rgb(var(--border))] ring-1 ring-[rgb(var(--border))]">
                     <img
                       src={current.image}
                       alt={current.name}
-                      className="w-full h-full object-cover rounded-none"
                       loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.src =
-                          "https://placehold.co/400x400/111111/ffffff?text=Avatar";
-                      }}
+                      decoding="async"
+                      className="h-full w-full object-cover grayscale"
                     />
                   </div>
-                </div>
 
-                {/* Content Section (Normal Text Sizing) */}
-                <div className="sm:col-span-8 lg:col-span-9 space-y-4 text-center sm:text-left">
-                  <div className="relative">
-                    <Quote className="w-5 h-5 text-zinc-600 mb-2 inline-block sm:hidden" />
-                    <p className="font-body font-normal text-sm sm:text-base text-zinc-300 leading-relaxed">
-                      &ldquo;{current.content}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="pt-2">
-                    <h4 className="font-heading font-normal text-base sm:text-lg text-white">
+                  <div>
+                    <p className="font-heading text-base font-semibold text-[rgb(var(--foreground))] sm:text-lg">
                       {current.name}
-                    </h4>
-                    <p className="font-mono text-xs font-normal text-zinc-400 mt-0.5">
-                      {current.role}{" "}
-                      <span className="text-zinc-600 mx-1.5">•</span>{" "}
-                      {current.company}
+                    </p>
+                    <p className="font-body text-xs text-[rgb(var(--muted))] sm:text-sm">
+                      {current.role}, {current.company}
                     </p>
                   </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Controls */}
+              <div className="flex items-center justify-between gap-6 sm:justify-end">
+                <div className="flex items-center gap-1.5">
+                  {testimonials.map((item, i) => (
+                    <button
+                      type="button"
+                      key={item.name}
+                      onClick={() => setActiveIndex(i)}
+                      aria-label={`View testimonial from ${item.name}`}
+                      className={`h-1 rounded-full transition-all duration-300 ${
+                        i === activeIndex
+                          ? "w-7 bg-[rgb(var(--foreground))]"
+                          : "w-2 bg-[rgb(var(--border))] hover:bg-[rgb(var(--muted))]"
+                      }`}
+                    />
+                  ))}
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
 
-          {/* Footer Controls */}
-          <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-6 sm:mt-8 relative z-10">
-            {/* Step Indicators */}
-            <div className="flex items-center gap-1.5">
-              {testimonials.map((_, i) => (
-                <button
-                  type="button"
-                  key={i}
-                  onClick={() => goTo(i)}
-                  disabled={isTransitioning}
-                  aria-label={`Go to slide ${i + 1}`}
-                  className={`h-1 transition-all duration-300 rounded-full ${
-                    i === activeIndex
-                      ? "w-6 bg-white"
-                      : "w-2 bg-white/20 hover:bg-white/40"
-                  }`}
-                />
-              ))}
-            </div>
-
-            {/* Navigation Buttons */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => navigate(-1)}
-                disabled={isTransitioning}
-                aria-label="Previous testimonial"
-                className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-sm border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white transition-colors duration-200 disabled:opacity-40"
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate(1)}
-                disabled={isTransitioning}
-                aria-label="Next testimonial"
-                className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-sm border border-white/10 bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white transition-colors duration-200 disabled:opacity-40"
-              >
-                <ChevronRight size={16} />
-              </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate(-1)}
+                    aria-label="Previous testimonial"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgb(var(--border))] bg-[rgb(var(--background))] text-[rgb(var(--foreground))] transition-colors duration-200 hover:bg-[rgb(var(--foreground))] hover:text-[rgb(var(--background))]"
+                  >
+                    <ArrowLeft size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate(1)}
+                    aria-label="Next testimonial"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[rgb(var(--border))] bg-[rgb(var(--background))] text-[rgb(var(--foreground))] transition-colors duration-200 hover:bg-[rgb(var(--foreground))] hover:text-[rgb(var(--background))]"
+                  >
+                    <ArrowRight size={16} />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
   );
-};
+}
 
 export default memo(Testimonials);

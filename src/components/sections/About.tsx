@@ -1,239 +1,94 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  Code2,
-  Cpu,
-  Database,
-  Globe,
-  Rocket,
-  ShieldCheck,
-} from "lucide-react";
 import { memo } from "react";
 
-const fadeUp = (delay = 0) => ({
-  hidden: { opacity: 0, y: 28 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
-  },
-});
-
-const features = [
-  {
-    icon: Code2,
-    title: "Full-Stack Engineering",
-    description:
-      "Production-ready web applications, storefronts, POS tools, and admin control panels. Engineered with clean code, type safety, and scalable database architecture.",
-  },
-  {
-    icon: Rocket,
-    title: "Performance First",
-    description:
-      "Sub-second page loads, tight SEO optimization, and 100/100 Core Web Vitals targets. Zero template bloat, built purely with modern frameworks.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Bank-Grade Security",
-    description:
-      "OAuth, fine-grained access control, encrypted database records, and secure Paystack / Stripe integrations built straight into the core.",
-  },
-  {
-    icon: Globe,
-    title: "Built for Real Users",
-    description:
-      "Pixel-perfect frontend execution paired with robust API gateways. Designed to run high-concurrency business workflows smoothly.",
-  },
+const skills = [
+  "Full-Stack Development",
+  "UI/UX Design",
+  "React & Next.js",
+  "Astro & TypeScript",
+  "Database Architecture",
+  "Design Systems",
 ];
 
-const techStack = [
-  "Next.js 15",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "Framer Motion",
-  "Node.js",
-  "Fastify",
-  "Supabase",
-  "PostgreSQL",
-  "Drizzle ORM",
-  "Laravel",
-  "Vite",
-];
+const PORTRAIT_URL =
+  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80";
 
-const processSteps = [
-  {
-    number: "01",
-    title: "Architecture & Discovery",
-    description: "Mapping database schemas, route structures, and UI state before writing line one.",
-  },
-  {
-    number: "02",
-    title: "Agile Sprints",
-    description: "Building component systems and backend routes with weekly staging builds for testing.",
-  },
-  {
-    number: "03",
-    title: "Hardening & Optimization",
-    description: "Stress testing API latency, verifying RBAC permissions, and auditing lighthouse scores.",
-  },
-  {
-    number: "04",
-    title: "Production Deployment",
-    description: "Seamless launch execution, CI/CD pipeline configuration, and monitoring setup.",
-  },
-];
-
-const stats = [
-  { label: "Lighthouse Performance Target", value: "98+" },
-  { label: "Average API Response Time", value: "<80ms" },
-  { label: "Deployment Reliability", value: "99.9%" },
-  { label: "Custom Code Base", value: "100%" },
-];
-
-const About = () => {
+function AboutMe() {
   return (
     <section
       id="about"
-      className="relative bg-[#080807] text-white py-24 sm:py-36 px-6 lg:px-10 overflow-hidden"
+      aria-labelledby="about-heading"
+      className="relative flex min-h-svh items-center bg-[rgb(var(--background))] px-6 py-16 lg:px-10"
     >
-      {/* Background Decorative Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#FF5733]/10 blur-[140px] pointer-events-none rounded-full" />
-      <div className="absolute bottom-1/3 right-10 w-[400px] h-[400px] bg-white/5 blur-[120px] pointer-events-none rounded-full" />
-
-      <div className="max-w-6xl mx-auto w-full relative z-10">
-        {/* Header Intro */}
-        <motion.div
-          variants={fadeUp(0.1)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-16 sm:mb-24"
-        >
-          <h2 className="font-heading font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.15] tracking-tight">
-            We build high-converting web apps{" "}
-            <span className="text-[#FF5733] font-medium block sm:inline">
-              your users will actually love using.
-            </span>
-          </h2>
-          <p className="font-body text-sm sm:text-base lg:text-lg text-zinc-400 leading-relaxed mt-6 max-w-2xl mx-auto">
-            Sloane Dev turns complex business requirements into fast, production-ready
-            digital platforms — for startups, fast-growing brands, and
-            organisations that need software built properly.
-          </p>
-        </motion.div>
-        
-        {/* Bento Grid Features */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-24">
-          {/* Main Hero Card */}
-          <motion.div
-            variants={fadeUp(0.2)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="sm:row-span-2 bg-[#0e0e0d] border border-white/5 hover:border-white/15 transition-all duration-500 rounded-3xl p-8 flex flex-col justify-between group relative overflow-hidden shadow-2xl"
-          >
-            <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-[#FF5733] group-hover:scale-110 transition-all duration-300">
-              <Code2 className="w-6 h-6 text-white" />
+      <div className="mx-auto grid w-full max-w-[1316px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* Left: Larger tilted photo card with name & role below image */}
+        <div className="group flex justify-center lg:col-span-5">
+          <div className="w-full max-w-[440px] -rotate-3 bg-white p-3.5 pb-5 shadow-md ring-1 ring-[rgb(var(--border))] transition-all duration-500 ease-out group-hover:rotate-0 group-hover:shadow-lg sm:p-4 sm:pb-6 lg:max-w-[480px]">
+            <div className="aspect-[4/5] w-full overflow-hidden bg-[rgb(var(--border))]">
+              <img
+                src={PORTRAIT_URL}
+                alt="Samuel Dorkey — Freelance Software Developer"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover grayscale transition-all duration-500 ease-out group-hover:scale-[1.02] group-hover:grayscale-0"
+              />
             </div>
 
-            <div className="my-12">
-              <span className="font-mono text-xs uppercase tracking-wider text-[#FF5733] mb-2 block">
-                Core Competency
-              </span>
-              <h3 className="font-heading font-semibold text-xl lg:text-2xl mb-3">
-                {features[0].title}
-              </h3>
-              <p className="text-zinc-400 leading-relaxed text-sm">
-                {features[0].description}
+            <div className="pt-4 sm:pt-5">
+              <p className="font-heading text-lg font-semibold leading-tight text-[rgb(var(--foreground))] sm:text-xl">
+                Samuel Dorkey
+              </p>
+              <p className="mt-1 font-body text-xs text-[rgb(var(--muted))] sm:text-sm">
+                Freelance Software Developer
               </p>
             </div>
-
-            {/* Visual Mini Diagram Widget */}
-            <div className="p-4 rounded-xl bg-black/60 border border-white/5 font-mono text-[11px] text-zinc-400 space-y-2">
-              <div className="flex items-center justify-between text-zinc-300 border-b border-white/5 pb-2">
-                <span className="flex items-center gap-1.5">
-                  <Cpu className="w-3.5 h-3.5 text-[#FF5733]" /> API Layer
-                </span>
-                <span className="text-emerald-400">REST / GraphQL</span>
-              </div>
-              <div className="flex items-center justify-between text-zinc-300">
-                <span className="flex items-center gap-1.5">
-                  <Database className="w-3.5 h-3.5 text-[#FF5733]" /> Database
-                </span>
-                <span className="text-zinc-400">PostgreSQL / Supabase</span>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Feature 2 */}
-          <motion.div
-            variants={fadeUp(0.3)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="bg-[#0e0e0d] border border-white/5 hover:border-white/15 transition-all duration-500 rounded-3xl p-8 flex flex-col justify-between gap-6 group relative"
-          >
-            <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-[#FF5733] group-hover:scale-110 transition-all duration-300">
-              <Rocket className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h3 className="font-heading font-semibold text-lg lg:text-xl mb-2">
-                {features[1].title}
-              </h3>
-              <p className="text-zinc-400 leading-relaxed text-sm">
-                {features[1].description}
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Feature 3 */}
-          <motion.div
-            variants={fadeUp(0.4)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="bg-[#0e0e0d] border border-white/5 hover:border-white/15 transition-all duration-500 rounded-3xl p-8 flex flex-col justify-between gap-6 group relative"
-          >
-            <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-[#FF5733] group-hover:scale-110 transition-all duration-300">
-              <ShieldCheck className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h3 className="font-heading font-semibold text-lg lg:text-xl mb-2">
-                {features[2].title}
-              </h3>
-              <p className="text-zinc-400 leading-relaxed text-sm">
-                {features[2].description}
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Feature 4 (Wide Card) */}
-          <motion.div
-            variants={fadeUp(0.5)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="sm:col-span-2 bg-[#0e0e0d] border border-white/5 hover:border-white/15 transition-all duration-500 rounded-3xl p-8 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10 group"
-          >
-            <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center group-hover:bg-[#FF5733] group-hover:scale-110 transition-all duration-300 shrink-0">
-              <Globe className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h3 className="font-heading font-semibold text-lg lg:text-xl mb-2">
-                {features[3].title}
-              </h3>
-              <p className="text-zinc-400 leading-relaxed text-sm max-w-2xl">
-                {features[3].description}
-              </p>
-            </div>
-          </motion.div>
+          </div>
         </div>
-        
+
+        {/* Right: Editorial content & Contact pill */}
+        <div className="flex flex-col items-start gap-5 lg:col-span-7">
+          <span className="font-body text-xs uppercase tracking-[0.2em] text-[rgb(var(--muted))]">
+            (ABOUT ME)
+          </span>
+
+          <h2
+            id="about-heading"
+            className="font-heading text-2xl font-semibold leading-snug text-[rgb(var(--foreground))] sm:text-3xl lg:text-4xl"
+          >
+            I believe good software feels obvious. My job is to do the hard
+            engineering so your users don&apos;t have to.
+          </h2>
+
+          <p className="font-body max-w-2xl text-base leading-relaxed text-[rgb(var(--muted))] sm:text-lg">
+            I build fast, thoughtful web applications and interfaces from the
+            ground up. I work best with teams and founders who care about craft,
+            ship steadily, and value clean architecture that scales without
+            unnecessary complexity.
+          </p>
+
+          <div className="mt-1 flex flex-wrap gap-2.5">
+            {skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-[rgb(var(--border))] bg-white/80 px-3.5 py-1.5 font-body text-xs font-medium text-[rgb(var(--foreground))]/80 sm:text-sm"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+
+          <a
+            href="#contact"
+            className="mt-3 inline-flex items-center gap-2 rounded-full bg-[rgb(var(--foreground))] px-6 py-3 font-body text-sm font-medium text-[rgb(var(--background))] transition-transform duration-300 ease-out hover:-translate-y-0.5 hover:opacity-90"
+          >
+            <span>Get in touch</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </div>
     </section>
   );
-};
+}
 
-export default memo(About);
+export default memo(AboutMe);
