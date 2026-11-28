@@ -59,8 +59,8 @@
 }
 
 .cursor-dot.is-hovering {
-  width: 35px;
-  height: 35px;
+  width: 70px;
+  height: 70px;
   background: rgb(var(--accent));
   mix-blend-mode: difference;
 }

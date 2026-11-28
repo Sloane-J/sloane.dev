@@ -2,14 +2,13 @@
 
 import { motion } from "framer-motion";
 import {
-  ArrowUp,
   ArrowUpRight,
   Github,
   Linkedin,
   Mail,
   Twitter,
 } from "lucide-react";
-import { memo, useState } from "react";
+import { memo } from "react";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/Sloane-J", label: "GitHub" },
@@ -29,17 +28,6 @@ const quickLinks = [
   { name: "Get a quote", href: "/quote", num: "04" },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.05,
-      delayChildren: 0.02,
-    },
-  },
-};
-
 const itemVariants = {
   hidden: { opacity: 0, y: 12 },
   visible: {
@@ -50,132 +38,90 @@ const itemVariants = {
 };
 
 function Footer() {
-  const [hoveredSocial, setHoveredSocial] = useState<number | null>(null);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <footer className="bg-[#080807] text-white min-h-[80vh] lg:min-h-[85vh] flex flex-col justify-between overflow-hidden relative border-t border-white/5 pt-6 sm:pt-8 lg:pt-10">
-      {/* Subtle Background Grid Texture */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none" />
+    <footer className="bg-[#080807] text-white flex flex-col justify-between overflow-hidden relative border-t border-white/10 pt-10 lg:pt-14">
+      <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10 relative z-10 flex flex-col gap-10 lg:gap-12">
+        {/* Top Row */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between border-b border-white/10 pb-8 gap-6">
+          <h2 className="font-heading font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-tight text-white max-w-2xl">
+            Let's build your next{" "}
+            <span className="text-[rgb(var(--accent))]">big idea.</span>
+          </h2>
 
-      {/* Main Content Area */}
-      <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-10 relative z-10 flex flex-col justify-between flex-1 gap-6 lg:gap-8">
-        
-        {/* Top Header & CTA Row */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between border-b border-white/10 pb-5 lg:pb-6 gap-4 lg:gap-6"
-        >
-          <motion.div variants={itemVariants} className="max-w-2xl">
-            <h2 className="font-heading font-normal text-2xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-tight text-white">
-              Let's build your next <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5733] via-[#ff785a] to-[#FF5733]">
-                big idea.
-              </span>
-            </h2>
-          </motion.div>
+          <a
+            href="/quote"
+            className="inline-flex items-center justify-center gap-2 bg-[rgb(var(--accent))] hover:opacity-90 text-white font-mono text-xs uppercase tracking-widest font-semibold px-6 py-3.5 rounded-full transition-opacity w-fit"
+          >
+            <span>Start a Project</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+        </div>
 
-          <motion.div variants={itemVariants} className="flex-shrink-0">
-            <a
-              href="/quote"
-              className="group relative inline-flex items-center gap-2.5 bg-[#FF5733] text-white font-mono text-[11px] uppercase tracking-widest px-6 py-3 rounded-full overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,87,51,0.35)]"
-            >
-              <span className="relative z-10 font-bold">Start a Project</span>
-              <ArrowUpRight className="relative z-10 w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-              <span className="absolute inset-0 bg-white transition-transform duration-300 ease-out translate-y-full group-hover:translate-y-0 opacity-10" />
-            </a>
-          </motion.div>
-        </motion.div>
+        {/* Navigation & Connect */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-5 flex flex-col gap-2">
+            <h3 className="font-heading font-bold text-xl tracking-tight text-white">
+              Sloane Dev.
+            </h3>
+            <p className="font-body text-sm text-zinc-400 leading-relaxed max-w-xs">
+              Marketing websites that drive growth, web apps, and digital
+              platforms crafted with modern engineering.
+            </p>
+          </div>
 
-        {/* Navigation & Social Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 py-2"
-        >
-          {/* Brand Bio */}
-          <motion.div variants={itemVariants} className="lg:col-span-5 flex flex-col justify-between gap-3">
-            <div>
-              <h3 className="font-heading font-bold text-lg sm:text-xl tracking-tight mb-1 text-white">
-                Sloane Dev.
-              </h3>
-              <p className="font-body text-xs text-zinc-400 leading-relaxed max-w-xs">
-                Marketing websites that drive growth, web apps, and digital platforms crafted with modern engineering.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Compact Links */}
-          <motion.div variants={itemVariants} className="lg:col-span-3">
-            <h4 className="font-mono text-[10px] tracking-widest uppercase text-zinc-500 mb-2 font-medium">
+          <div className="lg:col-span-3">
+            <h4 className="font-mono text-[11px] tracking-widest uppercase text-zinc-500 mb-3">
               Navigation
             </h4>
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-col gap-2">
               {quickLinks.map((link) => (
                 <li key={link.num}>
                   <a
                     href={link.href}
-                    className="group inline-flex items-center gap-2.5 text-zinc-300 hover:text-white transition-colors text-xs font-medium"
+                    className="group inline-flex items-center gap-2.5 text-sm text-zinc-300 hover:text-[rgb(var(--accent))] transition-colors"
                   >
-                    <span className="font-mono text-[10px] text-zinc-600 group-hover:text-[#FF5733] transition-colors">
+                    <span className="font-mono text-xs text-zinc-500">
                       {link.num}
                     </span>
-                    <span className="relative">
-                      {link.name}
-                      <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#FF5733] transition-all duration-300 group-hover:w-full" />
-                    </span>
+                    <span>{link.name}</span>
                   </a>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Social Icons */}
-          <motion.div variants={itemVariants} className="lg:col-span-4">
-            <h4 className="font-mono text-[10px] tracking-widest uppercase text-zinc-500 mb-2 font-medium">
+          <div className="lg:col-span-4">
+            <h4 className="font-mono text-[11px] tracking-widest uppercase text-zinc-500 mb-3">
               Connect
             </h4>
-            <div className="grid grid-cols-2 gap-2">
-              {socialLinks.map((social, i) => (
+            <div className="grid grid-cols-2 gap-2.5">
+              {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onMouseEnter={() => setHoveredSocial(i)}
-                  onMouseLeave={() => setHoveredSocial(null)}
-                  className="group flex items-center justify-between p-2 rounded-md bg-zinc-900/40 border border-white/5 hover:border-[#FF5733]/40 hover:bg-zinc-900 transition-all duration-300"
+                  className="group flex items-center justify-between px-3 py-2.5 rounded-xl bg-zinc-900/60 hover:border-[rgb(var(--accent))]/50 transition-colors"
                 >
-                  <div className="flex items-center gap-2">
-                    <social.icon
-                      className={`w-3.5 h-3.5 transition-colors duration-300 ${
-                        hoveredSocial === i ? "text-[#FF5733]" : "text-zinc-400"
-                      }`}
-                    />
-                    <span className="font-mono text-[11px] text-zinc-300 group-hover:text-white transition-colors">
-                      {social.label}
-                    </span>
-                  </div>
-                  <ArrowUpRight className="w-3 h-3 text-zinc-600 group-hover:text-[#FF5733] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+                  <span className="inline-flex items-center gap-2 font-mono text-xs text-zinc-300 group-hover:text-white transition-colors">
+                    <social.icon className="w-3.5 h-3.5 text-zinc-400 group-hover:text-[rgb(var(--accent))] transition-colors" />
+                    {social.label}
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-[rgb(var(--accent))] transition-colors" />
                 </a>
               ))}
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        {/* Copyright & Action Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-2 pt-4 border-t border-white/10 relative z-20">
-          <p className="font-mono text-[10px] text-zinc-500 tracking-wide text-center sm:text-left">
+        {/* Copyright */}
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-2 pt-4 border-t border-white/10">
+          <p className="font-mono text-xs text-zinc-500">
             © {new Date().getFullYear()}{" "}
-            <a href="/" className="text-zinc-300 hover:text-[#FF5733] transition-colors">
+            <a
+              href="/"
+              className="text-zinc-300 hover:text-[rgb(var(--accent))] transition-colors"
+            >
               Sloane Dev.
             </a>{" "}
             All rights reserved.

@@ -4,9 +4,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { memo, useEffect, useState } from "react";
 
 const navItems = [
-  { name: "Work", href: "#work" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Work", href: "/case-studies" },
+  { name: "About", href: "/#about" },
+  { name: "Contact", href: "/#contact" },
+  { name: "Quote", href: "/quote" },
 ];
 
 function TopNav() {
@@ -32,9 +33,19 @@ function TopNav() {
     href: string
   ) => {
     setIsMenuOpen(false);
-    if (href.startsWith("#")) {
-      e.preventDefault();
-      document.getElementById(href.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    const hashIndex = href.indexOf("#");
+    if (hashIndex === -1) return;
+
+    const targetPath = href.slice(0, hashIndex) || "/";
+    const id = href.slice(hashIndex + 1);
+    const currentPath = window.location.pathname;
+
+    if (currentPath === targetPath || (targetPath === "/" && currentPath === "")) {
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
 
@@ -58,7 +69,7 @@ function TopNav() {
               <a
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="hover:text-[rgb(163,230,53)] transition-colors"
+                className="hover:text-[rgb(var(--accent))] transition-colors"
               >
                 {item.name}
               </a>
@@ -114,7 +125,7 @@ function TopNav() {
                     key={item.name}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className="font-heading font-bold text-3xl uppercase tracking-wide text-black hover:text-[rgb(163,230,53)] transition-colors"
+                    className="font-heading font-bold text-3xl uppercase tracking-wide text-black hover:text-[rgb(var(--accent))] transition-colors"
                   >
                     {item.name}
                   </a>
@@ -127,7 +138,7 @@ function TopNav() {
                     Region
                   </span>
                   <span className="font-mono font-bold text-xs uppercase text-black/70">
-                    GMT+0 · Ho, GH
+                    GMT+0 · Accra, GH
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
@@ -135,7 +146,7 @@ function TopNav() {
                     Status
                   </span>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[rgb(163,230,53)]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[rgb(var(--accent))]" />
                     <span className="font-mono font-bold text-xs uppercase text-black/70">
                       Available
                     </span>

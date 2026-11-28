@@ -61,34 +61,34 @@ function CaseStudies() {
   }, [activeFilter]);
 
   return (
-    <section className="min-h-screen bg-[#E8E8E3] pt-[76px] pb-20 sm:pb-28 px-6 lg:px-10">
+    <section className="min-h-screen bg-[rgb(var(--background))] text-[rgb(var(--foreground))] pt-[76px] pb-20 sm:pb-28 px-6 lg:px-10">
       <div className="max-w-7xl mx-auto w-full">
         {/* Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#0D0D0C]/20 pb-6 sm:pb-8 pt-10 sm:pt-14 mb-10 sm:mb-16 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 sm:pb-8 pt-10 sm:pt-14 mb-10 sm:mb-16 gap-4">
           <div>
-            <span className="font-mono text-xs tracking-[0.2em] uppercase text-[#3D3A34] font-semibold block mb-3">
+            <span className="font-mono text-xs tracking-[0.2em] uppercase text-[rgb(var(--accent))] font-semibold block mb-3">
               // Selected Works
             </span>
-            <h1 className="font-heading font-normal text-4xl sm:text-6xl lg:text-7xl text-[#0D0D0C] leading-[1.02] tracking-tight">
+            <h1 className="font-heading font-normal text-4xl sm:text-6xl lg:text-7xl text-[rgb(var(--foreground))] leading-[1.02] tracking-tight">
               Success stories
             </h1>
           </div>
-          <p className="font-mono text-xs tracking-widest text-[#3D3A34] font-semibold uppercase">
+          <p className="font-mono text-xs tracking-widest text-[rgb(var(--muted))] font-semibold uppercase">
             ({filtered.length} {filtered.length === 1 ? "Case" : "Cases"})
           </p>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
-          {/* Sidebar Filter */}
+          {/* Sidebar Filter — floats on hover */}
           <div className="lg:w-60 flex-shrink-0">
             <div className="flex items-center gap-2 mb-4 lg:mb-6">
-              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-[#3D3A34] font-semibold">
+              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-[rgb(var(--muted))] font-semibold">
                 Filter by category
               </span>
             </div>
 
             <div
-              className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0"
+              className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0 transition-transform duration-300 ease-out hover:-translate-y-1"
               role="tablist"
               aria-label="Filter case studies by category"
             >
@@ -101,14 +101,16 @@ function CaseStudies() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(cat)}
-                    className={`relative text-left font-mono text-xs tracking-wider uppercase px-3 py-2 rounded transition-colors duration-200 whitespace-nowrap ${
-                      isActive ? "text-white font-medium" : "text-[#1A1918] hover:text-[#0D0D0C] font-semibold"
+                    className={`relative text-left font-mono text-xs tracking-wider uppercase px-3 py-2 rounded-xs transition-all duration-200 whitespace-nowrap hover:translate-x-1 ${
+                      isActive
+                        ? "text-[rgb(var(--background))] font-medium"
+                        : "text-[rgb(var(--foreground))]/75 hover:text-[rgb(var(--foreground))] font-semibold"
                     }`}
                   >
                     {isActive && (
                       <motion.div
                         layoutId="activeFilterPill"
-                        className="absolute inset-0 bg-[#0D0D0C] rounded"
+                        className="absolute inset-0 bg-[rgb(var(--foreground))] rounded-xs"
                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
                       />
                     )}
@@ -139,7 +141,7 @@ function CaseStudies() {
                   className="group flex flex-col"
                 >
                   {/* Flat Image Container */}
-                  <div className="relative w-full aspect-[3/4] overflow-hidden bg-[#0D0D0C]/5 mb-5">
+                  <div className="relative w-full aspect-[3/4] overflow-hidden bg-[rgb(var(--foreground))]/5 mb-5 rounded-xs">
                     <img
                       src={project.image}
                       alt={project.title}
@@ -147,12 +149,12 @@ function CaseStudies() {
                       loading="lazy"
                       onError={(e) => {
                         e.currentTarget.src =
-                          "https://placehold.co/600x800/E8E8E3/3D3A34?text=" +
+                          "https://placehold.co/600x800/fafaf9/57534e?text=" +
                           encodeURIComponent(project.title);
                       }}
                     />
-                    
-                    <div className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-[#0D0D0C] text-white opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-0 -translate-x-2">
+
+                    <div className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center bg-[rgb(var(--foreground))] text-[rgb(var(--background))] opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:translate-x-0 -translate-x-2 rounded-xs">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>
@@ -160,24 +162,24 @@ function CaseStudies() {
                   {/* Meta Information Layout */}
                   <div className="flex flex-col flex-1">
                     <div className="flex items-baseline justify-between mb-2">
-                      <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[#0D0D0C] group-hover:text-[#D93D1A] transition-colors duration-200 flex items-center gap-2">
+                      <h3 className="font-heading font-semibold text-xl sm:text-2xl text-[rgb(var(--foreground))] group-hover:text-[rgb(var(--accent))] transition-colors duration-200 flex items-center gap-2">
                         {project.title}
                       </h3>
-                      <span className="font-mono text-xs text-[#2A2824] font-semibold">
+                      <span className="font-mono text-xs text-[rgb(var(--muted))] font-semibold">
                         0{i + 1}
                       </span>
                     </div>
 
-                    <p className="font-body text-sm text-[#1A1918] font-normal leading-relaxed mb-4">
+                    <p className="font-body text-sm text-[rgb(var(--foreground))]/80 font-normal leading-relaxed mb-4">
                       {project.description}
                     </p>
 
                     {/* Minimal Inline Tags */}
-                    <div className="flex flex-wrap gap-1.5 mt-auto pt-2 border-t border-[#0D0D0C]/15">
+                    <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-[10px] tracking-wider uppercase text-[#2A2824] font-semibold"
+                          className="font-mono text-[10px] tracking-wider uppercase text-[rgb(var(--muted))] font-semibold"
                         >
                           #{tag.toLowerCase().replace(/\s+/g, "-")}
                         </span>
