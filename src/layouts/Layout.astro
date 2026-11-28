@@ -16,8 +16,8 @@ const siteName = "Sloane Dev";
 const twitterHandle = "@sloanejnr";
 
 const {
-  title = "Sloane Dev | Production-Ready Web Applications & Custom Software",
-  description = "Sloane Dev builds production-ready websites, storefronts, POS systems, admin dashboards, and internal tools for growing businesses. Custom web applications by Samuel Dorkey.",
+  title = "Sloane Dev | Full-Stack Developer & Software Builder",
+  description = "Sloane Dev is the portfolio of Samuel Dorkey, a full-stack developer building web, desktop, and mobile applications.",
   ogImage = `${siteUrl}/og-image.jpg`,
   canonical = new URL(Astro.url.pathname, siteUrl).toString(),
   type = "website",
@@ -25,18 +25,13 @@ const {
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Sloane Dev",
+  "@type": "Person",
+  name: "Samuel Dorkey",
+  alternateName: "Sloane Dev",
   url: siteUrl,
-  logo: `${siteUrl}/images/samuel-dorkey-logo.png`,
   image: ogImage,
   description: description,
-  founder: {
-    "@type": "Person",
-    name: "Samuel Dorkey",
-    jobTitle: "Founder & Lead Developer",
-    url: "https://samuel-dorkey.vercel.app/",
-  },
+  jobTitle: "Full-Stack Developer",
   sameAs: [
     "https://github.com/Sloane-J",
     "https://www.linkedin.com/in/samueldorkey9a88901bb/",
@@ -45,16 +40,10 @@ const structuredData = {
   ],
   knowsAbout: [
     "Web Application Development",
-    "Custom Software Development",
-    "Point of Sale Systems",
-    "Admin Dashboards",
-    "E-commerce Development",
+    "Mobile App Development",
+    "Desktop App Development",
     "Full Stack Development",
   ],
-  areaServed: {
-    "@type": "Country",
-    name: "Ghana",
-  },
 };
 
 import "@fontsource/inter/500.css";
@@ -69,11 +58,10 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/700.css";
 import "@fontsource-variable/roboto-flex";
-
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <!-- Core Meta -->
     <meta charset="UTF-8" />
@@ -85,7 +73,7 @@ import "@fontsource-variable/roboto-flex";
     <meta name="description" content={description} />
     <meta name="author" content="Samuel Dorkey" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="theme-color" content="#080807" />
+    <meta name="theme-color" content="#fafaf9" />
     <link rel="canonical" href={canonical} />
 
     <!-- Open Graph -->
@@ -98,7 +86,7 @@ import "@fontsource-variable/roboto-flex";
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:alt" content="Sloane Dev — Production-Ready Web Applications" />
+    <meta property="og:image:alt" content="Sloane Dev — Full-Stack Developer Portfolio" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
@@ -108,7 +96,7 @@ import "@fontsource-variable/roboto-flex";
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Sloane Dev — Custom Web Applications & Software" />
+    <meta name="twitter:image:alt" content="Sloane Dev — Full-Stack Developer Portfolio" />
 
     <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -116,7 +104,7 @@ import "@fontsource-variable/roboto-flex";
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Structured Data: Organization -->
+    <!-- Structured Data: Person -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
 
     <!-- Structured Data: WebSite -->
@@ -145,23 +133,23 @@ import "@fontsource-variable/roboto-flex";
     <script is:inline>
     let originalTitle = document.title;
     let dotInterval = null;
-    
+
     function startDotAnimation() {
       let dots = 1;
-      document.title = "Lock in" + ".".repeat(dots); // fires instantly, no wait
+      document.title = "Lock in" + ".".repeat(dots);
       dotInterval = setInterval(() => {
         dots = (dots % 3) + 1;
         document.title = "Lock in" + ".".repeat(dots);
       }, 500);
     }
-    
+
     function stopDotAnimation() {
       if (dotInterval) {
         clearInterval(dotInterval);
         dotInterval = null;
       }
     }
-    
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         originalTitle = document.title;
@@ -171,14 +159,14 @@ import "@fontsource-variable/roboto-flex";
         document.title = originalTitle;
       }
     });
-    
+
     document.addEventListener("astro:page-load", () => {
       if (!document.hidden) originalTitle = document.title;
     });
     </script>
   </head>
 
-  <body class="min-h-screen bg-[#080807] text-white antialiased">
+  <body class="min-h-screen bg-[rgb(250,250,249)] text-[rgb(23,23,23)] antialiased">
     <slot />
     <LenisScroll />
   </body>

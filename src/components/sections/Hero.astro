@@ -1,166 +1,47 @@
 ---
-import HeroBackground from "../ui/HeroBackground";
+import AnimatedName from "../ui/AnimatedName";
+import CustomCursor from "../ui/CustomCursor";
+import TopNav from "../navigation/TopNav";
 ---
 
 <section
   id="home"
   aria-labelledby="hero-heading"
-  class="relative pt-[76px] min-h-[100dvh] flex flex-col overflow-hidden"
+  class="relative min-h-[100dvh] flex flex-col overflow-hidden bg-[rgb(250,250,249)]"
 >
-  <!-- Decorative background, mounts independently, never blocks text -->
-  <HeroBackground client:only="react" />
+  <CustomCursor client:load />
 
-  <!-- Centered hero content -->
+  <!-- Full-bleed background photo (person, white backdrop) -->
   <div
-    class="relative z-10 flex-1 flex flex-col items-center justify-center text-center mx-6 lg:mx-10 px-4"
+    class="absolute inset-0 z-0"
+    style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center top;"
   >
-    <!-- Badge -->
-    <div class="hero-fade mb-6 lg:mb-8" style="animation-delay: 0ms;">
-      <span
-        class="inline-flex items-center gap-2 font-mono uppercase text-xs sm:text-sm text-zinc-300 border border-white/15 bg-zinc-900/40 backdrop-blur-md rounded-full px-4 py-2"
-      >
-        For B2B tech brands + Built for Clarity + Credibility + Conversion
-    </div>
+    <!-- Light scrim so text stays legible over the photo -->
+    <div class="absolute inset-0 bg-white/10"></div>
+  </div>
 
-    <!-- Headline -->
+  <!-- Nav: flat desktop row / two-pill mobile with dropdown -->
+  <TopNav client:load />
+
+  <!-- Name block: off-center right, upper area -->
+  <div class="relative z-10 flex-1 flex flex-col justify-start items-end pr-6 sm:pr-12 lg:pr-20 pt-10 sm:pt-16 lg:pt-20">
     <h1
       id="hero-heading"
-      class="hero-fade font-heading font-normal text-[clamp(2.4rem,6vw,4.8rem)] leading-[1.05] text-white tracking-tight max-w-4xl"
-      style="animation-delay: 80ms;"
+      class="font-heading font-bold text-black text-[clamp(3rem,10vw,8rem)] leading-[0.9] tracking-tight text-right"
     >
-      We build the systems your product promises,
-      <br class="hidden sm:block" />
-      <span class="text-[#FF5733]">but can't yet deliver.</span>
+      <AnimatedName name="Sloane" client:load />
     </h1>
-
-    <!-- Short copy -->
-    <p
-      class="hero-fade font-body text-sm sm:text-base lg:text-lg text-zinc-300 leading-relaxed max-w-xl mt-6 lg:mt-8"
-      style="animation-delay: 160ms;"
-    >
-      People first software, built to last — from internal tools to customer
-      platforms.
+    <p class="font-body text-sm sm:text-base text-black/70 mt-3 sm:mt-4 text-right max-w-xs">
+      Full-stack developer building production-grade software.
     </p>
-
-    <!-- CTA row -->
-    <div
-      class="hero-fade flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-8 lg:mt-10 w-full max-w-md sm:max-w-none"
-      style="animation-delay: 240ms;"
-    >
-      <!-- Primary Pill: Get a Quote -->
-      <a
-        href="/quote"
-        class="group relative inline-flex items-center justify-between gap-4 sm:gap-6 bg-white hover:bg-zinc-100 text-[#0D0D0C] font-body font-bold text-sm sm:text-base tracking-wide pl-6 sm:pl-7 pr-2 py-2 sm:py-2.5 rounded-full w-full sm:w-auto shadow-xl shadow-black/20 hover:shadow-2xl hover:shadow-[#FF5733]/10 transition-all duration-300 border border-white/80 active:scale-[0.98]"
-      >
-        <span class="whitespace-nowrap">Get a quote</span>
-        <span
-          class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center bg-[#FF5733] group-hover:bg-[#ff451d] text-white rounded-full transition-all duration-300 group-hover:scale-105 shrink-0 shadow-md shadow-[#FF5733]/30"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            class="sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          >
-            <path d="M7 17L17 7M17 7H7M17 7V17" />
-          </svg>
-        </span>
-      </a>
-
-      <!-- Secondary Pill: Intro Call -->
-      <!-- Secondary Pill: Strategy Call -->
-      <a
-        href="#contact"
-        class="group relative inline-flex items-center justify-between gap-4 sm:gap-6 bg-zinc-900/40 hover:bg-zinc-800/60 backdrop-blur-md border border-white/15 hover:border-white/40 text-zinc-200 hover:text-white font-body font-semibold text-sm sm:text-base tracking-wide pl-6 sm:pl-7 pr-2 py-2 sm:py-2.5 rounded-full w-full sm:w-auto shadow-lg shadow-black/30 transition-all duration-300 active:scale-[0.98]"
-      >
-        <span class="whitespace-nowrap">Schedule an intro call</span>
-        <span
-          class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center border border-white/15 group-hover:border-[#FF5733] group-hover:bg-[#FF5733] text-zinc-200 group-hover:text-white rounded-full transition-all duration-300 group-hover:scale-105 shrink-0"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            class="sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </span>
-      </a>
-    </div>
   </div>
 
-  <!-- Bottom strip: corner copy + work link -->
-  <div
-    class="hero-fade relative z-10 mx-6 lg:mx-10 pb-6 lg:pb-10"
-    style="animation-delay: 320ms;"
-  >
-    <div
-      class="border-t border-white/10 pt-5 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4"
-    >
-      <p class="font-body text-xs sm:text-sm text-zinc-400 leading-relaxed text-left max-w-md">
-        We do more than write code — we solve real problems. Every application
-        we create is driven by the people using it.
-      </p>
-
-      <a
-        href="/case-studies"
-        class="group inline-flex items-center gap-2 font-body text-xs sm:text-sm font-semibold text-zinc-300 hover:text-white transition-colors flex-shrink-0"
-      >
-        View our work
-        <span
-          class="w-7 h-7 flex items-center justify-center rounded-full border border-white/15 group-hover:border-[#FF5733] group-hover:bg-[#FF5733] text-[#FF5733] group-hover:text-white transition-all duration-300"
-        >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M7 17L17 7M17 7H7M17 7V17" />
-          </svg>
-        </span>
-      </a>
-    </div>
+  <!-- Bottom strip: what I do -->
+  <div class="relative z-10 px-6 lg:px-10 pb-8 lg:pb-12">
+    <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 font-body text-xs sm:text-sm font-medium text-black/80">
+      <li>Mobile apps</li>
+      <li>Desktop apps</li>
+      <li>Web apps</li>
+    </ul>
   </div>
 </section>
-
-<style>
-  .hero-fade {
-    opacity: 0;
-    transform: translateY(16px);
-    animation: heroFadeUp 0.5s ease-out forwards;
-  }
-
-  @keyframes heroFadeUp {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-fade {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
-  }
-</style>
