@@ -231,7 +231,7 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
       onClick={handleClick}
       onFocus={() => onActivate(project.id)}
       onBlur={() => onActivate(null)}
-      className="relative block h-full w-full max-w-[645px]"
+      className="relative block h-full w-full max-w-[548px]"
       style={{
         zIndex: active ? 20 : 1,
         transform: active ? "scale(1.03)" : "scale(1)",
@@ -241,7 +241,8 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
     >
       {/* Card: no border */}
       <div className="relative flex h-full w-full flex-col overflow-hidden rounded-xs bg-inherit">
-        {/* Image wrapper: 629x427 on desktop. Holds the clipped image AND the
+        {/* Image wrapper: 532x361 on desktop (548px card minus 8px inset each side),
+            same 629:427 proportions as before. Holds the clipped image AND the
             selection frame, so the frame hugs the image only. */}
         <div className="relative m-2 aspect-[629/427] shrink-0">
           {/* Clipped layer: image, shade and badge */}
@@ -249,7 +250,7 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
             <img
               src={project.image.desktop}
               srcSet={`${project.image.mobile} 960w, ${project.image.desktop} 1560w`}
-              sizes="(max-width: 639px) 100vw, 629px"
+              sizes="(max-width: 639px) 100vw, 532px"
               width={629}
               height={427}
               alt={`${project.title} screenshot`}
@@ -332,7 +333,7 @@ function Projects() {
     >
       <style>{`@keyframes projects-spin { to { transform: rotate(360deg); } }`}</style>
 
-      <div className="mx-auto w-full max-w-[1322px]">
+      <div className="mx-auto w-full max-w-[1128px]">
         <h2 className="font-heading mb-10 text-2xl font-semibold text-[rgb(var(--foreground))] sm:mb-14 sm:text-3xl lg:text-4xl">
           Selected Works
         </h2>

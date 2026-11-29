@@ -16,6 +16,11 @@
     }
   }
 
+  @theme inline {
+    --color-accent: rgb(var(--accent));
+    --color-accent-foreground: rgb(var(--accent-foreground));
+  }
+
   :root {
     --un-bg-opacity: 1;
     --un-text-opacity: 1;
@@ -48,6 +53,10 @@
     font-family: var(--font-body);
     font-feature-settings: "rlig" 1, "calt" 1;
     position: relative;
+  }
+
+  body.crop-cursor-active .cursor-dot {
+    visibility: hidden;
   }
 
   h1, h2, h3, h4, h5, h6,

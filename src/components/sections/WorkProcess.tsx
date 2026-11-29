@@ -402,7 +402,7 @@ function WorkProcess() {
       aria-labelledby="process-title"
       className="
         relative bg-[rgb(var(--background))]
-        px-6 py-20 sm:py-28 lg:px-10
+        gutter py-20 sm:py-28
       "
     >
       <div className="mx-auto w-full max-w-[1316px]">

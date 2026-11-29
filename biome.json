@@ -2,8 +2,14 @@
   "$schema": "https://biomejs.dev/schemas/2.5.1/schema.json",
 
   "formatter": {
-    "enabled": false
+    "enabled": true
   },
+
+  "css": {
+     "parser": {
+       "tailwindDirectives": true
+     }
+   },
 
   "assist": {
     "enabled": true,
