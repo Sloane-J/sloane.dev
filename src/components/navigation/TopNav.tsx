@@ -10,6 +10,10 @@ const navItems = [
   { name: "Quote", href: "/quote" },
 ];
 
+// Shared by the brand and the nav links so they always match
+const navText =
+  "font-heading font-bold text-sm sm:text-base tracking-wide uppercase text-black";
+
 function TopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -50,26 +54,26 @@ function TopNav() {
   };
 
   const pillBase =
-    "inline-flex items-center rounded-full bg-white px-4 py-2 font-bold text-sm uppercase tracking-wide text-black shadow-sm transition-shadow";
+    "inline-flex items-center rounded-full bg-white px-4 py-2 font-heading font-bold text-sm uppercase tracking-wide text-black shadow-sm transition-shadow";
   // Thin ring while the menu is open so the white pills stay visible on the white panel
   const pillOpen = isMenuOpen ? " ring-1 ring-black/10" : "";
 
   return (
-    <header className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-10 pt-6 lg:pt-8">
+    <header className="absolute top-0 left-0 right-0 z-50 flex items-center justify-between gutter pt-6 lg:pt-8">
       {/* Brand - desktop */}
-      <a href="/" className="hidden sm:inline font-heading font-bold text-sm sm:text-base tracking-tight uppercase text-black">
+      <a href="/" className={`hidden sm:inline ${navText}`}>
         sloane.dev
       </a>
 
       {/* Desktop nav links */}
       <nav aria-label="Primary" className="hidden sm:block">
-        <ul className="flex items-center gap-5 sm:gap-8 font-body text-xs sm:text-sm font-bold uppercase tracking-wide text-black">
+        <ul className="flex items-center gap-5 sm:gap-8">
           {navItems.map((item) => (
             <li key={item.name}>
               <a
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="hover:text-[rgb(var(--accent))] transition-colors"
+                className={`${navText} hover:text-[rgb(var(--accent))] transition-colors`}
               >
                 {item.name}
               </a>
@@ -80,7 +84,9 @@ function TopNav() {
 
       {/* Mobile: two pills - name + menu toggle (above the panel) */}
       <div className="relative z-10 flex sm:hidden items-center justify-between w-full gap-3">
-        <a href="/" className={`${pillBase}${pillOpen} font-heading`}>sloane.dev</a>
+        <a href="/" className={`${pillBase}${pillOpen}`}>
+          sloane.dev
+        </a>
 
         <button
           type="button"
@@ -88,7 +94,7 @@ function TopNav() {
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-nav-panel"
-          className={`${pillBase}${pillOpen} font-body`}
+          className={`${pillBase}${pillOpen}`}
         >
           {isMenuOpen ? "•Close" : "•Menu"}
         </button>

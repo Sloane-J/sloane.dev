@@ -28,6 +28,8 @@
 
     "@calcom/embed-react": "^1.5.3",
 
+    "@fontsource-variable/fraunces": "^5.3.0",
+
     "@fontsource-variable/roboto-flex": "^5.3.0",
 
     "@fontsource/inter": "^5.3.0",

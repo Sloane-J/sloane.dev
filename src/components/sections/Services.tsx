@@ -68,12 +68,15 @@ const DURATION = 500; // ms, opening
 const CLOSE_FACTOR = 0.8; // closing is slightly quicker so handoffs feel fluid
 const REDUCED_DURATION = 350; // ms, used when the OS requests reduced motion
 
-// Resting crop box (8px inset, bottom edge at 62.245% - 8px)
-const CLIP_REST = "inset(8px 8px calc(37.755% + 8px) 8px)";
+// Resting crop box (8px inset). The card is now 305/440 (was 305/490), so the
+// image box bottom edge is at 305/440 = 69.318% of the height -> 100% - 69.318% + ... :
+// image height = 305px, so the remaining bottom inset is (440 - 305) / 440 = 30.682%.
+const CLIP_REST = "inset(8px 8px calc(30.682% + 8px) 8px)";
 const CLIP_ACTIVE = "inset(0px 0px 0px 0px)";
 
 // Scaling the square resting image from the top covers the full card height
-const IMG_SCALE_ACTIVE = 1.75;
+// (440 / 289 is about 1.52, so 1.55 gives a small safety margin)
+const IMG_SCALE_ACTIVE = 1.55;
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -150,7 +153,7 @@ const ServiceCard = memo(({ service, active, onActivate }: ServiceCardProps) => 
 
   return (
     <div
-      className="relative w-full max-w-[305px] aspect-[305/490]"
+      className="relative w-full max-w-[305px] aspect-[305/440]"
       onPointerEnter={handlePointerEnter}
       onClick={handleClick}
     >
@@ -243,7 +246,7 @@ function Services() {
   return (
     <section
       id="services"
-      className="relative bg-[rgb(250,250,249)] pt-4 pb-20 sm:pt-6 sm:pb-28 px-6 lg:px-10"
+      className="relative bg-[rgb(250,250,249)] pt-4 pb-20 sm:pt-6 sm:pb-28 gutter"
     >
       <div className="max-w-[1316px] mx-auto w-full">
         <div className="mb-10 sm:mb-14 max-w-2xl">

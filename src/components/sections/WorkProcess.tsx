@@ -44,11 +44,7 @@ const steps: Step[] = [
     title: "Design",
     description:
       "Ideas become wireframes and clickable prototypes that get tested early, before any production code is written.",
-    examples: [
-      "Wireframes",
-      "Prototypes",
-      "Design system",
-    ],
+    examples: ["Wireframes", "Prototypes", "Design system"],
     image: "/process/design.webp",
   },
   {
@@ -56,11 +52,7 @@ const steps: Step[] = [
     title: "Build",
     description:
       "Production-grade code, built in small, reviewable increments with regular demos so you always see real progress.",
-    examples: [
-      "Frontend and backend",
-      "Payments and auth",
-      "Testing",
-    ],
+    examples: ["Frontend and backend", "Payments and auth", "Testing"],
     image: "/process/build.webp",
   },
   {
@@ -68,11 +60,7 @@ const steps: Step[] = [
     title: "Launch",
     description:
       "Deployment, monitoring and handover, followed by support and iteration once real users are on the product.",
-    examples: [
-      "Deployment",
-      "Analytics",
-      "Ongoing support",
-    ],
+    examples: ["Deployment", "Analytics", "Ongoing support"],
     image: "/process/launch.webp",
   },
 ];
@@ -84,6 +72,88 @@ const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const isDesktop = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(min-width: 768px)").matches;
+
+// Beeline shape: one big "loop-the-loop" (prolate trochoid) per line.
+// LOOP_R = forward advance per radian, LOOP_D = how far the loop swings out.
+// LOOP_D must be larger than LOOP_R, otherwise no loop forms.
+const LOOP_R = 20;
+const LOOP_D = 50;
+const LINE_WIDTH = 2.5;
+const DASH = "4 8";
+
+/**
+ * Builds a flight path from (x1, y1) to (x2, y2): a smooth S-curve with
+ * one big loop in the middle where the line swirls into itself and back out.
+ * Returns a dense polyline so the loop and arrow direction are exact.
+ */
+function buildBeePath(x1: number, y1: number, x2: number, y2: number) {
+  const pull = (y2 - y1) * 0.6;
+
+  const bezier = (t: number) => {
+    const u = 1 - t;
+    return {
+      x: u * u * u * x1 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x2,
+      y:
+        u * u * u * y1 +
+        3 * u * u * t * (y1 + pull) +
+        3 * u * t * t * (y2 - pull) +
+        t * t * t * y2,
+    };
+  };
+
+  // Sample the base curve and record cumulative length
+  const N = 240;
+  const pts: { x: number; y: number }[] = [];
+  const cum: number[] = [0];
+  for (let i = 0; i <= N; i++) {
+    const p = bezier(i / N);
+    pts.push(p);
+    if (i > 0) {
+      cum.push(cum[i - 1] + Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y));
+    }
+  }
+  const L = cum[N];
+
+  let idx = 0;
+  const at = (s: number) => {
+    const c = Math.max(0, Math.min(L, s));
+    while (idx < N - 1 && cum[idx + 1] < c) idx++;
+    while (idx > 0 && cum[idx] > c) idx--;
+    const a = pts[idx];
+    const b = pts[idx + 1];
+    const seg = cum[idx + 1] - cum[idx] || 1;
+    const f = (c - cum[idx]) / seg;
+    const tx = b.x - a.x;
+    const ty = b.y - a.y;
+    const tl = Math.hypot(tx, ty) || 1;
+    return { x: a.x + tx * f, y: a.y + ty * f, tx: tx / tl, ty: ty / tl };
+  };
+
+  // One loop, centered on the path. Skipped if the gap is too short to fit it.
+  const span = 2 * Math.PI * LOOP_R;
+  const loopStart = L > span + 60 ? L / 2 - span / 2 : null;
+
+  let d = "";
+  const step = 2;
+  for (let s = 0; s <= L + 0.001; s += step) {
+    const pos = at(s);
+    let x = pos.x;
+    let y = pos.y;
+
+    if (loopStart !== null && s >= loopStart && s <= loopStart + span) {
+      const theta = Math.PI + (s - loopStart) / LOOP_R;
+      const fwd = -LOOP_D * Math.sin(theta);
+      const lat = -LOOP_D * (1 + Math.cos(theta));
+      // Normal = tangent rotated 90 degrees
+      x += pos.tx * fwd + -pos.ty * lat;
+      y += pos.ty * fwd + pos.tx * lat;
+    }
+
+    d += `${s === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)} `;
+  }
+
+  return d.trim();
+}
 
 interface Geometry {
   w: number;
@@ -117,10 +187,10 @@ const StepCard = memo(
           className="
             flex w-full flex-col-reverse overflow-hidden
             rounded-xs bg-white
-            md:h-[310px] md:w-[48%] md:flex-row
+            md:h-[232px] md:w-[522px] md:max-w-full md:flex-row
           "
         >
-          {/* Left: label, title and description, spaced apart like the reference */}
+          {/* Left: text area, 25% longer than the image (290px vs 232px) */}
           <div
             className="
               flex min-w-0 flex-1 flex-col justify-between
@@ -149,7 +219,7 @@ const StepCard = memo(
             </div>
           </div>
 
-          {/* Right: square image with no padding or margin */}
+          {/* Right: square image, as tall as the card */}
           <div
             className="
               aspect-square w-full shrink-0 overflow-hidden
@@ -178,15 +248,15 @@ StepCard.displayName = "StepCard";
 function WorkProcess() {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const pathRefs = useRef<(SVGPathElement | null)[]>([]);
-  const dotRef = useRef<SVGCircleElement>(null);
+  const maskRefs = useRef<(SVGPathElement | null)[]>([]);
+  const arrowRefs = useRef<(SVGGElement | null)[]>([]);
 
   const lengths = useRef<number[]>([]);
   const geoRef = useRef<Geometry | null>(null);
 
   const [geo, setGeo] = useState<Geometry | null>(null);
 
-  // Measure the actual card positions and build the curves.
+  // Measure the actual card positions and build one beeline per gap.
   const measure = useCallback(() => {
     const container = containerRef.current;
 
@@ -197,9 +267,8 @@ function WorkProcess() {
     }
 
     const cr = container.getBoundingClientRect();
-
     const rects = steps.map((_, i) =>
-      cardRefs.current[i]?.getBoundingClientRect()
+      cardRefs.current[i]?.getBoundingClientRect(),
     );
 
     if (rects.some((r) => !r)) return;
@@ -210,40 +279,26 @@ function WorkProcess() {
     rects.forEach((rect, i) => {
       if (!rect) return;
 
-      centers.push(
-        (rect.top + rect.bottom) / 2 - cr.top
-      );
+      centers.push((rect.top + rect.bottom) / 2 - cr.top);
 
       const next = rects[i + 1];
       if (!next) return;
 
       const x1 = rect.left - cr.left + rect.width / 2;
       const y1 = rect.bottom - cr.top;
-
       const x2 = next.left - cr.left + next.width / 2;
       const y2 = next.top - cr.top;
 
-      const distance = (y2 - y1) * 0.6;
-
-      paths.push(
-        `M ${x1} ${y1} ` +
-          `C ${x1} ${y1 + distance}, ` +
-          `${x2} ${y2 - distance}, ${x2} ${y2}`
-      );
+      paths.push(buildBeePath(x1, y1, x2, y2));
     });
 
-    const next = {
-      w: cr.width,
-      h: cr.height,
-      paths,
-      centers,
-    };
-
+    const next = { w: cr.width, h: cr.height, paths, centers };
     geoRef.current = next;
     setGeo(next);
   }, []);
 
-  // Update the line directly from scroll position.
+  // Reveal each beeline as the middle of the screen travels between cards.
+  // The reveal is a mask, so the dashes light up one by one as the line reaches them.
   const update = useCallback(() => {
     const container = containerRef.current;
     const g = geoRef.current;
@@ -251,70 +306,59 @@ function WorkProcess() {
     if (!container || !g) return;
 
     const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     const middle =
-      window.innerHeight / 2 -
-      container.getBoundingClientRect().top;
-
-    let tip: { x: number; y: number } | null = null;
+      window.innerHeight / 2 - container.getBoundingClientRect().top;
 
     g.paths.forEach((_, i) => {
-      const path = pathRefs.current[i];
+      const mask = maskRefs.current[i];
+      const arrow = arrowRefs.current[i];
       const len = lengths.current[i];
 
-      if (!path || !len) return;
+      if (!mask || !len) return;
 
       const progress = reduce
         ? 1
-        : clamp(
-            (middle - g.centers[i]) /
-              (g.centers[i + 1] - g.centers[i])
-          );
+        : clamp((middle - g.centers[i]) / (g.centers[i + 1] - g.centers[i]));
 
-      path.style.strokeDashoffset = String(
-        len * (1 - progress)
+      mask.style.strokeDashoffset = String(len * (1 - progress));
+
+      if (!arrow) return;
+
+      if (progress <= 0) {
+        arrow.style.opacity = "0";
+        return;
+      }
+
+      // Arrow rides the tip, pointing along the direction of travel
+      const at = len * progress;
+      const a = mask.getPointAtLength(Math.max(0, at - 2));
+      const b = mask.getPointAtLength(Math.min(len, at + 2));
+      const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+      const tip = mask.getPointAtLength(at);
+
+      arrow.setAttribute(
+        "transform",
+        `translate(${tip.x.toFixed(1)} ${tip.y.toFixed(1)}) rotate(${angle.toFixed(1)})`,
       );
-
-      if (progress > 0 && progress < 1) {
-        const point = path.getPointAtLength(len * progress);
-
-        tip = {
-          x: point.x,
-          y: point.y,
-        };
-      }
+      arrow.style.opacity = "1";
     });
-
-    const dot = dotRef.current;
-
-    if (dot) {
-      if (tip) {
-        dot.setAttribute("cx", String(tip.x));
-        dot.setAttribute("cy", String(tip.y));
-        dot.style.opacity = "1";
-      } else {
-        dot.style.opacity = "0";
-      }
-    }
   }, []);
 
-  // Initialize SVG dash lengths after geometry changes.
-  // Uses useIsomorphicLayoutEffect so this never runs during
-  // Astro's server render, which is what triggered the warning.
+  // Measure the reveal paths after geometry changes.
   useIsomorphicLayoutEffect(() => {
     if (!geo) return;
 
     geo.paths.forEach((_, i) => {
-      const path = pathRefs.current[i];
-      if (!path) return;
+      const mask = maskRefs.current[i];
+      if (!mask) return;
 
-      const len = path.getTotalLength();
-
+      const len = mask.getTotalLength();
       lengths.current[i] = len;
-      path.style.strokeDasharray = String(len);
-      path.style.strokeDashoffset = String(len);
+      mask.style.strokeDasharray = String(len);
+      mask.style.strokeDashoffset = String(len);
     });
 
     update();
@@ -333,18 +377,12 @@ function WorkProcess() {
 
     const ro = new ResizeObserver(measure);
 
-    if (containerRef.current) {
-      ro.observe(containerRef.current);
-    }
-
+    if (containerRef.current) ro.observe(containerRef.current);
     cardRefs.current.forEach((card) => {
       if (card) ro.observe(card);
     });
 
-    window.addEventListener("scroll", onScroll, {
-      passive: true,
-    });
-
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
     window.addEventListener("load", measure);
 
@@ -387,7 +425,7 @@ function WorkProcess() {
             md:gap-[clamp(48px,calc(50svh-180px),40svh)]
           "
         >
-          {/* Beeline overlay */}
+          {/* Beelines (desktop only) */}
           {geo && (
             <svg
               aria-hidden="true"
@@ -396,45 +434,77 @@ function WorkProcess() {
               viewBox={`0 0 ${geo.w} ${geo.h}`}
               className="
                 pointer-events-none absolute left-0 top-0
-                z-10 hidden md:block
+                z-10 hidden overflow-visible md:block
               "
               fill="none"
             >
-              {/* Faint track */}
-              {geo.paths.map((d, i) => (
-                <path
-                  key={`track-${i}`}
-                  d={d}
-                  stroke="rgb(var(--border))"
-                  strokeWidth="2"
-                  strokeDasharray="4 8"
-                  strokeLinecap="round"
-                />
-              ))}
+              <defs>
+                {geo.paths.map((d, i) => (
+                  <mask
+                    key={`mask-${i}`}
+                    id={`process-bee-mask-${i}`}
+                    maskUnits="userSpaceOnUse"
+                    x={0}
+                    y={0}
+                    width={geo.w}
+                    height={geo.h}
+                  >
+                    <path
+                      ref={(el) => {
+                        maskRefs.current[i] = el;
+                      }}
+                      d={d}
+                      stroke="white"
+                      strokeWidth="12"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                  </mask>
+                ))}
+              </defs>
 
-              {/* Scroll-drawn line */}
               {geo.paths.map((d, i) => (
-                <path
-                  key={`line-${i}`}
-                  ref={(el) => {
-                    pathRefs.current[i] = el;
-                  }}
-                  d={d}
-                  stroke="rgb(var(--foreground))"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              ))}
+                <g key={`bee-${i}`}>
+                  {/* Grey dashed beeline (always visible) */}
+                  <path
+                    d={d}
+                    stroke="rgb(var(--border))"
+                    strokeWidth={LINE_WIDTH}
+                    strokeDasharray={DASH}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
 
-              {/* Moving dot */}
-              <circle
-                ref={dotRef}
-                r="7"
-                fill="rgb(var(--accent))"
-                stroke="rgb(var(--foreground))"
-                strokeWidth="2"
-                style={{ opacity: 0 }}
-              />
+                  {/* Black copy of the same dashes, revealed by the mask */}
+                  <g mask={`url(#process-bee-mask-${i})`}>
+                    <path
+                      d={d}
+                      stroke="rgb(var(--foreground))"
+                      strokeWidth={LINE_WIDTH}
+                      strokeDasharray={DASH}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </g>
+
+                  {/* Arrow tip: rides the end of the lit line */}
+                  <g
+                    ref={(el) => {
+                      arrowRefs.current[i] = el;
+                    }}
+                    style={{ opacity: 0 }}
+                  >
+                    <path
+                      d="M -10 -6 L 0 0 L -10 6"
+                      stroke="rgb(var(--foreground))"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </g>
+                </g>
+              ))}
             </svg>
           )}
 

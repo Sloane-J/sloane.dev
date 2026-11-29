@@ -3,11 +3,24 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    /* Scales every rem-based size (spacing, text, widths, radii) to 80% */
+    font-size: 80%;
+  }
+
+  @layer components {
+    /* One page gutter for the whole site: 24px min, scales with screen width, 88px max */
+    .gutter {
+      padding-left: clamp(1.5rem, 5vw, 5.5rem);
+      padding-right: clamp(1.5rem, 5vw, 5.5rem);
+    }
+  }
+
   :root {
     --un-bg-opacity: 1;
     --un-text-opacity: 1;
 
-    /* Core palette: matte white / matte black / lime accent */
+    /* Core palette: matte white / matte black / accent */
     --background: 250 250 249;      /* matte white */
     --foreground: 23 23 23;         /* matte black */
     --muted: 115 115 115;
@@ -48,8 +61,9 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 14px;
-  height: 14px;
+  /* rem so the dot scales with the rest of the site (14px / 70px at 100%) */
+  width: 0.875rem;
+  height: 0.875rem;
   border-radius: 9999px;
   background: #000;
   pointer-events: none;
@@ -59,8 +73,8 @@
 }
 
 .cursor-dot.is-hovering {
-  width: 70px;
-  height: 70px;
+  width: 4.375rem;
+  height: 4.375rem;
   background: rgb(var(--accent));
   mix-blend-mode: difference;
 }

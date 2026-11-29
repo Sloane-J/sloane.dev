@@ -25,7 +25,7 @@ import CustomCursor from "../ui/CustomCursor";
     <div class="hidden md:block" aria-hidden="true"></div>
 
     <!-- Right half: text block, left-aligned from the halfway line -->
-    <div class="flex flex-col flex-1 md:flex-none items-start justify-end md:justify-start px-6 md:px-0 md:pl-6 lg:pl-10 md:pr-6 lg:pr-20">
+    <div class="flex flex-col items-start justify-start px-6 md:px-0 md:pl-6 lg:pl-10 md:pr-[5vw]">
       <h1
         id="hero-heading"
         class="font-heading font-bold text-black text-[clamp(3rem,8vw,7rem)] leading-[0.9] tracking-tight text-left"
@@ -34,7 +34,8 @@ import CustomCursor from "../ui/CustomCursor";
         <span class="block"><AnimatedName name=".DEV" client:load /></span>
       </h1>
 
-      <p class="font-body font-bold text-sm sm:text-base text-black/70 mt-4 sm:mt-5 text-left max-w-xs">
+      <!-- Subtitle: same style as the nav -->
+      <p class="font-heading font-bold text-md sm:text-base tracking-wide text-black mt-4 sm:mt-5 text-left max-w-sm">
         I help early-stage teams turn messy ideas into products people understand in seconds. Currently independent, previously at Northwind and Pulse.
       </p>
 
@@ -56,12 +57,12 @@ import CustomCursor from "../ui/CustomCursor";
     </div>
   </div>
 
-  <!-- Bottom strip: what I do -->
-  <div class="relative z-10 px-6 lg:px-10 pb-8 lg:pb-12 mt-6 md:mt-0">
-    <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 font-body text-xs sm:text-sm font-bold text-black/80">
-      <li class="font-bold">MOBILE APPLICATIONS</li>
-      <li class="font-bold">DESKTOP APPLICATIONS</li>
-      <li class="font-bold">WEB APPLICATIONS</li>
+  <!-- Bottom strip: same style as the nav -->
+  <div class="relative z-10 gutter pb-8 lg:pb-12">
+    <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 font-heading font-bold text-sm sm:text-base tracking-wide uppercase text-black">
+      <li>MOBILE APPLICATIONS</li>
+      <li>DESKTOP APPLICATIONS</li>
+      <li>WEB APPLICATIONS</li>
     </ul>
   </div>
 </section>
