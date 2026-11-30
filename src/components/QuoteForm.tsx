@@ -305,16 +305,6 @@ export default function QuoteForm() {
         {/* ---------- left rail ---------- */}
         <aside className="flex flex-col justify-between lg:py-20 lg:sticky lg:top-0 lg:h-screen">
           <div>
-            <motion.a
-              href="/"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: EASE }}
-              className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.2em] uppercase text-[#0D0D0C]/50 hover:text-[#FF5733] transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Home
-            </motion.a>
 
             {/* giant step number */}
             <div className="mt-10 lg:mt-16 overflow-hidden">
