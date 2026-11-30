@@ -37,7 +37,7 @@ const steps: Step[] = [
       "User research",
       "Scope and roadmap",
     ],
-    image: "/process/discover.webp",
+    image: "/process/product_discovery.avif",
   },
   {
     id: "design",
@@ -45,7 +45,7 @@ const steps: Step[] = [
     description:
       "Ideas become wireframes and clickable prototypes that get tested early, before any production code is written.",
     examples: ["Wireframes", "Prototypes", "Design system"],
-    image: "/process/design.webp",
+    image: "/process/product-design.avif",
   },
   {
     id: "build",
@@ -53,7 +53,7 @@ const steps: Step[] = [
     description:
       "Production-grade code, built in small, reviewable increments with regular demos so you always see real progress.",
     examples: ["Frontend and backend", "Payments and auth", "Testing"],
-    image: "/process/build.webp",
+    image: "/process/development.avif",
   },
   {
     id: "launch",
@@ -61,7 +61,7 @@ const steps: Step[] = [
     description:
       "Deployment, monitoring and handover, followed by support and iteration once real users are on the product.",
     examples: ["Deployment", "Analytics", "Ongoing support"],
-    image: "/process/launch.webp",
+    image: "/process/launch.avif",
   },
 ];
 
