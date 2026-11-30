@@ -22,7 +22,7 @@ const testimonials: Testimonial[] = [
       "Samuel delivered our platform on time and exceeded expectations. His attention to detail turned a complex brief into an effortless product.",
     image:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
-    tilt: "-rotate-2",
+    tilt: "lg:-rotate-1",
     offset: "",
   },
   {
@@ -33,8 +33,8 @@ const testimonials: Testimonial[] = [
       "Exceptional craft and communication from start to finish. His understanding of performance and UX led to measurable results right after launch.",
     image:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
-    tilt: "rotate-[1.5deg]",
-    offset: "lg:mt-10",
+    tilt: "lg:rotate-1",
+    offset: "lg:mt-6",
   },
   {
     name: "Emma Davis",
@@ -44,14 +44,14 @@ const testimonials: Testimonial[] = [
       "Outstanding work on our web application. He turned our product requirements into fast, scalable, production-grade code.",
     image:
       "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80",
-    tilt: "-rotate-1",
-    offset: "lg:mt-4",
+    tilt: "lg:-rotate-1",
+    offset: "lg:mt-2",
   },
 ];
 
 const TestimonialCard = memo(({ item }: { item: Testimonial }) => (
   <figure
-    className={`group flex w-full max-w-[340px] flex-col justify-between gap-8 rounded-xs bg-white p-6 shadow-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:rotate-0 hover:shadow-lg sm:p-7 ${item.tilt} ${item.offset}`}
+    className={`group flex w-full max-w-[340px] flex-col justify-between gap-8 rounded-xs bg-white p-6 shadow-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:rotate-0 hover:shadow-lg hover:z-10 sm:p-7 ${item.tilt} ${item.offset}`}
   >
     <div className="flex flex-col gap-4">
       <span
@@ -107,9 +107,12 @@ function Testimonials() {
           >
             What clients say
           </h2>
+          <p className="mt-3 font-body text-sm text-[rgb(var(--muted))] sm:text-base">
+            A few words from people I've built products with.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 justify-items-center gap-8 sm:gap-10 lg:grid-cols-3 lg:items-start lg:gap-8">
+        <div className="grid grid-cols-1 justify-items-center gap-10 sm:gap-12 lg:grid-cols-3 lg:items-start lg:gap-10">
           {testimonials.map((item) => (
             <TestimonialCard key={item.name} item={item} />
           ))}

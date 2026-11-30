@@ -10,10 +10,10 @@ export default function QuotePanel() {
       <div className="absolute top-0 right-0 w-64 h-64 bg-[rgb(var(--accent))]/5 rounded-full blur-[100px] pointer-events-none mix-blend-multiply" />
 
       <div className="relative z-10 flex flex-col gap-6">
-        <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[rgb(var(--accent))]">
+        <span className="font-body text-[11px] tracking-[0.2em] uppercase text-[rgb(var(--accent))]">
           Ready to scope it
         </span>
-        <h3 className="font-syne font-normal text-3xl lg:text-4xl text-[rgb(var(--foreground))] leading-[1.1]">
+        <h3 className="font-heading font-normal text-3xl lg:text-4xl text-[rgb(var(--foreground))] leading-[1.1]">
           Request a quote
         </h3>
       </div>
@@ -28,7 +28,7 @@ export default function QuotePanel() {
           href="/quote"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="group inline-flex items-center gap-3 bg-[rgb(var(--accent))] hover:bg-[rgb(var(--foreground))] text-white transition-all duration-300 font-mono text-xs tracking-[0.15em] uppercase font-semibold px-8 py-5 rounded-full justify-center w-full sm:w-auto shadow-sm"
+          className="group inline-flex items-center gap-3 bg-[rgb(var(--accent))] hover:bg-[rgb(var(--foreground))] text-white transition-all duration-300 font-body text-xs tracking-[0.15em] uppercase font-semibold px-8 py-5 rounded-full justify-center w-full sm:w-auto shadow-sm"
         >
           <FileText className="w-4 h-4" />
           <span>Start your quote</span>

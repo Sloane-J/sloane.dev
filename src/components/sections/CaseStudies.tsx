@@ -79,45 +79,47 @@ function CaseStudies() {
         </div>
 
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16">
-          {/* Sidebar Filter — floats on hover */}
+          {/* Sidebar Filter — sticky/floating on scroll past the header */}
           <div className="lg:w-60 flex-shrink-0">
-            <div className="flex items-center gap-2 mb-4 lg:mb-6">
-              <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-[rgb(var(--muted))] font-semibold">
-                Filter by category
-              </span>
-            </div>
+            <div className="lg:sticky lg:top-24">
+              <div className="flex items-center gap-2 mb-4 lg:mb-6">
+                <span className="font-mono text-[11px] tracking-[0.15em] uppercase text-[rgb(var(--muted))] font-semibold">
+                  Filter by category
+                </span>
+              </div>
 
-            <div
-              className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0 transition-transform duration-300 ease-out hover:-translate-y-1"
-              role="tablist"
-              aria-label="Filter case studies by category"
-            >
-              {allCategories.map((cat) => {
-                const isActive = activeFilter === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveFilter(cat)}
-                    className={`relative text-left font-mono text-xs tracking-wider uppercase px-3 py-2 rounded-xs transition-all duration-200 whitespace-nowrap hover:translate-x-1 ${
-                      isActive
-                        ? "text-[rgb(var(--background))] font-medium"
-                        : "text-[rgb(var(--foreground))]/75 hover:text-[rgb(var(--foreground))] font-semibold"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="activeFilterPill"
-                        className="absolute inset-0 bg-[rgb(var(--foreground))] rounded-xs"
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      />
-                    )}
-                    <span className="relative z-10">{cat}</span>
-                  </button>
-                );
-              })}
+              <div
+                className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0 transition-transform duration-300 ease-out hover:-translate-y-1"
+                role="tablist"
+                aria-label="Filter case studies by category"
+              >
+                {allCategories.map((cat) => {
+                  const isActive = activeFilter === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveFilter(cat)}
+                      className={`relative text-left font-mono text-xs tracking-wider uppercase px-3 py-2 rounded-xs transition-all duration-200 whitespace-nowrap hover:translate-x-1 ${
+                        isActive
+                          ? "text-[rgb(var(--background))] font-medium"
+                          : "text-[rgb(var(--foreground))]/75 hover:text-[rgb(var(--foreground))] font-semibold"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.div
+                          layoutId="activeFilterPill"
+                          className="absolute inset-0 bg-[rgb(var(--foreground))] rounded-xs"
+                          transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                        />
+                      )}
+                      <span className="relative z-10">{cat}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 

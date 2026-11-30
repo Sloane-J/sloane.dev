@@ -87,43 +87,31 @@ function Blog() {
     <section
       id="blog"
       aria-labelledby="blog-heading"
-      className="relative bg-[rgb(var(--background))] px-6 py-20 sm:py-28 lg:px-10"
+      className="relative bg-[rgb(var(--background))] gutter py-20 sm:py-28"
     >
       <div className="mx-auto w-full max-w-[1316px]">
-        {/* Header Bar */}
-        <div className="mb-10 flex items-center justify-between border-b border-[rgb(var(--border))] pb-4 sm:mb-14">
-          <span className="font-body text-xs uppercase tracking-[0.2em] text-[rgb(var(--muted))]">
-            (WRITING &amp; NOTES)
-          </span>
-
-          <div className="flex items-center gap-2.5 font-body text-xs tracking-[0.15em] text-[rgb(var(--muted))]">
-            <span className="font-semibold text-[rgb(var(--foreground))]">
-              {String(filtered.length).padStart(2, "0")}
+        {/* Section Heading & Category Filters - same spacing rhythm as Testimonials */}
+        <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <span className="font-body text-xs uppercase tracking-[0.2em] text-[rgb(var(--muted))]">
+              (WRITING &amp; NOTES)
             </span>
-            <span className="h-[1px] w-5 bg-[rgb(var(--border))]" aria-hidden="true" />
-            <span>{String(blogPosts.length).padStart(2, "0")}</span>
-          </div>
-        </div>
-
-        {/* Section Heading & Category Filters */}
-        <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-12 md:flex-row md:items-end">
-          <div>
             <motion.h2
               id="blog-heading"
               initial={reduced ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.45, ease: EASE }}
-              className="font-heading text-2xl font-semibold text-[rgb(var(--foreground))] sm:text-3xl lg:text-4xl"
+              className="mt-3 font-heading text-2xl font-semibold text-[rgb(var(--foreground))] sm:text-3xl lg:text-4xl"
             >
               Insights &amp; Builds
             </motion.h2>
-            <p className="mt-2 font-body text-sm text-[rgb(var(--muted))] sm:text-base">
+            <p className="mt-3 font-body text-sm text-[rgb(var(--muted))] sm:text-base">
               Practical notes on engineering, product architecture, and shipping software.
             </p>
           </div>
 
-          {/* Category Filter Pills */}
+          {/* Category Filter Pills - unchanged */}
           <div
             className="flex flex-wrap items-center gap-2"
             role="tablist"
@@ -151,10 +139,10 @@ function Blog() {
           </div>
         </div>
 
-        {/* Posts Grid */}
+        {/* Posts Grid - borderless, modern cards */}
         <motion.div
           layout={!reduced}
-          className="grid grid-cols-1 gap-8 md:grid-cols-3"
+          className="grid grid-cols-1 gap-10 sm:gap-12 md:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((post, i) => (
@@ -169,68 +157,59 @@ function Blog() {
                   delay: reduced ? 0 : i * 0.05,
                   ease: EASE,
                 }}
-                className="group flex flex-col justify-between rounded-xs border border-[rgb(var(--border))] bg-white"
+                className="group flex flex-col gap-4"
               >
-                <div>
-                  {/* Image */}
-                  <a
-                    href={post.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Read post: ${post.title}`}
-                    className="relative block aspect-[16/10] w-full overflow-hidden border-b border-[rgb(var(--border))] bg-[rgb(var(--border))]"
-                  >
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      onError={(e) => {
-                        e.currentTarget.src =
-                          "https://placehold.co/800x500/ececec/111111?text=Article";
-                      }}
-                    />
-                  </a>
+                {/* Image */}
+                <a
+                  href={post.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Read post: ${post.title}`}
+                  className="relative block aspect-[16/10] w-full overflow-hidden rounded-xs bg-[rgb(var(--border))]"
+                >
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    onError={(e) => {
+                      e.currentTarget.src =
+                        "https://placehold.co/800x500/ececec/111111?text=Article";
+                    }}
+                  />
+                </a>
 
-                  {/* Meta & Copy */}
-                  <div className="p-5 sm:p-6">
-                    <div className="mb-3 flex items-center justify-between gap-2 font-body text-xs text-[rgb(var(--muted))]">
-                      <span className="uppercase tracking-[0.14em] text-[rgb(var(--foreground))]">
-                        {post.category}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <time dateTime={post.date}>
-                          {formatDate(post.date)}
-                        </time>
-                        <span aria-hidden="true">&middot;</span>
-                        <span>{post.readTime}</span>
-                      </div>
-                    </div>
-
-                    <h3 className="font-heading text-lg font-semibold leading-snug text-[rgb(var(--foreground))] transition-opacity duration-200 group-hover:opacity-75 sm:text-xl">
-                      <a
-                        href={post.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {post.title}
-                      </a>
-                    </h3>
-
-                    <p className="mt-2.5 font-body text-sm leading-relaxed text-[rgb(var(--muted))] line-clamp-3">
-                      {post.excerpt}
-                    </p>
-                  </div>
+                {/* Meta */}
+                <div className="flex items-center gap-2 font-body text-xs text-[rgb(var(--muted))]">
+                  <span className="uppercase tracking-[0.14em] text-[rgb(var(--foreground))]">
+                    {post.category}
+                  </span>
+                  <span aria-hidden="true">&middot;</span>
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>{post.readTime}</span>
                 </div>
 
-                {/* Card Footer */}
-                <div className="flex items-center justify-between gap-3 border-t border-[rgb(var(--border))] px-5 py-3.5 sm:px-6">
+                {/* Title */}
+                <h3 className="font-heading text-lg font-semibold leading-snug text-[rgb(var(--foreground))] transition-opacity duration-200 group-hover:opacity-75 sm:text-xl">
+                  <a href={post.link} target="_blank" rel="noopener noreferrer">
+                    {post.title}
+                  </a>
+                </h3>
+
+                {/* Excerpt */}
+                <p className="font-body text-sm leading-relaxed text-[rgb(var(--muted))] line-clamp-3">
+                  {post.excerpt}
+                </p>
+
+                {/* Footer: tags + read link, no border */}
+                <div className="mt-1 flex items-center justify-between gap-3">
                   <div className="flex flex-wrap gap-1.5">
                     {post.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-[rgb(var(--background))] px-2.5 py-0.5 font-body text-xs text-[rgb(var(--muted))]"
+                        className="rounded-full bg-[rgb(var(--border))]/40 px-2.5 py-0.5 font-body text-xs text-[rgb(var(--muted))]"
                       >
                         {tag}
                       </span>
@@ -242,7 +221,7 @@ function Blog() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Read full article: ${post.title}`}
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[rgb(var(--border))] text-[rgb(var(--foreground))] transition-colors duration-200 group-hover:bg-[rgb(var(--foreground))] group-hover:text-[rgb(var(--background))]"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[rgb(var(--foreground))] transition-colors duration-200 group-hover:bg-[rgb(var(--foreground))] group-hover:text-[rgb(var(--background))]"
                   >
                     <ArrowUpRight size={15} />
                   </a>
@@ -253,7 +232,7 @@ function Blog() {
         </motion.div>
 
         {/* Bottom Archive Link */}
-        <div className="mt-10 flex justify-center sm:mt-12">
+        <div className="mt-14 flex justify-center sm:mt-16">
           <a
             href="https://sloane-dev-blog.vercel.app"
             target="_blank"
