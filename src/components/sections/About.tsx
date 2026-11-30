@@ -259,7 +259,7 @@ function AboutMe() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative flex min-h-svh items-center bg-[rgb(var(--background))] gutter py-16"
+      className="relative flex min-h-svh items-center  gutter py-16"
     >
       <div className="mx-auto grid w-full max-w-[1316px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Left: tilted photo card */}

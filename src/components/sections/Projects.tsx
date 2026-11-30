@@ -329,7 +329,7 @@ function Projects() {
   return (
     <section
       id="work"
-      className="relative bg-[rgb(var(--background))] px-6 py-20 sm:py-28 lg:px-10"
+      className="relative  px-6 py-20 sm:py-28 lg:px-10"
     >
       <style>{`@keyframes projects-spin { to { transform: rotate(360deg); } }`}</style>
 

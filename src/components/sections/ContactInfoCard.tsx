@@ -16,7 +16,7 @@ export default function ContactInfoCard() {
       className="group flex items-center gap-4 p-5 bg-white hover:bg-[rgb(var(--accent))]/5 border border-[rgb(var(--border))] hover:border-[rgb(var(--accent))]/40 rounded-lg transition-colors duration-200"
     >
       {/* Square avatar */}
-      <div className="w-16 h-16 flex-shrink-0 rounded-md overflow-hidden bg-[rgb(var(--background))]">
+      <div className="w-16 h-16 flex-shrink-0 rounded-md overflow-hidden ">
         <img
           src="/images/samuel-dorkey.jpg"
           alt="Samuel Dorkey, Lead Developer "

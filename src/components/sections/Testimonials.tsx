@@ -94,7 +94,7 @@ function Testimonials() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="relative bg-[rgb(var(--background))] gutter py-20 sm:py-28"
+      className="relative  gutter py-20 sm:py-28"
     >
       <div className="mx-auto w-full max-w-[1316px]">
         <div className="mb-10 max-w-2xl sm:mb-14">

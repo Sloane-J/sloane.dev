@@ -87,7 +87,7 @@ function Blog() {
     <section
       id="blog"
       aria-labelledby="blog-heading"
-      className="relative bg-[rgb(var(--background))] gutter py-20 sm:py-28"
+      className="relative gutter py-20 sm:py-28"
     >
       <div className="mx-auto w-full max-w-[1316px]">
         {/* Section Heading & Category Filters - same spacing rhythm as Testimonials */}

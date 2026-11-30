@@ -246,7 +246,7 @@ function Services() {
   return (
     <section
       id="services"
-      className="relative bg-[rgb(250,250,249)] pt-4 pb-20 sm:pt-6 sm:pb-28 gutter"
+      className="relative pt-4 pb-20 sm:pt-6 sm:pb-28 gutter"
     >
       <div className="max-w-[1316px] mx-auto w-full">
         <div className="mb-10 sm:mb-14 max-w-2xl">

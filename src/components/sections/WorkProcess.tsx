@@ -401,7 +401,7 @@ function WorkProcess() {
       id="process"
       aria-labelledby="process-title"
       className="
-        relative bg-[rgb(var(--background))]
+        relative 
         gutter py-20 sm:py-28
       "
     >

@@ -14,7 +14,7 @@ function ContactSection() {
   return (
     <section
       id="contact"
-      className="min-h-[100dvh] flex flex-col justify-center bg-[rgb(var(--background))] px-6 lg:px-10 py-20 overflow-hidden"
+      className="min-h-[100dvh] flex flex-col justify-center  px-6 lg:px-10 py-20 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto w-full flex flex-col gap-14">
         <div className="flex flex-col gap-6 max-w-2xl">

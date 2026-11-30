@@ -2,6 +2,7 @@
 import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import LenisScroll from "@/components/LenisScroll.astro";
+import BackgroundDecor from "../components/BackgroundDecor.astro";
 
 interface Props {
   title?: string;
@@ -166,7 +167,8 @@ import "@fontsource-variable/roboto-flex";
     </script>
   </head>
 
-  <body class="min-h-screen bg-[rgb(250,250,249)] text-[rgb(23,23,23)] antialiased">
+  <body class="min-h-screen bg-[#F4F2ED] text-[rgb(23,23,23)] antialiased">
+    <BackgroundDecor />
     <slot />
     <LenisScroll />
   </body>
