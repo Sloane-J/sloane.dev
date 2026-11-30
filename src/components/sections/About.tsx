@@ -21,7 +21,7 @@ const skills = [
 ];
 
 const PORTRAIT_URL =
-  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80";
+  "/images/sloane_pf.webp";
 
 const JAGGED_BOTTOM = `polygon(
   0% 0%, 100% 0%, 100% calc(100% - 10px),
@@ -286,10 +286,6 @@ function AboutMe() {
 
         {/* Right: Editorial content & Contact pill */}
         <div className="flex flex-col items-start gap-5 lg:col-span-7">
-          <span className="font-body text-xs uppercase tracking-[0.2em] text-[rgb(var(--muted))]">
-            (ABOUT ME)
-          </span>
-
           <h2
             id="about-heading"
             className="font-heading text-2xl font-semibold leading-snug text-[rgb(var(--foreground)] sm:text-3xl lg:text-4xl"

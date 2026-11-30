@@ -25,26 +25,26 @@ const services: Service[] = [
     image: "/services/frontend-service-desktop.webp",
   },
   {
-    id: "ui-ux-design",
-    title: "UI/UX Design",
+    id: "Product Engineering",
+    title: "Product Engineering",
     description:
-      "User-centered design solutions that enhance user experience.",
+      "End-to-end applications connecting polished frontends to robust backends, databases, and APIs.",
     features: [
-      "User research and analysis",
-      "Wireframing and prototyping",
-      "Design system creation",
+      "Desktop Apps",
+      "SaaS Applications",
+      "API Driven Applications",
     ],
     image: "/services/website-redesign-desktop.webp",
   },
   {
-    id: "technical-consulting",
-    title: "Technical Consulting",
+    id: "Mobile App Development",
+    title: "Mobile App Development",
     description:
-      "Expert guidance on technology strategy and implementation.",
+      "End-to-end applications connecting polished frontends to robust backends, databases, and APIs.",
     features: [
       "Technology stack assessment",
       "Architecture planning",
-      "Security audit",
+      "Security, design a& development",
     ],
     image: "/services/product-enginerring-desktop.webp",
   },
@@ -58,7 +58,7 @@ const services: Service[] = [
       "Offline-first data handling",
       "App store deployment",
     ],
-    image: "",
+    image: "/services/mobile-app.jpg",
   },
 ];
 
