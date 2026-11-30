@@ -1,0 +1,51 @@
+---
+// Site-wide background: base colour + grain + ambient glows.
+// Import once in Layout.astro — no JavaScript, pure CSS, zero cost.
+---
+
+<div class="site-background" aria-hidden="true">
+  <div class="glow glow-top"></div>
+  <div class="glow glow-bottom"></div>
+  <div class="grain"></div>
+</div>
+
+<style>
+  .site-background {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    overflow: hidden;
+    background-color: #f4f2ed;
+  }
+
+  /* soft orange ambient glows */
+  .glow {
+    position: absolute;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 9999px;
+    background: rgba(255, 87, 51, 0.1);
+    mix-blend-mode: multiply;
+    filter: blur(130px);
+  }
+
+  .glow-top {
+    top: -10rem;
+    right: -10rem;
+  }
+
+  .glow-bottom {
+    bottom: -10rem;
+    left: -10rem;
+  }
+
+  /* film grain texture */
+  .grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  }
+</style>
