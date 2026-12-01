@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { memo, useEffect, useState } from "react";
+import GhanaClock from "../ui/GhanaClock";
 
 const navItems = [
   { name: "Work", href: "/case-studies" },
@@ -138,26 +139,8 @@ function TopNav() {
                 ))}
               </nav>
 
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono font-bold text-[10px] tracking-[0.2em] uppercase text-black/50">
-                    Region
-                  </span>
-                  <span className="font-mono font-bold text-xs uppercase text-black/70">
-                    GMT+0 · Accra, GH
-                  </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono font-bold text-[10px] tracking-[0.2em] uppercase text-black/50">
-                    Status
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[rgb(var(--accent))]" />
-                    <span className="font-mono font-bold text-xs uppercase text-black/70">
-                      Available
-                    </span>
-                  </div>
-                </div>
+              <div className="text-black">
+                <GhanaClock variant="light"/>
               </div>
             </motion.div>
           </>

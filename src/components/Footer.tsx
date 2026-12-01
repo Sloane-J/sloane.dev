@@ -9,6 +9,7 @@ import {
   Twitter,
 } from "lucide-react";
 import { memo } from "react";
+import GhanaClock from "../components/ui/GhanaClock";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/Sloane-J", label: "GitHub" },
@@ -54,9 +55,11 @@ function Footer() {
             className="flex flex-col items-start gap-6"
           >
             <div className="inline-flex items-center gap-2 font-body text-xs uppercase tracking-[0.2em] text-zinc-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-[rgb(var(--accent))]" />
+              <span className="h-1.5 w-1.5" />
               Currently open for new projects
             </div>
+
+            <GhanaClock />
 
             <h2 className="font-heading font-normal text-4xl leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Got an idea worth
