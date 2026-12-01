@@ -1,3 +1,4 @@
+
 {
   "headers": [
     {
@@ -5,7 +6,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://app.cal.com https://cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://placehold.co; connect-src 'self' https://api.web3forms.com https://cloud.umami.is https://api.cal.com; frame-src https://app.cal.com https://cal.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cloud.umami.is https://app.cal.com https://cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://placehold.co; connect-src 'self' https://api.web3forms.com https://cloud.umami.is https://api.cal.com; frame-src https://app.cal.com https://cal.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
         },
         {
           "key": "X-Frame-Options",
