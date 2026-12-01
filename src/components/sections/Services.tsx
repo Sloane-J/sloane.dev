@@ -58,7 +58,7 @@ const services: Service[] = [
       "Offline-first data handling",
       "App store deployment",
     ],
-    image: "/services/mobile-app.jpg",
+    image: "/services/mobile-app.webp",
   },
 ];
 
