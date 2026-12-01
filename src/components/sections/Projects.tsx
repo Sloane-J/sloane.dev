@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { memo, useCallback, useEffect, useState } from "react";
+import ScreenshotReel from "./ScreenshotReel";
 
 // --- Data ---
 interface Project {
@@ -12,6 +13,7 @@ interface Project {
   metricContext: string;
   url?: string; // external (https://...) or internal (/case-studies/acadex). Leave out if not ready.
   image: { mobile: string; desktop: string };
+  screenshots?: string[]; // add more paths anytime, the reel loop adapts automatically
 }
 
 const projects: Project[] = [
@@ -27,6 +29,10 @@ const projects: Project[] = [
       mobile: "/project/acadex-landing-page-mobile.webp",
       desktop: "/project/acadex-landing-page-desktop.webp",
     },
+    screenshots: [
+      "/project/acadex-screenshot-1.webp",
+      "/project/generic-placeholder.webp",
+    ],
   },
   {
     id: "mabecare",
@@ -40,6 +46,10 @@ const projects: Project[] = [
       mobile: "/project/mabecare-hero-page-mobile.webp",
       desktop: "/project/mabecare-hero-page-desktop.webp",
     },
+    screenshots: [
+      "/project/mabecare-screenshot-1.webp",
+      "/project/generic-placeholder.webp",
+    ],
   },
   {
     id: "affiliate-nexus",
@@ -53,6 +63,10 @@ const projects: Project[] = [
       mobile: "/project/affiliate-nexus-mobile.webp",
       desktop: "/project/affiliate-nexus-desktop.webp",
     },
+    screenshots: [
+      "/project/affiliate-nexus-screenshot-1.webp",
+      "/project/generic-placeholder.webp",
+    ],
   },
   {
     id: "jaaziel",
@@ -66,6 +80,10 @@ const projects: Project[] = [
       mobile: "/project/jaaziel-landing-page-mobile.webp",
       desktop: "/project/jaaziel-landing-page-desktop.webp",
     },
+    screenshots: [
+      "/project/jaaziel-screenshot-1.webp",
+      "/project/generic-placeholder.webp",
+    ],
   },
 ];
 
@@ -204,6 +222,7 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
 
   const hasLink = Boolean(project.url);
   const isExternal = hasLink && /^https?:\/\//.test(project.url!);
+  const hasScreenshots = (project.screenshots?.length ?? 0) > 0;
 
   const handlePointerEnter = (e: React.PointerEvent) => {
     if (e.pointerType === "mouse") onActivate(project.id);
@@ -259,8 +278,9 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
               style={{
                 transform: active ? `scale(${IMAGE_ZOOM})` : "scale(1)",
                 transformOrigin: "50% 50%",
-                transition: `transform ${duration}ms ${EASE}`,
-                willChange: "transform",
+                filter: active && hasScreenshots ? "blur(6px)" : "blur(0px)",
+                transition: `transform ${duration}ms ${EASE}, filter ${duration}ms ${EASE}`,
+                willChange: "transform, filter",
               }}
             />
 
@@ -275,6 +295,11 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
                   willChange: "opacity",
                 }}
               />
+            )}
+
+            {/* Screenshot reel: slides up in the middle, over the blurred image */}
+            {hasScreenshots && (
+              <ScreenshotReel active={active} images={project.screenshots!} />
             )}
 
             {/* Circular "view case study" text, only for cards with a link */}
