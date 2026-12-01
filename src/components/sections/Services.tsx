@@ -37,14 +37,14 @@ const services: Service[] = [
     image: "/services/website-redesign-desktop.webp",
   },
   {
-    id: "Mobile App Development",
-    title: "Mobile App Development",
+    id: "Terminal and Internal Tools",
+    title: "Terminal and Internal Tools",
     description:
-      "End-to-end applications connecting polished frontends to robust backends, databases, and APIs.",
+      "Custom CLIs, scripts, and internal dashboards that help teams manage data, automate tasks, and run operations without relying on third-party software.",
     features: [
-      "Technology stack assessment",
-      "Architecture planning",
-      "Security, design a& development",
+      "Custom CLI tools",
+      "Internal dashboards",
+      "Workflow automation",
     ],
     image: "/services/product-enginerring-desktop.webp",
   },

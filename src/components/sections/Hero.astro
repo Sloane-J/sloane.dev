@@ -15,41 +15,41 @@ import CustomCursor from "../ui/CustomCursor";
     class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
     style="background-image: url('/images/samuel_dorkey.webp');"
   >
-    <!-- Light scrim so text stays legible over the photo -->
-    <div class="absolute inset-0 bg-white/10"></div>
+    <!-- Light scrim so text stays legible over the photo (desktop/tablet only) -->
+    <div class="absolute inset-0 bg-white/10 hidden md:block"></div>
   </div>
 
-  <!-- Two equal halves: left stays empty (photo), text starts at the second half -->
-  <div class="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-2 pt-28 sm:pt-32 lg:pt-36">
+  <!-- Two equal halves on desktop. On mobile, this block is pushed to the bottom instead. -->
+  <div class="relative z-10 flex-1 grid grid-cols-1 md:grid-cols-2 md:pt-28 sm:md:pt-32 lg:pt-36 md:items-start items-end">
     <!-- Left half (empty) -->
     <div class="hidden md:block" aria-hidden="true"></div>
 
     <!-- Right half: text block, left-aligned from the halfway line -->
-    <div class="flex flex-col items-start justify-start px-6 md:px-0 md:pl-6 lg:pl-10 md:pr-[5vw]">
+    <div class="flex flex-col items-start justify-end md:justify-start px-6 pb-6 md:pb-0 md:px-0 md:pl-6 lg:pl-10 md:pr-[5vw] mix-blend-difference md:mix-blend-normal">
       <h1
         id="hero-heading"
-        class="font-heading font-bold text-black text-[clamp(3rem,8vw,7rem)] leading-[0.9] tracking-tight text-left"
+        class="font-heading font-bold text-white md:text-black text-[clamp(3rem,8vw,7rem)] leading-[0.9] tracking-tight text-left"
       >
         <span class="block"><AnimatedName name="SLOANE" client:load /></span>
         <span class="block"><AnimatedName name=".DEV" client:load /></span>
       </h1>
 
       <!-- Subtitle: same style as the nav -->
-      <p class="font-heading font-bold text-md sm:text-base tracking-wide text-black mt-4 sm:mt-5 text-left max-w-sm">
-        I help early-stage teams turn messy ideas into products people understand in seconds. Currently independent, previously at Northwind and Pulse.
+      <p class="font-heading font-bold text-md sm:text-base tracking-wide text-white md:text-black mt-4 sm:mt-5 text-left max-w-sm">
+        I build fast, reliable software for founders, students, and small teams who need to move from idea to working product.
       </p>
 
       <!-- CTAs -->
       <div class="flex flex-wrap items-center gap-3 mt-6 sm:mt-8">
         <a
           href="#contact"
-          class="inline-flex items-center rounded-full bg-black px-6 py-3 font-body font-bold text-xs sm:text-sm uppercase tracking-wide text-white transition-colors hover:bg-black/80"
+          class="inline-flex items-center rounded-full bg-white md:bg-black px-6 py-3 font-body font-bold text-xs sm:text-sm uppercase tracking-wide text-black md:text-white transition-colors hover:bg-white/80 md:hover:bg-black/80"
         >
           Contact
         </a>
         <a
           href="/work"
-          class="inline-flex items-center rounded-full border border-black px-6 py-3 font-body font-bold text-xs sm:text-sm uppercase tracking-wide text-black transition-colors hover:bg-black hover:text-white"
+          class="inline-flex items-center rounded-full border border-white md:border-black px-6 py-3 font-body font-bold text-xs sm:text-sm uppercase tracking-wide text-white md:text-black transition-colors hover:bg-white hover:text-black md:hover:bg-black md:hover:text-white"
         >
           View my work
         </a>
@@ -58,8 +58,8 @@ import CustomCursor from "../ui/CustomCursor";
   </div>
 
   <!-- Bottom strip: same style as the nav -->
-  <div class="relative z-10 gutter pb-8 lg:pb-12">
-    <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 font-heading font-bold text-sm sm:text-base tracking-wide uppercase text-black">
+  <div class="relative z-10 gutter pb-8 lg:pb-12 mix-blend-difference md:mix-blend-normal">
+    <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 font-heading font-bold text-sm sm:text-base tracking-wide uppercase text-white md:text-black">
       <li>MOBILE APPLICATIONS</li>
       <li>DESKTOP APPLICATIONS</li>
       <li>WEB APPLICATIONS</li>
