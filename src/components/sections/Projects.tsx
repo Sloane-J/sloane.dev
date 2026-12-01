@@ -19,7 +19,7 @@ const projects: Project[] = [
     id: "acadex",
     title: "Acadex",
     description:
-      "An academic resource platform for HTU students to upload, browse, and download lecture notes and past questions, with study forums and Paystack integration.",
+      "An academic resource platform where HTU students upload, browse, and download notes and past questions.",
     metric: "500+",
     metricContext: "Students actively using the platform each semester",
     url: "https://acadex-beta.vercel.app/",
@@ -32,7 +32,7 @@ const projects: Project[] = [
     id: "mabecare",
     title: "MabEcare Foundation",
     description:
-      "A complete web and donation platform for a maternal and child welfare NGO, featuring automated payment processing, real-time donation tracking, and a custom administrative dashboard.",
+      "A donation platform for a maternal and child welfare NGO, with automated payments and real-time tracking.",
     metric: "$2,000",
     metricContext: "Accepting donations and reaching families since launch",
     url: "https://mabecare-foundation.vercel.app/",
@@ -45,7 +45,7 @@ const projects: Project[] = [
     id: "affiliate-nexus",
     title: "Affiliate Nexus",
     description:
-      "A coaching and e-learning platform offering mentorship and practical courses in affiliate marketing, digital marketing, graphic design, and product importation.",
+      "A coaching and e-learning platform for mentorship and courses in affiliate marketing and digital skills.",
     metric: "Live",
     metricContext: "Supporting ongoing coaching cohorts and course access",
     url: "https://affiliate-nexus.vercel.app/",
@@ -58,10 +58,10 @@ const projects: Project[] = [
     id: "jaaziel",
     title: "Jaaziel Trading",
     description:
-      "A unified e-commerce and retail platform combining an online storefront with a real-time POS, integrated payment gateway, and role-based access control for cashiers and managers.",
+      "A unified e-commerce and POS platform with integrated payments and role-based access for staff.",
     metric: "In progress",
     metricContext: "Building toward launch, workflow testing phase",
-    // no url yet, so this card is not a link
+    url: "https://jaazieltrading.vercel.app",
     image: {
       mobile: "/project/jaaziel-landing-page-mobile.webp",
       desktop: "/project/jaaziel-landing-page-desktop.webp",
@@ -304,10 +304,10 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
             </p>
         
             <div className="flex shrink-0 flex-col gap-1 sm:w-[34%] sm:text-right">
-              <span className="font-heading text-2xl font-semibold leading-none sm:text-3xl">
+              <span className="font-heading text-xl font-semibold leading-none sm:text-3xl">
                 {project.metric}
               </span>
-              <span className="font-body text-[10px] uppercase leading-snug tracking-[0.1em] text-[rgb(var(--muted))]">
+              <span className="font-body text-[10px] leading-snug tracking-[0.1em] text-[rgb(var(--muted))]">
                 {project.metricContext}
               </span>
             </div>

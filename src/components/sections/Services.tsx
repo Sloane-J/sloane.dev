@@ -40,7 +40,7 @@ const services: Service[] = [
     id: "Terminal and Internal Tools",
     title: "Terminal and Internal Tools",
     description:
-      "Custom CLIs, scripts, and internal dashboards that help teams manage data, automate tasks, and run operations without relying on third-party software.",
+          "Custom CLIs and internal dashboards that help teams manage data and automate daily operations.",
     features: [
       "Custom CLI tools",
       "Internal dashboards",
