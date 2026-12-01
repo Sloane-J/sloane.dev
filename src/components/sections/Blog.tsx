@@ -93,9 +93,6 @@ function Blog() {
         {/* Section Heading & Category Filters - same spacing rhythm as Testimonials */}
         <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="font-body text-xs uppercase tracking-[0.2em] text-[rgb(var(--muted))]">
-              (WRITING &amp; NOTES)
-            </span>
             <motion.h2
               id="blog-heading"
               initial={reduced ? false : { opacity: 0, y: 14 }}

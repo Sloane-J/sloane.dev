@@ -98,9 +98,6 @@ function Testimonials() {
     >
       <div className="mx-auto w-full max-w-[1316px]">
         <div className="mb-10 max-w-2xl sm:mb-14">
-          <span className="font-body text-xs uppercase tracking-[0.2em] text-[rgb(var(--muted))]">
-            (KIND WORDS)
-          </span>
           <h2
             id="testimonials-heading"
             className="mt-3 font-heading text-2xl font-semibold text-[rgb(var(--foreground))] sm:text-3xl lg:text-4xl"
