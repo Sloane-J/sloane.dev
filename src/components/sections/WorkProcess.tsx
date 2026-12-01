@@ -31,36 +31,36 @@ const steps: Step[] = [
     id: "discover",
     title: "Discover",
     description:
-      "We start by understanding the problem, the users and the constraints, so every decision after this has a reason behind it.",
+      "The problem, the users, and the constraints get mapped out first, so every choice after this makes sense.",
     examples: [
-      "Stakeholder interviews",
-      "User research",
-      "Scope and roadmap",
+      "Stakeholder conversations",
+      "Research",
+      "Plan and timeline",
     ],
     image: "/process/product_discovery.avif",
   },
   {
     id: "design",
-    title: "Design",
+    title: "Plan and Design",
     description:
-      "Ideas become wireframes and clickable prototypes that get tested early, before any production code is written.",
-    examples: ["Wireframes", "Prototypes", "Design system"],
+      "How everything will work and fit together gets mapped out, from the database to the screens, before any code is written.",
+    examples: ["Structure and layout", "Tech stack decisions", "Consistent look and feel"],
     image: "/process/product-design.avif",
   },
   {
     id: "build",
     title: "Build",
     description:
-      "Production-grade code, built in small, reviewable increments with regular demos so you always see real progress.",
-    examples: ["Frontend and backend", "Payments and auth", "Testing"],
+      "Code gets written in small pieces, with regular progress updates instead of one big reveal at the end.",
+    examples: ["Frontend and backend", "Payments and logins", "Testing"],
     image: "/process/development.avif",
   },
   {
     id: "launch",
     title: "Launch",
     description:
-      "Deployment, monitoring and handover, followed by support and iteration once real users are on the product.",
-    examples: ["Deployment", "Analytics", "Ongoing support"],
+      "Everything goes live and gets monitored closely, with a walkthrough of how it works. Support continues once real people are using it.",
+    examples: ["Going live", "Tracking usage", "Ongoing support"],
     image: "/process/launch.avif",
   },
 ];

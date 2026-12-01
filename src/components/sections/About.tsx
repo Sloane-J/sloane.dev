@@ -11,15 +11,6 @@ import {
 import { memo, useCallback, useRef, useState } from "react";
 import CursorToolTip from "../ui/CursorToolTip";
 
-const skills = [
-  "Full-Stack Development",
-  "UI/UX Design",
-  "React & Next.js",
-  "Astro & TypeScript",
-  "Database Architecture",
-  "Design Systems",
-];
-
 const PORTRAIT_URL =
   "/images/sloane_pf.webp";
 
@@ -198,7 +189,7 @@ const ResizablePhoto = () => {
       >
         <motion.img
           src={PORTRAIT_URL}
-          alt="Samuel Dorkey — Freelance Software Developer"
+          alt="Samuel Dorkey, freelance software developer"
           loading="lazy"
           decoding="async"
           draggable={false}
@@ -272,7 +263,7 @@ function AboutMe() {
               <ResizablePhoto />
 
               <div className="pt-4 sm:pt-5">
-                <p className="font-heading text-lg font-semibold leading-tight text-[rgb(var(--foreground)) sm:text-xl">
+                <p className="font-heading text-lg font-semibold leading-tight text-[rgb(var(--foreground))] sm:text-xl">
                   Samuel Dorkey
                 </p>
 
@@ -288,29 +279,19 @@ function AboutMe() {
         <div className="flex flex-col items-start gap-5 lg:col-span-7">
           <h2
             id="about-heading"
-            className="font-heading text-2xl font-semibold leading-snug text-[rgb(var(--foreground)] sm:text-3xl lg:text-4xl"
+            className="font-heading text-2xl font-semibold leading-snug text-[rgb(var(--foreground))] sm:text-3xl lg:text-4xl"
           >
-            I believe good software feels obvious. My job is to do the hard
-            engineering so your users don&apos;t have to.
+            Most software projects fail quietly, not because the code is bad,
+            but because no one asked the right questions before writing it.
           </h2>
 
-          <p className="font-body max-w-2xl text-base leading-relaxed text-[rgb(var(--muted)] sm:text-lg">
-            I build fast, thoughtful web applications and interfaces from the
-            ground up. I work best with teams and founders who care about craft,
-            ship steadily, and value clean architecture that scales without
-            unnecessary complexity.
+          <p className="font-body max-w-2xl text-base leading-relaxed text-[rgb(var(--muted))] sm:text-lg">
+            Based in Ghana, working with startups, students, and nonprofits
+            who need something built right the first time. The focus is on
+            understanding the actual problem before touching a line of code,
+            then building it in a way that will not need to be redone in a
+            year.
           </p>
-
-          <div className="mt-1 flex flex-wrap gap-2.5">
-            {skills.map((skill) => (
-              <span
-                key={skill}
-                className="rounded-full border border-[rgb(var(--border))] bg-white/80 px-3.5 py-1.5 font-body text-xs font-medium text-[rgb(var(--foreground))]/80 sm:text-sm"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
 
           <a
             href="#contact"

@@ -307,7 +307,7 @@ const ProjectCard = memo(({ project, active, onActivate }: ProjectCardProps) => 
               <span className="font-heading text-xl font-semibold leading-none sm:text-3xl">
                 {project.metric}
               </span>
-              <span className="font-body text-[10px] leading-snug tracking-[0.1em] text-[rgb(var(--muted))]">
+              <span className="font-body flex-1 text-semibold leading-relaxed text-[rgb(var(--muted))]">
                 {project.metricContext}
               </span>
             </div>
