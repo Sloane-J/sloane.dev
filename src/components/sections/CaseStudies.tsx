@@ -17,7 +17,7 @@ const projects = [
     description:
       "A mobile and web applicaton for students to find new hostels without the stress and agent fees, inbuilt hostel management for hostel owner on the web",
     tags: ["SaaS"],
-    image: "/acadex/acadex-landing-page.JPG",
+    image: "/project/aedes-mockup.webp",
     href: "https://velora.ve-io.workers.dev",
   },
   {
@@ -25,15 +25,15 @@ const projects = [
     description:
       "A comprehensive student portal to share study materials, plan coursework with Kanban boards, and collaborate using forums and an AI assistant.",
     tags: ["E-Learning"],
-    image: "/acadex/acadex-landing-page.JPG",
+    image: "/project/acadex-screenshot-1.webp",
     href: "https://acadex-beta.vercel.app/",
   },
   {
-    title: "MabeCare Foundation",
+    title: "MabEcare Foundation",
     description:
       "A complete web and donation platform for a maternal and child welfare NGO, featuring automated payment processing, real-time donation tracking, and a custom administrative dashboard.",
     tags: ["Nonprofit", "Website"],
-    image: "/blog/MummyCare-HeroSection.JPG",
+    image: "/project/mabecare-screenshot-1.webp",
     href: "https://mabecare-foundation.vercel.app/",
   },
   {
@@ -41,25 +41,25 @@ const projects = [
     description:
       "An end-to-end e-commerce and retail platform combining an online storefront with a real-time POS, integrated payment gateway, and role-based access control for cashiers and managers.",
     tags: ["E-Commerce"],
-    image: "/blog/jaaziel-trading-hero.JPG",
-    href: "https://jaaziel-trading.vercel.app/",
+    image: "/project/jaaziel-screenshot-1.webp",
+    href: "https://jaazieltrading.vercel.app/",
   },
   {
     title: "Affiliate Nexus",
     description:
       "A coaching and e-learning platform offering mentorship and practical courses in affiliate marketing, digital marketing, graphic design, and product importation.",
     tags: ["E-Learning",],
-    image: "/images/affiliate-nexus-1.png",
+    image: "/project/affiliate-nexus-screenshot-1.webp",
     href: "https://affiliate-nexus.vercel.app/",
   },
-  {
-    title: "Q-Vault",
-    description:
-      "An academic past-question portal enabling students to search, upload, and download past exam papers, supported by an administrative dashboard to monitor resource downloads and platform analytics.",
-    tags: ["EdTech",],
-    image: "/blog/q-vault.webp",
-    href: "#",
-  },
+  // {
+  //   title: "Q-Vault",
+  //   description:
+  //     "An academic past-question portal enabling students to search, upload, and download past exam papers, supported by an administrative dashboard to monitor resource downloads and platform analytics.",
+  //   tags: ["EdTech",],
+  //   image: "/blog/q-vault.webp",
+  //   href: "#",
+  // },
 ];
 
 const allCategories = [
@@ -97,14 +97,6 @@ function CaseStudies() {
       <div className="max-w-6xl mx-auto w-full">
         {/* ---------- header ---------- */}
         <div className="pt-10 sm:pt-16 pb-10 sm:pb-14 border-b border-[rgb(var(--foreground))]/10">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-            className="font-mono text-xs tracking-[0.2em] uppercase text-[rgb(var(--accent))] font-semibold block mb-4"
-          >
-            {"// Selected Works"}
-          </motion.span>
 
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <motion.h1
@@ -137,9 +129,6 @@ function CaseStudies() {
             role="tablist"
             aria-label="Filter case studies by category"
           >
-            <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[rgb(var(--muted))] shrink-0">
-              Filter —
-            </span>
             {allCategories.map((cat) => {
               const isActive = activeFilter === cat;
               return (
