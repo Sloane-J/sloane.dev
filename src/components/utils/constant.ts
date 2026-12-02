@@ -38,7 +38,7 @@ export const CONTACT_INFO = {
 export const SECTION_METADATA = {
   hero: {
     title: "Samuel Dorkey",
-    subtitle: "Freelance Software Developer based in Accra, Ghana. Building cohesive, production-ready software for underserved markets.",
+    subtitle: "We build web platforms, internal tools, and custom software for businesses that outgrew templates and manual workflows. Trusted by Acadex, MabeCare Foundation, Jaaziel Trading.",
   },
   about: {
     title: "About Me",
