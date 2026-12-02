@@ -11,9 +11,9 @@ interface Project {
   description: string;
   metric: string;
   metricContext: string;
-  url?: string; // external (https://...) or internal (/case-studies/acadex). Leave out if not ready.
+  url?: string;
   image: { mobile: string; desktop: string };
-  screenshots?: string[]; // add more paths anytime, the reel loop adapts automatically
+  screenshots?: string[];
 }
 
 const projects: Project[] = [
