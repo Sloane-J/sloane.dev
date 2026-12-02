@@ -38,7 +38,7 @@ export const CONTACT_INFO = {
 export const SECTION_METADATA = {
   hero: {
     title: "Samuel Dorkey",
-    subtitle: "We build web platforms, internal tools, and custom software for businesses that outgrew templates and manual workflows. Trusted by Acadex, MabeCare Foundation, Jaaziel Trading.",
+    subtitle: "We build web platforms, internal tools, and custom software for businesses that outgrew templates and manual workflows. Trusted by MabeCare Foundation, Jaaziel Trading. Based in Accra, Ghana. Working globally 🌍",
   },
   about: {
     title: "About Me",
