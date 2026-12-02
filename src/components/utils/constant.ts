@@ -40,26 +40,30 @@ export const SECTION_METADATA = {
     title: "Samuel Dorkey",
     subtitle: "We build web platforms, internal tools, and custom software for businesses that outgrew templates and manual workflows. Trusted by MabeCare Foundation, Jaaziel Trading. Based in Accra, Ghana. Working globally 🌍",
   },
-  about: {
-    title: "About Me",
-    subtitle: "Software developer with 4+ years shipping across design and code",
-  },
-  services: {
-    title: "Services",
-    subtitle: "Production-ready solutions built for real-world problems",
-  },
-  projects: {
-    title: "Featured Projects",
-    subtitle: "Some of my recent work — Legdr, Acadex, Expiro and more",
-  },
-  testimonials: {
-    title: "Testimonials",
-    subtitle: "What clients say about my work",
-  },
-  contact: {
-    title: "Get In Touch",
-    subtitle: "Open to freelance and contract work. Let's build something together.",
-  },
+    about: {
+      title: "About Me",
+      subtitle:
+        "4+ years turning rough ideas into working software, from first wireframe to deployed product.",
+    },
+    services: {
+      title: "Services",
+      subtitle:
+        "Web apps, mobile apps, and internal tools, built to handle real users and real data from day one.",
+    },
+    projects: {
+      title: "Featured Projects",
+      subtitle:
+        "A look at what's been built so far, including Acadex, MabEcare Foundation, Affiliate Nexus, and Jaaziel Trading.",
+    },
+    testimonials: {
+      title: "Testimonials",
+      subtitle: "What clients say about working together.",
+    },
+    contact: {
+      title: "Get In Touch",
+      subtitle:
+        "Open to freelance and contract work right now. Tell me what you're building and let's talk.",
+    },
 }
 
 // Theme Configuration

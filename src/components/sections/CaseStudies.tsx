@@ -13,10 +13,18 @@ import { memo, useMemo, useState } from "react";
 
 const projects = [
   {
+    title: "Aedes",
+    description:
+      "A mobile and web applicaton for students to find new hostels without the stress and agent fees, inbuilt hostel management for hostel owner on the web",
+    tags: ["SaaS"],
+    image: "/acadex/acadex-landing-page.JPG",
+    href: "https://velora.ve-io.workers.dev",
+  },
+  {
     title: "Acadex",
     description:
       "A comprehensive student portal to share study materials, plan coursework with Kanban boards, and collaborate using forums and an AI assistant.",
-    tags: ["EdTech", "SaaS"],
+    tags: ["E-Learning"],
     image: "/acadex/acadex-landing-page.JPG",
     href: "https://acadex-beta.vercel.app/",
   },
@@ -24,15 +32,15 @@ const projects = [
     title: "MabeCare Foundation",
     description:
       "A complete web and donation platform for a maternal and child welfare NGO, featuring automated payment processing, real-time donation tracking, and a custom administrative dashboard.",
-    tags: ["Nonprofit", "Web App"],
+    tags: ["Nonprofit", "Website"],
     image: "/blog/MummyCare-HeroSection.JPG",
     href: "https://mabecare-foundation.vercel.app/",
   },
   {
-    title: "Jaaziel Trading",
+    title: "Jaaziel",
     description:
       "An end-to-end e-commerce and retail platform combining an online storefront with a real-time POS, integrated payment gateway, and role-based access control for cashiers and managers.",
-    tags: ["E-Commerce", "Retail"],
+    tags: ["E-Commerce"],
     image: "/blog/jaaziel-trading-hero.JPG",
     href: "https://jaaziel-trading.vercel.app/",
   },
@@ -40,7 +48,7 @@ const projects = [
     title: "Affiliate Nexus",
     description:
       "A coaching and e-learning platform offering mentorship and practical courses in affiliate marketing, digital marketing, graphic design, and product importation.",
-    tags: ["E-Learning", "EdTech"],
+    tags: ["E-Learning",],
     image: "/images/affiliate-nexus-1.png",
     href: "https://affiliate-nexus.vercel.app/",
   },
@@ -48,7 +56,7 @@ const projects = [
     title: "Q-Vault",
     description:
       "An academic past-question portal enabling students to search, upload, and download past exam papers, supported by an administrative dashboard to monitor resource downloads and platform analytics.",
-    tags: ["EdTech", "Web App"],
+    tags: ["EdTech",],
     image: "/blog/q-vault.webp",
     href: "#",
   },

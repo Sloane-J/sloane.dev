@@ -29,10 +29,7 @@ const projects: Project[] = [
       mobile: "/project/acadex-landing-page-mobile.webp",
       desktop: "/project/acadex-landing-page-desktop.webp",
     },
-    screenshots: [
-      "/project/acadex-screenshot-1.webp",
-      "/project/generic-placeholder.webp",
-    ],
+    screenshots: ["/project/acadex-screenshot-1.webp",],
   },
   {
     id: "mabecare",
@@ -46,10 +43,7 @@ const projects: Project[] = [
       mobile: "/project/mabecare-hero-page-mobile.webp",
       desktop: "/project/mabecare-hero-page-desktop.webp",
     },
-    screenshots: [
-      "/project/mabecare-screenshot-1.webp",
-      "/project/generic-placeholder.webp",
-    ],
+    screenshots: ["/project/mabecare-screenshot-1.webp",],
   },
   {
     id: "affiliate-nexus",
@@ -64,8 +58,7 @@ const projects: Project[] = [
       desktop: "/project/affiliate-nexus-desktop.webp",
     },
     screenshots: [
-      "/project/affiliate-nexus-screenshot-1.webp",
-      "/project/generic-placeholder.webp",
+        "/project/affiliate-nexus-screenshot-1.webp",
     ],
   },
   {
@@ -80,10 +73,7 @@ const projects: Project[] = [
       mobile: "/project/jaaziel-landing-page-mobile.webp",
       desktop: "/project/jaaziel-landing-page-desktop.webp",
     },
-    screenshots: [
-      "/project/jaaziel-screenshot-1.webp",
-      "/project/generic-placeholder.webp",
-    ],
+    screenshots: ["/project/jaaziel-screenshot-1.webp",],
   },
 ];
 

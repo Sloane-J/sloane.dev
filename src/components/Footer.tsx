@@ -105,9 +105,6 @@ function Footer() {
             </div>
 
             <div className="flex flex-col gap-3 lg:items-end">
-              <span className="font-body text-xs uppercase tracking-[0.2em] text-zinc-500">
-                Elsewhere
-              </span>
               <div className="flex items-center gap-5">
                 {socialLinks.map((social) => (
                   <a
